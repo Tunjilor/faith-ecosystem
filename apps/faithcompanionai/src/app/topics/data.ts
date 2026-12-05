@@ -124,6 +124,24 @@ export const TOPICS: Record<string, TopicData> = {
       { slug: "romans-8-28", label: "Romans 8:28: All Things for Good" },
       { slug: "jeremiah-29-11", label: "Jeremiah 29:11: Plans & Hope" },
     ],
+    faqs: [
+      {
+        question: "What does the Bible say about anxiety?",
+        answer: "Scripture speaks to anxiety directly and often. Philippians 4:6–7 instructs believers to bring every worry to God \"by prayer and petition with thanksgiving,\" promising a peace that \"surpasses all understanding\" in return. 1 Peter 5:7 pictures this as physically casting your cares onto God because \"he careth for you.\" Rather than condemning anxious feelings, the Bible repeatedly meets them with an invitation: bring the worry to God instead of carrying it alone.",
+      },
+      {
+        question: "What did Jesus say about anxiety?",
+        answer: "Jesus addressed anxiety most directly in Matthew 6:25–34, teaching \"don't be anxious for tomorrow, for tomorrow will be anxious for itself. Each day's own evil is sufficient\" (Matthew 6:34). He pointed to the birds of the air and the lilies of the field, cared for by God without laboring for it, and asked why his listeners — far more valuable to God — would worry. His core teaching was to seek God's kingdom first and trust daily provision, one day at a time, rather than trying to control the future in advance.",
+      },
+      {
+        question: "Is anxiety a sin?",
+        answer: "Most Christian teaching distinguishes between anxiety as a feeling and anxiety as a settled unbelief. Feeling afraid or worried is a normal human response — even Jesus experienced deep distress in Gethsemane (Luke 22:44). Scripture's command in Philippians 4:6 is not \"never feel anxious,\" but \"in everything, by prayer... let your requests be made known to God\" — it's an invitation to bring the feeling to God rather than a verdict on having it. Anxiety becomes a spiritual issue less because of the feeling itself than when it hardens into refusing to trust God with it.",
+      },
+      {
+        question: "What is a good prayer for anxiety?",
+        answer: "A simple, honest prayer works best: naming the specific worry to God, thanking him in advance, and asking for his peace rather than for the circumstance to simply disappear. You'll find a full written prayer for anxiety above, along with a free tool that writes a Scripture-based prayer for your exact situation.",
+      },
+    ],
   },
 
   hope: {
@@ -229,6 +247,24 @@ export const TOPICS: Record<string, TopicData> = {
       { slug: "isaiah-41-10", label: "Isaiah 41:10: Fear Not" },
       { slug: "anxiety", label: "Bible Verses for Anxiety" },
       { slug: "peace", label: "A Prayer for Peace" },
+    ],
+    faqs: [
+      {
+        question: "What does the Bible say about strength?",
+        answer: "The Bible consistently points to a strength that comes from God rather than willpower. Isaiah 40:31 promises that \"they that wait upon the LORD shall renew their strength,\" and Psalm 46:1 calls God \"our refuge and strength, a very present help in trouble.\" Scripture treats exhaustion honestly — it doesn't tell you to simply push harder, it invites you to draw on a strength outside yourself.",
+      },
+      {
+        question: "What is the best Bible verse for strength?",
+        answer: "Isaiah 40:31 and Philippians 4:13 are the two most frequently cited. Isaiah 40:31 promises renewed strength for those who \"wait upon the LORD.\" Philippians 4:13 — \"I can do all things through Christ which strengtheneth me\" — is often read as a promise of unlimited capability, though Paul wrote it specifically about finding contentment and endurance in hardship, through Christ.",
+      },
+      {
+        question: "What does 'my strength is made perfect in weakness' mean?",
+        answer: "This phrase, from 2 Corinthians 12:9, was God's answer to Paul's plea to remove a painful \"thorn in the flesh.\" Rather than removing the weakness, God told Paul his grace was sufficient — that God's power works most visibly through human limitation, not around it. It's a reframe: weakness isn't a disqualification, it's the exact place where God's strength becomes most evident.",
+      },
+      {
+        question: "How do I ask God for strength?",
+        answer: "Start by naming specifically what's draining you rather than praying in general terms, and ask God to renew your strength the way Isaiah 40:31 describes — through waiting on him, not through trying harder. You'll find a full written prayer for strength above, along with a free tool that writes a Scripture-based prayer for your exact situation.",
+      },
     ],
   },
 
