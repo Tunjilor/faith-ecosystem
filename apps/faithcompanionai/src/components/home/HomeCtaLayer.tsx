@@ -3,6 +3,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { useContentLocale } from "@/context/LocaleContext";
 
 type MeResponse = {
   signedIn?: boolean;
@@ -10,7 +11,29 @@ type MeResponse = {
   email?: string | null;
 };
 
+const COPY = {
+  en: {
+    start: "Start Your Faith Journey",
+    createAccount: "Create Free Account",
+    signedInAs: (email: string) => `Signed in as ${email}.`,
+    signedIn: "Signed in.",
+    openDashboard: "Open Dashboard",
+    goDeeper: "Go Deeper with Devotional",
+  },
+  es: {
+    start: "Comienza Tu Camino de Fe",
+    createAccount: "Crea una Cuenta Gratis",
+    signedInAs: (email: string) => `Sesión iniciada como ${email}.`,
+    signedIn: "Sesión iniciada.",
+    openDashboard: "Abrir Mi Panel",
+    goDeeper: "Profundiza con el Devocional",
+  },
+} as const;
+
 export default function HomeCtaLayer() {
+  const locale = useContentLocale();
+  const t = COPY[locale];
+
   const [me, setMe] = useState<MeResponse | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -44,7 +67,7 @@ export default function HomeCtaLayer() {
           href="/biblequiz"
           className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-black transition hover:opacity-90"
         >
-          Start Your Faith Journey
+          {t.start}
         </Link>
       </div>
     );
@@ -54,7 +77,7 @@ export default function HomeCtaLayer() {
     return (
       <div className="space-y-4">
         <div className="text-sm text-white/65">
-          Signed in{me?.email ? ` as ${me.email}` : ""}.
+          {me?.email ? t.signedInAs(me.email) : t.signedIn}
         </div>
 
         <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -62,14 +85,14 @@ export default function HomeCtaLayer() {
             href="/dashboard"
             className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-black transition hover:opacity-90"
           >
-            Open Dashboard
+            {t.openDashboard}
           </Link>
 
           <Link
             href="/tools/devotional"
             className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-white/15 bg-white/5 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
           >
-            Go Deeper with Devotional
+            {t.goDeeper}
           </Link>
         </div>
       </div>
@@ -83,14 +106,14 @@ export default function HomeCtaLayer() {
           href="/biblequiz"
           className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-black transition hover:opacity-90"
         >
-          Start Your Faith Journey
+          {t.start}
         </Link>
 
         <Link
           href="/login"
           className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-white/15 bg-white/5 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
         >
-          Create Free Account
+          {t.createAccount}
         </Link>
       </div>
     </div>
