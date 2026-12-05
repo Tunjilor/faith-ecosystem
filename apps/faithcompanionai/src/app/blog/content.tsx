@@ -49,13 +49,13 @@ const post1Body: ReactNode = (
   <article>
     <p className={p}>
       Whether you&apos;re hosting a church trivia night, studying with your family, or just testing your own
-      Scripture knowledge, Bible quiz questions are one of the most engaging ways to grow in faith.
-      Below you&apos;ll find 60 curated Bible quiz questions and answers across six categories — from easy
+      Scripture knowledge, Bible questions are one of the most engaging ways to grow in faith.
+      Below you&apos;ll find 60 curated Bible quiz questions and answers across six categories — from easy Bible quiz
       questions for beginners to harder ones that will challenge even seasoned believers.
     </p>
 
-    <h2 className={h2}>General Bible Knowledge (Easy)</h2>
-    <p className={p}>These are great starting questions for any age group or mixed-knowledge audience.</p>
+    <h2 className={h2}>Easy Bible Quiz Questions for Beginners</h2>
+    <p className={p}>These are great starting questions for any age group or mixed-knowledge audience — no prior Bible study required.</p>
     <div className="mt-4 space-y-4">
       {[
         ["How many books are in the Bible?", "66 (39 Old Testament, 27 New Testament)"],
