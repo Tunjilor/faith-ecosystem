@@ -26,6 +26,7 @@ export const ROUTE_PATH_HEADER = "x-route-path";
  * speaker has reviewed the Spanish.
  */
 export const TRANSLATED_ROUTES: readonly string[] = [
+  "/",
   "/tools/tithe",
   "/tools/prayer",
   "/tools/verse",
