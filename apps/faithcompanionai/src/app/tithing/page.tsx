@@ -1,27 +1,56 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { headers } from "next/headers";
 
+const BASE_URL = "https://faithcompanionai.com";
 
-export const metadata: Metadata = {
-  title: "What Is Tithing? Bible Meaning, Verses & Calculator",
-  description:
-    "Learn what tithing means in the Bible, the difference between tithe and offering, and how to calculate your giving.",
-  alternates: { canonical: "/tithing" },
-  openGraph: {
-    title: "What Is Tithing? Bible Meaning, Verses & Calculator",
+const localizedMeta = {
+  en: {
+    title: "How Much Is a Tithe? Tithing Calculator & Bible Meaning",
     description:
-      "Learn what tithing means in the Bible, the difference between tithe and offering, and how to calculate your giving.",
-    url: "https://faithcompanionai.com/tithing",
-    siteName: "Faith Companion AI",
-    type: "article",
+      "How much is a tithe on $1,000, $10,000, or your weekly pay? Calculate 10% of your income and learn what the Bible says about tithing vs. offerings.",
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "What Is Tithing? Bible Meaning, Verses & Calculator",
+  es: {
+    title: "¿Cuánto Es el Diezmo? Calculadora y Significado Bíblico",
     description:
-      "Learn what tithing means in the Bible, the difference between tithe and offering, and how to calculate your giving.",
+      "¿Cuánto es el diezmo de $1,000 o de tus ingresos mensuales? Calcula el 10% de lo que ganas y descubre qué dice la Biblia sobre el diezmo y la ofrenda.",
   },
-};
+} as const;
+
+// NOTE: this page's body content is still English-only for both locales.
+// This generateMetadata() only fixes the SERP title/description shown to
+// Spanish searchers — translating the on-page content is a separate,
+// larger follow-up.
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = (await headers()).get("x-locale") === "es" ? "es" : "en";
+  const { title, description } = localizedMeta[locale];
+  const path = locale === "es" ? "/es/tithing" : "/tithing";
+
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: `${BASE_URL}${path}`,
+      languages: {
+        en: `${BASE_URL}/tithing`,
+        es: `${BASE_URL}/es/tithing`,
+        "x-default": `${BASE_URL}/tithing`,
+      },
+    },
+    openGraph: {
+      title,
+      description,
+      url: `${BASE_URL}${path}`,
+      siteName: "Faith Companion AI",
+      type: "article",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+    },
+  };
+}
 
 const bibleVerses = [
   {
