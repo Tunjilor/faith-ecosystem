@@ -1,41 +1,68 @@
 // src/app/page.tsx
 import type { Metadata } from "next";
 import Link from "next/link";
+import { headers } from "next/headers";
 import HomeCtaLayer from "@/components/home/HomeCtaLayer";
 import GuestEmailCapture from "@/components/GuestEmailCapture";
 import JsonLd from "@/components/seo/JsonLd";
 
-export const metadata: Metadata = {
-  title: { absolute: "Faith Companion AI – Scripture, Prayer & Daily Devotionals" },
-  description:
-    "Faith Companion AI delivers personalized scripture, prayers, and devotionals based on what you are going through. Free to try. No account required.",
-  alternates: {
-    canonical: "/",
-  },
-  openGraph: {
+const BASE_URL = "https://faithcompanionai.com";
+
+const localizedMeta = {
+  en: {
     title: "Faith Companion AI – Scripture, Prayer & Daily Devotionals",
     description:
-      "Personalized scripture, prayers, and devotionals based on what you are going through. Free to try.",
-    url: "https://faithcompanionai.com",
-    siteName: "Faith Companion AI",
-    type: "website",
-    images: [
-      {
-        url: "/brand/og-quiz.png",
-        width: 1200,
-        height: 630,
-        alt: "Faith Companion AI",
+      "Faith Companion AI delivers personalized scripture, prayers, and devotionals based on what you are going through. Free to try. No account required.",
+  },
+  es: {
+    title: "Faith Companion AI – Versículos, Oraciones y Devocionales Diarios",
+    description:
+      "Faith Companion AI te ofrece versículos, oraciones y devocionales personalizados según lo que estás viviendo. Gratis, sin necesidad de cuenta.",
+  },
+} as const;
+
+// NOTE: body content below is still English-only for both locales — this
+// only fixes the SERP-visible title/description for Spanish searchers,
+// same pattern as the /tithing fix.
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = (await headers()).get("x-locale") === "es" ? "es" : "en";
+  const { title, description } = localizedMeta[locale];
+  const path = locale === "es" ? "/es" : "/";
+
+  return {
+    title: { absolute: title },
+    description,
+    alternates: {
+      canonical: `${BASE_URL}${path}`,
+      languages: {
+        en: `${BASE_URL}/`,
+        es: `${BASE_URL}/es`,
+        "x-default": `${BASE_URL}/`,
       },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Faith Companion AI – Scripture, Prayer & Daily Devotionals",
-    description:
-      "Personalized scripture, prayers, and devotionals based on what you are going through. Free to try.",
-    images: ["/brand/og-quiz.png"],
-  },
-};
+    },
+    openGraph: {
+      title,
+      description,
+      url: `${BASE_URL}${path}`,
+      siteName: "Faith Companion AI",
+      type: "website",
+      images: [
+        {
+          url: "/brand/og-quiz.png",
+          width: 1200,
+          height: 630,
+          alt: "Faith Companion AI",
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: ["/brand/og-quiz.png"],
+    },
+  };
+}
 
 const featureCards = [
   {
