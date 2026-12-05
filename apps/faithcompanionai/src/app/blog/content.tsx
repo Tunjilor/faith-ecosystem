@@ -2100,7 +2100,7 @@ export const POSTS: BlogPost[] = [
   },
   {
     slug: "how-to-write-a-personal-prayer",
-    title: "How to Write a Personal Prayer: A Step-by-Step Guide",
+    title: "How to Write a Personal Prayer: Step-by-Step Guide + Example",
     excerpt:
       "No perfect formula required. Learn the ACTS method, see a complete example prayer for anxiety, and discover how to make your prayers more honest, specific, and Scripture-grounded.",
     date: "April 17, 2026",
@@ -2109,7 +2109,7 @@ export const POSTS: BlogPost[] = [
     readTime: "9 min read",
     keywords: ["how to write a personal prayer", "prayer guide", "personal prayer examples", "how to pray"],
     description:
-      "Learn how to write a personal prayer with the ACTS method (Adoration, Confession, Thanksgiving, Supplication). Includes a full prayer example for anxiety, step-by-step instructions, and Scripture references.",
+      "A step-by-step guide to writing your own prayer, plus a complete example prayer for anxiety using the ACTS method (Adoration, Confession, Thanksgiving, Supplication).",
     body: post2Body,
   },
   {
