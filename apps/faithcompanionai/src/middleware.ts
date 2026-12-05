@@ -9,7 +9,6 @@ import {
 } from "@/lib/i18n/config";
 const LEGACY_REDIRECTS: Record<string, string> = {
   "/Verse": "/verse",
-  "/Refund": "/refund",
   "/Blog": "/blog",
   "/Home": "/",
   "/home": "/",
@@ -18,9 +17,11 @@ const LEGACY_REDIRECTS: Record<string, string> = {
   "/Search": "/tools/bible-search",
   "/bible-quiz": "/biblequiz",
   "/sign-in": "/login",
-  // Premium/pricing pages were removed; send old links and bookmarks home.
+  // Premium/pricing/refund pages were removed (site is fully free); send old links and bookmarks home.
   "/premium": "/",
   "/pricing": "/",
+  "/refund": "/",
+  "/Refund": "/",
 };
 function hasLocalePrefix(pathname: string) {
   return LOCALES.some((l) => pathname === `/${l}` || pathname.startsWith(`/${l}/`));

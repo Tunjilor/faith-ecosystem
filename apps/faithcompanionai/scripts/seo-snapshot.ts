@@ -26,7 +26,6 @@ const EXTRA_ROUTES = [
   "/tools/prayer-journal",
   "/tools/verse-finder",
   "/verse",
-  "/refund",
   "/reset-password",
   "/bible-verse-for-anxiety",
   "/resources/christian-living",
