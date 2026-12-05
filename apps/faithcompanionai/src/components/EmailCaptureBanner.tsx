@@ -11,6 +11,7 @@
 "use client";
 
 import { useState } from "react";
+import { useContentLocale } from "@/context/LocaleContext";
 
 type Props = {
   source?: string;
@@ -20,12 +21,48 @@ type Props = {
   subtext?: string;
 };
 
+const COPY = {
+  en: {
+    defaultHeading: "Get your daily Bible verse by email — free forever",
+    defaultSubtext: "A Bible verse and a short devotional every morning. No spam. Unsubscribe anytime.",
+    emailPlaceholder: "your@email.com",
+    emailAriaLabel: "Email address",
+    subscribe: "Subscribe",
+    loading: "…",
+    cardDoneHeading: "You’re in!",
+    cardDoneBody: "Your first daily verse arrives with the next daily send.",
+    compactDone: "✅ You’re in — your first verse arrives with the next daily send.",
+    compactStrong: "Daily Bible verse by email",
+    compactRest: " — free, unsubscribe anytime.",
+    cardError: "Something went wrong. Please try again.",
+    compactError: "Something went wrong, please try again.",
+  },
+  es: {
+    defaultHeading: "Recibe tu versículo bíblico diario por correo — gratis para siempre",
+    defaultSubtext: "Un versículo bíblico y un breve devocional cada mañana. Sin spam. Cancela cuando quieras.",
+    emailPlaceholder: "tu@correo.com",
+    emailAriaLabel: "Correo electrónico",
+    subscribe: "Suscribirme",
+    loading: "…",
+    cardDoneHeading: "¡Listo!",
+    cardDoneBody: "Tu primer versículo diario llega con el próximo envío diario.",
+    compactDone: "✅ ¡Listo! Tu primer versículo llega con el próximo envío diario.",
+    compactStrong: "Versículo bíblico diario por correo",
+    compactRest: " — gratis, cancela cuando quieras.",
+    cardError: "Algo salió mal. Inténtalo de nuevo.",
+    compactError: "Algo salió mal, inténtalo de nuevo.",
+  },
+} as const;
+
 export default function EmailCaptureBanner({
   source = "quiz-results",
   variant = "card",
   heading,
   subtext,
 }: Props) {
+  const locale = useContentLocale();
+  const t = COPY[locale];
+
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "done" | "error">("idle");
 
@@ -58,9 +95,9 @@ export default function EmailCaptureBanner({
         type="email"
         value={email}
         onChange={(e) => setEmail(e.target.value)}
-        placeholder="your@email.com"
+        placeholder={t.emailPlaceholder}
         required
-        aria-label="Email address"
+        aria-label={t.emailAriaLabel}
         className={
           variant === "compact"
             ? "min-h-[40px] min-w-0 flex-1 rounded-xl border border-white/15 bg-black/30 px-3 py-2 text-sm text-white outline-none placeholder:text-white/40 focus:border-white/40 sm:w-56 sm:flex-none"
@@ -76,7 +113,7 @@ export default function EmailCaptureBanner({
             : "inline-flex min-h-[48px] items-center justify-center rounded-xl bg-gradient-to-r from-purple-600 to-orange-500 px-6 py-2 text-sm font-bold text-white hover:opacity-95 disabled:opacity-50"
         }
       >
-        {status === "loading" ? "…" : "Subscribe"}
+        {status === "loading" ? t.loading : t.subscribe}
       </button>
     </form>
   );
@@ -84,17 +121,15 @@ export default function EmailCaptureBanner({
   if (variant === "compact") {
     if (status === "done") {
       return (
-        <p className="text-sm text-emerald-300">
-          ✅ You&rsquo;re in — your first verse arrives with the next daily send.
-        </p>
+        <p className="text-sm text-emerald-300">{t.compactDone}</p>
       );
     }
     return (
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm text-white/70">
           <span className="mr-2">📖</span>
-          <span className="font-semibold text-white">Daily Bible verse by email</span> — free, unsubscribe anytime.
-          {status === "error" && <span className="ml-2 text-red-400">Something went wrong, please try again.</span>}
+          <span className="font-semibold text-white">{t.compactStrong}</span>{t.compactRest}
+          {status === "error" && <span className="ml-2 text-red-400">{t.compactError}</span>}
         </p>
         {form}
       </div>
@@ -105,8 +140,8 @@ export default function EmailCaptureBanner({
     return (
       <section className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-6 py-6 text-center">
         <div className="text-2xl">✅</div>
-        <h2 className="mt-2 text-xl font-extrabold text-white">You&rsquo;re in!</h2>
-        <p className="mt-1 text-sm text-emerald-200/80">Your first daily verse arrives with the next daily send.</p>
+        <h2 className="mt-2 text-xl font-extrabold text-white">{t.cardDoneHeading}</h2>
+        <p className="mt-1 text-sm text-emerald-200/80">{t.cardDoneBody}</p>
       </section>
     );
   }
@@ -118,10 +153,10 @@ export default function EmailCaptureBanner({
           <div>
             <div className="text-2xl">📖</div>
             <h2 className="mt-2 text-xl font-extrabold text-white">
-              {heading ?? "Get your daily Bible verse by email \u2014 free forever"}
+              {heading ?? t.defaultHeading}
             </h2>
             <p className="mt-1 text-sm leading-6 text-white/70">
-              {subtext ?? "A Bible verse and a short devotional every morning. No spam. Unsubscribe anytime."}
+              {subtext ?? t.defaultSubtext}
             </p>
           </div>
 
@@ -129,7 +164,7 @@ export default function EmailCaptureBanner({
         </div>
 
         {status === "error" && (
-          <p className="mt-3 text-xs text-red-400">Something went wrong. Please try again.</p>
+          <p className="mt-3 text-xs text-red-400">{t.cardError}</p>
         )}
       </div>
     </section>
