@@ -2,6 +2,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { headers } from "next/headers";
+import { hreflangAlternates } from "@/lib/i18n/config";
 import HomeCtaLayer from "@/components/home/HomeCtaLayer";
 import GuestEmailCapture from "@/components/GuestEmailCapture";
 import JsonLd from "@/components/seo/JsonLd";
@@ -31,11 +32,7 @@ export async function generateMetadata(): Promise<Metadata> {
     description,
     alternates: {
       canonical: `${BASE_URL}${path}`,
-      languages: {
-        en: `${BASE_URL}/`,
-        es: `${BASE_URL}/es`,
-        "x-default": `${BASE_URL}/`,
-      },
+      languages: hreflangAlternates("/", BASE_URL),
     },
     openGraph: {
       title,
