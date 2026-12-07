@@ -14,7 +14,7 @@
 // (checked with scripts/seo-snapshot.ts). Both versions get a self-referencing
 // canonical and reciprocal hreflang alternates (en, es, x-default -> English).
 import type { Metadata } from "next";
-import { withLocale, type Locale } from "./config";
+import { hreflangAlternates, withLocale, type Locale } from "./config";
 
 const SITE_URL = "https://faithcompanionai.com";
 const SITE_NAME = "Faith Companion AI";
@@ -50,11 +50,7 @@ export function localizedMetadata(
     ...(page.keywords ? { keywords: page.keywords } : {}),
     alternates: {
       canonical: url,
-      languages: {
-        en: path,
-        es: withLocale(path, "es"),
-        "x-default": path,
-      },
+      languages: hreflangAlternates(path),
     },
     openGraph: {
       title: page.ogTitle,

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { headers } from "next/headers";
+import { hreflangAlternates } from "@/lib/i18n/config";
 
 const BASE_URL = "https://faithcompanionai.com";
 
@@ -31,11 +32,8 @@ export async function generateMetadata(): Promise<Metadata> {
     description,
     alternates: {
       canonical: `${BASE_URL}${path}`,
-      languages: {
-        en: `${BASE_URL}/tithing`,
-        es: `${BASE_URL}/es/tithing`,
-        "x-default": `${BASE_URL}/tithing`,
-      },
+      // Only emitted once /tithing is in TRANSLATED_ROUTES.
+      languages: hreflangAlternates("/tithing", BASE_URL),
     },
     openGraph: {
       title,

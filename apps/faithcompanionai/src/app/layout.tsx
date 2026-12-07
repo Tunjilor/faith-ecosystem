@@ -164,8 +164,15 @@ const baseMetadata: Metadata = {
 export function generateMetadata(): Metadata {
   if (getLocale() !== "es") return baseMetadata;
   const es = site.es.meta;
+  // Untranslated /es pages render English content: match middleware's
+  // X-Robots-Tag so the meta tag and header agree. Null route = static page.
+  const routePath = getRoutePath();
+  const untranslated = routePath !== null && !isTranslatedRoute(routePath);
   return {
     ...baseMetadata,
+    ...(untranslated
+      ? { robots: { index: false, follow: true, googleBot: { index: false, follow: true } } }
+      : {}),
     title: { default: es.defaultTitle, template: "%s | Faith Companion AI" },
     description: es.description,
     keywords: SPANISH_KEYWORDS,

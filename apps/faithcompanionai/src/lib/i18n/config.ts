@@ -46,6 +46,22 @@ export function isTranslatedRoute(path: string) {
   return TRANSLATED_ROUTES.includes(normalise(path));
 }
 
+/**
+ * hreflang alternates for a route (English path), or undefined when the route
+ * has no real Spanish translation. Use this for `alternates.languages` in page
+ * metadata so untranslated pages never point Google at a noindexed /es URL.
+ * Pass `base` to get absolute URLs; relative paths resolve via metadataBase.
+ */
+export function hreflangAlternates(path: string, base = "") {
+  if (!isTranslatedRoute(path)) return undefined;
+  const en = normalise(path);
+  return {
+    en: `${base}${en}`,
+    es: `${base}${withLocale(en, "es")}`,
+    "x-default": `${base}${en}`,
+  };
+}
+
 /** Split "/es/tools/tithe" into { locale: "es", path: "/tools/tithe" }. */
 export function splitLocale(pathname: string): { locale: Locale; path: string } {
   for (const locale of LOCALES) {
