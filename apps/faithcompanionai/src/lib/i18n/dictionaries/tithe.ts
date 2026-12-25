@@ -7,7 +7,7 @@
 // FAQPage JSON-LD.
 import { defineDictionary, type Translation } from "../dictionary";
 
-export type Frequency = "weekly" | "biweekly" | "monthly" | "quarterly" | "yearly";
+export type Frequency = "weekly" | "biweekly" | "semimonthly" | "monthly" | "quarterly" | "yearly";
 
 const en = {
   /** Intl locale used for currency formatting. */
@@ -18,6 +18,7 @@ const en = {
   frequency: {
     weekly: "Weekly",
     biweekly: "Bi-weekly",
+    semimonthly: "Twice a month",
     monthly: "Monthly",
     quarterly: "Quarterly",
     yearly: "Yearly",
@@ -108,6 +109,7 @@ const en = {
 const esFrequencyAdjective: Record<Frequency, string> = {
   weekly: "semanales",
   biweekly: "de cada dos semanas",
+  semimonthly: "quincenales",
   monthly: "mensuales",
   quarterly: "trimestrales",
   yearly: "anuales",
@@ -117,10 +119,11 @@ const es: Translation<typeof en> = {
   numberLocale: "es-US",
   heading: "Calculadora de diezmo",
   intro:
-    "Ingresa tus ingresos, elige tu periodo de pago y ajusta el porcentaje para ver tu diezmo por periodo y a lo largo del año, ya sea sobre tus ingresos brutos o netos, según como prefieras dar.",
+    "Elige tu moneda, escribe tus ingresos, elige tu periodo de pago y ajusta el porcentaje para ver tu diezmo por periodo y a lo largo del año, ya sea sobre tus ingresos brutos o netos, según como prefieras dar.",
   frequency: {
     weekly: "Semanal",
     biweekly: "Cada 2 semanas",
+    semimonthly: "Quincenal",
     monthly: "Mensual",
     quarterly: "Trimestral",
     yearly: "Anual",
@@ -160,21 +163,21 @@ const es: Translation<typeof en> = {
       },
       {
         title: "Multiplica por 10%",
-        body: "Multiplica esa cantidad por 0.10. Por ejemplo, un pago de $2,000 da un diezmo de $200. Si das otro porcentaje, multiplica por ese porcentaje.",
+        body: "Multiplica esa cantidad por 0.10. Por ejemplo, un pago de 2,000 da un diezmo de 200, en cualquier moneda. Si das otro porcentaje, multiplica por ese porcentaje.",
       },
       {
         title: "Apártalo cada día de pago",
         body: "Da el diezmo en cuanto recibas tu pago, para que tu diezmo vaya primero y no dependa de lo que sobre a fin de mes.",
       },
     ],
-    examplesHeading: "Ejemplos de diezmo según el salario",
+    examplesHeading: "Ejemplos de diezmo según tus ingresos mensuales",
     examplesIntro: (percent: string) =>
-      `Un diezmo del ${percent}% sobre salarios anuales comunes, redondeado al centavo. “Cada 2 semanas” supone 26 pagos al año y “semanal”, 52.`,
+      `Un diezmo del ${percent}% sobre distintos ingresos mensuales. “Quincenal” supone 2 pagos al mes y “semanal”, 52 pagos al año.`,
     columns: {
-      salary: "Salario anual",
+      salary: "Ingreso mensual",
       yearly: "Diezmo anual",
-      monthly: "Mensual",
-      biweekly: "Cada 2 semanas",
+      monthly: "Diezmo mensual",
+      biweekly: "Quincenal",
       weekly: "Semanal",
     },
     guideLinkBefore: "¿Te preguntas por qué los cristianos dan la décima parte? Nuestra",
@@ -189,8 +192,9 @@ const es: Translation<typeof en> = {
     },
     perPaycheck: {
       q: "¿Cuánto es el diezmo de cada pago?",
-      a: (salary: string, biweekly: string, weekly: string) =>
-        `El diezmo es el 10% de cada pago. Multiplica el monto de tu pago por 0.10: un pago de $2,000 significa un diezmo de $200. Con un salario de ${salary} que se paga cada dos semanas, son ${biweekly} por pago, o ${weekly} si te pagan cada semana.`,
+      // Plain amounts: the answer holds in every currency the picker offers.
+      a: () =>
+        "El diezmo es el 10% de cada pago. Multiplica el monto de tu pago por 0.10: el diezmo de 1,000 es 100, el de 2,000 es 200 y el de 10,000 es 1,000, en cualquier moneda. Si ganas 10,000 al mes y te pagan por quincena, son 500 en cada pago.",
     },
     alwaysTen: {
       q: "¿El diezmo siempre es el 10%?",
@@ -202,11 +206,17 @@ const es: Translation<typeof en> = {
     },
     monthly: {
       q: "¿Cómo calculo mi diezmo mensual?",
-      a: (salary: string, yearly: string, monthly: string) =>
-        `Multiplica tus ingresos mensuales por 0.10. Si en cambio conoces tu salario anual, divide tu diezmo anual entre 12. Por ejemplo, un salario de ${salary} da un diezmo anual de ${yearly}, es decir, ${monthly} al mes.`,
+      a: () =>
+        "Multiplica tus ingresos mensuales por 0.10. Por ejemplo, si ganas 15,000 al mes, tu diezmo mensual es 1,500. Si conoces tu salario anual, calcula el 10% y divídelo entre 12.",
     },
   },
 };
 
 export const tithe = defineDictionary(en, es);
+
+/** Currency picker text. Only the Spanish calculator has a picker. */
+export const currencyPicker = {
+  label: "Moneda",
+  examplesLabel: "Ver ejemplos en",
+};
 export type TitheText = typeof en;

@@ -10,7 +10,7 @@ import { getLocale } from "@/lib/i18n/server";
 const EN_DESCRIPTION =
   "Free tithe calculator: enter your income and pay period to see your tithe — weekly, monthly, or yearly, gross or net, at any percentage. Simple and clear.";
 const ES_DESCRIPTION =
-  "Calculadora de diezmo gratis: calcula el 10% de tu salario por semana, mes o año, sobre ingresos brutos o netos. Aprende cómo calcular el diezmo con ejemplos.";
+  "Calculadora de diezmo gratis en pesos, soles, quetzales, dólares y más. Calcula el 10% de tu pago semanal, quincenal o mensual, con ejemplos claros.";
 
 export function generateMetadata(): Metadata {
   return localizedMetadata("/tools/tithe", getLocale(), {

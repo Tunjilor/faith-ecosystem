@@ -5,10 +5,12 @@
 "use client";
 
 import Link from "next/link";
+import CurrencySelect from "./CurrencySelect";
 import JsonLd from "@/components/seo/JsonLd";
 import { useDictionary, useLocale } from "@/context/LocaleContext";
 import { localizedHref } from "@/lib/i18n/links";
-import { tithe, type TitheText } from "@/lib/i18n/dictionaries/tithe";
+import { formatMoney, type Currency } from "@/lib/currencies";
+import { currencyPicker, tithe, type TitheText } from "@/lib/i18n/dictionaries/tithe";
 import type { Translation } from "@/lib/i18n/dictionary";
 
 const TITHE_PERCENT = 10;
@@ -25,6 +27,13 @@ function titheBreakdown(salary: number) {
     biweekly: Math.round(yearlyCents / 26) / 100,
     weekly: Math.round(yearlyCents / 52) / 100,
   };
+}
+
+// Spanish examples start from monthly income, in the chosen currency, with
+// twice-a-month pay in place of every two weeks.
+function monthlyBreakdown(income: number) {
+  const monthly = income * (TITHE_PERCENT / 100);
+  return { salary: income, yearly: monthly * 12, monthly, biweekly: monthly / 2, weekly: (monthly * 12) / 52 };
 }
 
 const examples = EXAMPLE_SALARIES.map(titheBreakdown);
@@ -63,12 +72,21 @@ const h2Class = "text-xl font-bold text-white md:text-2xl";
 const pClass = "text-sm leading-7 text-white/70 md:text-base";
 const linkClass = "font-semibold text-orange-300 underline-offset-2 hover:underline";
 
-export default function TitheGuide() {
+type Props = { currency: Currency; onCurrencyChange: (code: string) => void };
+
+export default function TitheGuide({ currency: selected, onCurrencyChange }: Props) {
   const t = useDictionary(tithe);
   const locale = useLocale();
   const g = t.guide;
   const usd = currency(t.numberLocale);
   const faqs = buildFaqs(t, usd);
+  const isSpanish = locale === "es";
+  const rows = isSpanish ? selected.examples.map(monthlyBreakdown) : examples;
+  // Lead with the period the income is given in: yearly in English, monthly in Spanish.
+  const columns = isSpanish
+    ? (["monthly", "biweekly", "weekly", "yearly"] as const)
+    : (["yearly", "monthly", "biweekly", "weekly"] as const);
+  const fmt = isSpanish ? (value: number) => formatMoney(value, selected) : usd;
 
   const faqSchema = {
     "@context": "https://schema.org",
@@ -108,27 +126,38 @@ export default function TitheGuide() {
       <section className={sectionClass}>
         <h2 className={h2Class}>{g.examplesHeading}</h2>
         <p className={`mt-3 ${pClass}`}>{g.examplesIntro(String(TITHE_PERCENT))}</p>
+        {isSpanish && (
+          <div className="mt-4 max-w-sm">
+            <label htmlFor="examples-currency" className="block text-sm font-medium text-white/80">
+              {currencyPicker.examplesLabel}
+            </label>
+            <CurrencySelect
+              id="examples-currency"
+              value={selected.code}
+              onChange={onCurrencyChange}
+              className="mt-2 w-full rounded-2xl border border-white/15 bg-slate-900 px-4 py-3 text-base text-white outline-none focus:ring-2 focus:ring-purple-400"
+            />
+          </div>
+        )}
         <div className="mt-5 overflow-x-auto rounded-2xl border border-white/10">
           <table className="w-full min-w-[520px] text-left text-sm md:text-base">
             <thead className="bg-white/[0.06] text-white">
               <tr>
                 <th scope="col" className="px-4 py-3 font-semibold">{g.columns.salary}</th>
-                <th scope="col" className="px-4 py-3 text-right font-semibold">{g.columns.yearly}</th>
-                <th scope="col" className="px-4 py-3 text-right font-semibold">{g.columns.monthly}</th>
-                <th scope="col" className="px-4 py-3 text-right font-semibold">{g.columns.biweekly}</th>
-                <th scope="col" className="px-4 py-3 text-right font-semibold">{g.columns.weekly}</th>
+                {columns.map((key) => (
+                  <th key={key} scope="col" className="px-4 py-3 text-right font-semibold">{g.columns[key]}</th>
+                ))}
               </tr>
             </thead>
             <tbody className="divide-y divide-white/10 text-white/80">
-              {examples.map((row) => (
+              {rows.map((row) => (
                 <tr key={row.salary}>
                   <th scope="row" className="px-4 py-3 font-semibold text-white">
-                    {usd(row.salary, false)}
+                    {fmt(row.salary, false)}
                   </th>
-                  <td className="px-4 py-3 text-right tabular-nums">{usd(row.yearly)}</td>
-                  <td className="px-4 py-3 text-right tabular-nums">{usd(row.monthly)}</td>
-                  <td className="px-4 py-3 text-right tabular-nums">{usd(row.biweekly)}</td>
-                  <td className="px-4 py-3 text-right tabular-nums">{usd(row.weekly)}</td>
+                  {columns.map((key) => (
+                    <td key={key} className="px-4 py-3 text-right tabular-nums">{fmt(row[key])}</td>
+                  ))}
                 </tr>
               ))}
             </tbody>
