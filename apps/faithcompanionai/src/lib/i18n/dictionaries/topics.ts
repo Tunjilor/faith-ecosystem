@@ -41,7 +41,7 @@ const es: Translation<typeof en> = {
     eyebrow: "Temas",
     heading: "Versículos y oraciones para cada momento",
     intro:
-      "Páginas basadas en la Biblia para lo que la vida trae de verdad: ansiedad, miedo, cansancio, enfermedad o días sin esperanza. Cada una reúne pasajes de la Reina-Valera 1909, una oración que puedes hacer ahora mismo y un paso sencillo. Elige un tema para empezar.",
+      "Páginas basadas en la Biblia para lo que la vida trae de verdad: ansiedad, duelo, soledad, enfermedad, problemas en la familia o falta de dinero. Cada una reúne pasajes de la Reina-Valera 1909, una oración que puedes hacer ahora mismo y un paso sencillo. Elige un tema para empezar.",
     read: "Leer →",
     ctaHeading: "¿Necesitas una oración para tu situación?",
     ctaBody:

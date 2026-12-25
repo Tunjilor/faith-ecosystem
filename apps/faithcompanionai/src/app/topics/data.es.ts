@@ -27,6 +27,12 @@ const LINK = {
   hope: { slug: "hope", label: "Versículos de esperanza" },
   strength: { slug: "strength", label: "Versículos de fortaleza" },
   healing: { slug: "healing", label: "Oración de sanidad" },
+  grief: { slug: "bible-verses-for-grief", label: "Versículos para el duelo" },
+  depression: { slug: "bible-verses-for-depression", label: "Versículos para la depresión" },
+  loneliness: { slug: "bible-verses-for-loneliness", label: "Versículos para la soledad" },
+  family: { slug: "prayer-for-protection-over-my-family", label: "Oración de protección para mi familia" },
+  marriage: { slug: "prayer-for-a-struggling-marriage", label: "Oración por un matrimonio en crisis" },
+  provision: { slug: "prayer-for-financial-provision", label: "Oración por provisión económica" },
   psalm23: { slug: "psalm-23", label: "Salmo 23: El Señor es mi pastor" },
   psalm91: { slug: "psalm-91", label: "Salmo 91: Protección de Dios" },
 };
@@ -82,7 +88,7 @@ export const SPANISH_TOPICS: Record<string, SpanishTopic> = {
       text: "¿Hay algo específico que te preocupa ahora? Cuéntanos qué te pesa y recibe una oración basada en la Biblia, escrita para tu situación.",
       buttonLabel: "Crear una oración para mi ansiedad",
     },
-    related: [LINK.fear, LINK.peace, LINK.psalm91, LINK.psalm23, LINK.strength],
+    related: [LINK.fear, LINK.peace, LINK.depression, LINK.psalm91, LINK.strength],
     faqs: [
       {
         question: "¿Qué dice la Biblia sobre la ansiedad?",
@@ -290,7 +296,7 @@ export const SPANISH_TOPICS: Record<string, SpanishTopic> = {
       text: "¿Hay una situación en la que te cuesta tener esperanza? Cuéntanos qué pasa y recibe una oración basada en la Biblia para ese momento.",
       buttonLabel: "Crear una oración por esperanza",
     },
-    related: [LINK.strength, LINK.peace, LINK.psalm23, LINK.healing],
+    related: [LINK.strength, LINK.depression, LINK.grief, LINK.peace, LINK.healing],
   },
 
   strength: {
@@ -444,7 +450,7 @@ export const SPANISH_TOPICS: Record<string, SpanishTopic> = {
       text: "¿Estás pasando por una pérdida o un momento muy duro? Cuéntanos qué vives y recibe una oración personal de consuelo.",
       buttonLabel: "Crear una oración de consuelo",
     },
-    related: [LINK.psalm91, LINK.peace, LINK.hope, LINK.healing],
+    related: [LINK.grief, LINK.psalm91, LINK.peace, LINK.hope, LINK.healing],
     faqs: [
       {
         question: "¿Qué significa “Jehová es mi pastor; nada me faltará”?",
@@ -487,7 +493,7 @@ export const SPANISH_TOPICS: Record<string, SpanishTopic> = {
       text: "¿Enfrentas un miedo o un peligro específico? Cuéntanos qué pasa y recibe una oración de protección para tu situación.",
       buttonLabel: "Crear una oración de protección",
     },
-    related: [LINK.fear, LINK.psalm23, LINK.anxiety, LINK.strength],
+    related: [LINK.family, LINK.fear, LINK.psalm23, LINK.anxiety, LINK.strength],
     faqs: [
       {
         question: "¿Para qué sirve el Salmo 91?",
@@ -506,11 +512,388 @@ export const SPANISH_TOPICS: Record<string, SpanishTopic> = {
       },
     ],
   },
+
+  "bible-verses-for-grief": {
+    linkLabel: LINK.grief.label,
+    title: "Versículos para el duelo",
+    description:
+      "Versículos de consuelo para el duelo, una oración por la pérdida de un ser querido y un devocional corto. Dios está cerca de quien tiene el corazón roto.",
+    headings: {
+      eyebrow: "Biblia y duelo",
+      verses: "Versículos bíblicos para el duelo",
+      prayer: "Oración por la pérdida de un ser querido",
+    },
+    datePublished: PUBLISHED,
+    intro:
+      "El duelo no avanza en línea recta ni tiene una fecha límite. Tanto si la pérdida es reciente como si llevas meses cargándola en silencio, la Biblia no te apura ni le quita importancia a tu dolor. Aquí tienes versículos de consuelo, una oración para cuando faltan las palabras y un paso pequeño para hoy.",
+    verses: [
+      {
+        ref: "Salmo 34:18 (RV1909)",
+        text: "Cercano está Jehová a los quebrantados de corazón; y salvará a los contritos de espíritu.",
+        context: "Dios no se aleja de quien sufre. Es ahí donde el salmo dice que está cerca.",
+      },
+      {
+        ref: "Mateo 5:4 (RV1909)",
+        text: "Bienaventurados los que lloran: porque ellos recibirán consolación.",
+        context: "Jesús llama bienaventurados a los que lloran. Tus lágrimas no son falta de fe.",
+      },
+      {
+        ref: "Juan 11:25 (RV1909)",
+        text: "Dícele Jesús: Yo soy la resurrección y la vida: el que cree en mí, aunque esté muerto, vivirá.",
+        context: "Jesús le dijo esto a Marta cuando acababa de perder a su hermano Lázaro.",
+      },
+      {
+        ref: "Salmo 147:3 (RV1909)",
+        text: "El sana a los quebrantados de corazón, y liga sus heridas.",
+        context: "“Liga” quiere decir venda. Sanar de una pérdida toma tiempo, y Dios lo hace con cuidado.",
+      },
+      {
+        ref: "Apocalipsis 21:4 (RV1909)",
+        text: "Y limpiará Dios toda lágrima de los ojos de ellos; y la muerte no será más; y no habrá más llanto, ni clamor, ni dolor: porque las primeras cosas son pasadas.",
+        context: "El dolor es real, pero no es para siempre. Esta es la promesa del final de la historia.",
+      },
+    ],
+    prayer:
+      "Padre, estoy de duelo, y hay días en que el peso parece más de lo que puedo cargar. Tú sabes a quién perdí y conoces el vacío que dejó: las conversaciones que ya no tendremos, las costumbres que compartíamos y la tristeza que llega cuando menos la espero.\n\nGracias porque estás cerca de los que tienen el corazón roto. Consuélame donde nadie más puede llegar. Ayúdame a no avergonzarme de cuánto me duele ni de cuánto tiempo necesito para sanar.\n\nSostén mi esperanza cuando yo no pueda. Recuérdame que la muerte no tiene la última palabra.\n\nHasta el día en que ya no haya llanto, sé mi consuelo y mi fuerza, una mañana a la vez. En el nombre de Jesús, amén.",
+    actionStep:
+      "No lo cargues hoy en silencio. Di en voz alta el nombre de la persona que perdiste y cuéntale a Dios cómo estás, aunque solo puedas decir: “Me duele”. Después lee despacio el Salmo 34:18.",
+    devotional: {
+      heading: "Devocional de 5 minutos: Jesús también lloró",
+      passage: { ref: "Juan 11:33–35 (RV1909)", text: "Jesús entonces, como la vio llorando, y a los Judíos que habían venido juntamente con ella llorando, se conmovió en espíritu, y turbóse, Y dijo: ¿Dónde le pusisteis? Dícenle: Señor, ven, y ve. Y lloró Jesús." },
+      reflection:
+        "Jesús estaba a punto de resucitar a Lázaro. Sabía cómo terminaría ese día, y aun así lloró. No regañó a las hermanas por su tristeza ni las apuró para que se sintieran mejor. Primero las acompañó en su dolor.\n\nAsí se acerca Dios a tu duelo. No te mira de lejos esperando que lo superes. Llorar no es falta de fe: es algo que Jesús mismo hizo.",
+      question: "¿En qué parte de tu duelo necesitas recordar hoy que Dios te acompaña sin apurarte?",
+    },
+    reflectionQuestions: {
+      heading: "Para reflexionar o conversar",
+      questions: [
+        "¿Qué recuerdo de tu ser querido te da más consuelo hoy?",
+        "¿Dónde has sentido la cercanía de Dios en este tiempo, o dónde has sentido su ausencia?",
+        "¿Qué te gustaría que los demás entendieran sobre lo que estás viviendo?",
+      ],
+    },
+    discussionGuide: {
+      heading: "Para grupos pequeños y familias",
+      text: "Si viven esta pérdida en familia o en grupo, lean los versículos y la oración en voz alta. Después, dejen que cada persona responda una de las preguntas, si quiere, sin corregirla ni apurarla. No se trata de arreglar la tristeza de nadie, sino de acompañarse.\n\nSi pasa el tiempo y el dolor no deja vivir el día a día, un consejero o un grupo de apoyo para el duelo puede ser de gran ayuda.",
+    },
+    prayerCta: {
+      text: "¿Quieres una oración para tu pérdida? Cuéntanos a quién extrañas y qué momentos son los más difíciles, y recibe palabras escritas para ti.",
+      buttonLabel: "Crear una oración para mi duelo",
+    },
+    related: [LINK.psalm23, LINK.loneliness, LINK.depression, LINK.hope],
+  },
+
+  "bible-verses-for-depression": {
+    linkLabel: LINK.depression.label,
+    title: "Versículos para la depresión",
+    description:
+      "Versículos de la Biblia para la depresión y la tristeza profunda, una oración sencilla y un paso pequeño para hoy. Dios está cerca y hay ayuda para ti.",
+    headings: {
+      eyebrow: "Biblia y depresión",
+      verses: "Versículos bíblicos para la depresión",
+      prayer: "Oración para la depresión",
+    },
+    datePublished: PUBLISHED,
+    intro:
+      "Si hoy todo se siente pesado, queremos decirte dos cosas: hay ayuda para ti, y sentirte así no significa que tu fe haya fallado. La Biblia está llena de personas que sufrieron y se lo dijeron a Dios con sinceridad. Aquí tienes versículos para leer sin prisa, una oración para cuando no encuentras palabras y un paso pequeño.\n\nSi estás pensando en quitarte la vida o sientes que corres peligro, no esperes: llama ahora a la línea de crisis o al número de emergencia de tu país, o pídele a alguien de confianza que se quede contigo.",
+    verses: [
+      {
+        ref: "Salmo 34:18 (RV1909)",
+        text: "Cercano está Jehová a los quebrantados de corazón; y salvará a los contritos de espíritu.",
+        context: "Aunque lo sientas lejos, el salmo dice que Dios está cerca de quien tiene el corazón roto.",
+      },
+      {
+        ref: "Salmo 42:11 (RV1909)",
+        text: "¿Por qué te abates, oh alma mía, y por qué te conturbas en mí? Espera a Dios; porque aun le tengo de alabar.",
+        context: "El salmista le habla con sinceridad a su propia alma abatida. La fe y la tristeza pueden vivir en el mismo corazón.",
+      },
+      {
+        ref: "Isaías 43:2 (RV1909)",
+        text: "Cuando pasares por las aguas, yo seré contigo; y por los ríos, no te anegarán.",
+        context: "“Anegar” es ahogar. Dios no promete que no habrá aguas profundas, sino que estará contigo en ellas.",
+      },
+      {
+        ref: "Mateo 11:28 (RV1909)",
+        text: "Venid a mí todos los que estáis trabajados y cargados, que yo os haré descansar.",
+        context: "La invitación sigue en pie aunque lo único que puedas llevarle sea tu cansancio.",
+      },
+    ],
+    reflection:
+      "La depresión no es una señal de poca fe. El profeta Elías, después de una gran victoria, llegó a decirle a Dios: “Baste ya”. Dios no lo regañó. Lo dejó dormir y le dio de comer, dos veces, antes de pedirle que siguiera su camino (1 Reyes 19:4–8).\n\nLa depresión es una condición de salud que se puede tratar. Hablar con un médico o un psicólogo, ir a terapia o tomar un medicamento recetado no va en contra de la fe. Muchas veces Dios nos ayuda por medio de otras personas, y dejarlas entrar es un paso valiente.",
+    prayer:
+      "Padre, siento un cansancio que no sé explicar. Hay días en que hasta lo más sencillo me pesa. Tú ves la tristeza que escondo y los pensamientos que me desgastan.\n\nEncuéntrame aquí con tu misericordia. Recuérdame que no soy una carga para ti y que mi vida importa, incluso cuando no puedo sentirlo.\n\nDame fuerzas para hoy, no para todos los días que vienen. Rodéame de personas pacientes y buenas, y ayúdame a recibir apoyo, descanso y tratamiento sin vergüenza.\n\nSeñor, cuando la esperanza se sienta lejos, sostenla por mí. Quédate cerca en la oscuridad y recuérdame que este no es el final de mi historia. En el nombre de Jesús, amén.",
+    actionStep:
+      "Dile hoy a una persona de confianza cómo estás de verdad. No necesitas las palabras perfectas: “No estoy bien y necesito hablar” es suficiente para empezar.",
+    devotional: {
+      heading: "Devocional de 5 minutos para un día pesado",
+      passage: { ref: "Lamentaciones 3:22–23 (RV1909)", text: "Es por la misericordia de Jehová que no somos consumidos, porque nunca decayeron sus misericordias. Nuevas son cada mañana; grande es tu fidelidad." },
+      reflection:
+        "Quien escribió esto sufría de verdad: el libro se llama Lamentaciones. En medio de esa oscuridad dice algo sorprendente: “no somos consumidos”. El dolor es real, pero la misericordia de Dios no se acaba.\n\nFíjate en que esas misericordias son nuevas “cada mañana”. No tienes que cargar hoy con todos los días que vienen. Basta con recibir la ayuda de hoy, y mañana habrá más.",
+      question: "¿Qué ayuda necesitas pedirle a Dios, y a otra persona, solo para el día de hoy?",
+    },
+    discussionGuide: {
+      heading: "Si acompañas a alguien con depresión",
+      text: "Tu presencia tranquila vale más que cualquier respuesta. Escucha sin corregir ni apurar, y pregunta: “¿Cómo puedo ayudarte esta semana?”. Ofrécete para acompañar a la persona a una cita o a buscar un profesional.\n\nSi habla de no querer vivir, tómalo en serio. Pregúntale directamente si está pensando en quitarse la vida, quédate con ella y busquen ayuda de inmediato en una línea de crisis o en los servicios de emergencia.",
+    },
+    prayerCta: {
+      text: "¿Quieres una oración para lo que estás viviendo hoy? Cuéntanos lo que quieras, con pocas o muchas palabras, y recibe una oración personal.",
+      buttonLabel: "Crear una oración para mí",
+    },
+    related: [LINK.hope, LINK.loneliness, LINK.anxiety, LINK.psalm23],
+    faqs: [
+      {
+        question: "¿Qué dice la Biblia sobre la depresión?",
+        answer:
+          "La Biblia no usa la palabra “depresión” como la usamos hoy, pero muestra a personas de fe en una profunda tristeza, como Elías (1 Reyes 19) y los autores de varios salmos. En esos pasajes, Dios escucha, acompaña y cuida. El Salmo 34:18 dice: “Cercano está Jehová a los quebrantados de corazón”.",
+      },
+      {
+        question: "¿Es pecado tener depresión?",
+        answer:
+          "No. La depresión es una condición de salud, no una falta moral ni una prueba de poca fe. Necesita cuidado y tratamiento, igual que otras enfermedades.",
+      },
+      {
+        question: "¿Puedo orar y también ir al psicólogo o tomar medicamentos?",
+        answer:
+          "Sí. La oración y la atención profesional pueden ir juntas. Si ya tienes un tratamiento, no lo dejes ni lo cambies sin hablar con tu médico.",
+      },
+    ],
+  },
+
+  "bible-verses-for-loneliness": {
+    linkLabel: LINK.loneliness.label,
+    title: "Versículos para la soledad",
+    description:
+      "Versículos de la Biblia para la soledad, una oración y un paso sencillo para cuando sientes que nadie te ve. Dios promete estar contigo todos los días.",
+    headings: {
+      eyebrow: "Biblia y soledad",
+      verses: "Versículos bíblicos para la soledad",
+      prayer: "Oración para la soledad",
+    },
+    datePublished: PUBLISHED,
+    intro:
+      "La soledad puede doler en una casa vacía o en medio de mucha gente. A veces llega al mudarse lejos de la familia, después de una pérdida o sin una razón clara. La Biblia responde con una promesa que se repite de principio a fin: Dios está contigo. Aquí tienes versículos, una oración y un paso sencillo para acercarte a otros.",
+    verses: [
+      {
+        ref: "Deuteronomio 31:8 (RV1909)",
+        text: "Y Jehová es el que va delante de ti; él será contigo, no te dejará, ni te desamparará; no temas, ni te intimides.",
+        context: "Dios no solo te acompaña: también va delante de ti.",
+      },
+      {
+        ref: "Salmo 27:10 (RV1909)",
+        text: "Aunque mi padre y mi madre me dejaran, Jehová con todo me recogerá.",
+        context: "“Con todo” significa aun así. Aunque falten las personas más cercanas, Dios te recibe.",
+      },
+      {
+        ref: "Salmo 68:6 (RV1909)",
+        text: "El Dios que hace habitar en familia los solos.",
+        context: "Dios se fija en quien está solo y quiere darle un lugar donde pertenecer.",
+      },
+      {
+        ref: "Mateo 28:20 (RV1909)",
+        text: "He aquí, yo estoy con vosotros todos los días, hasta el fin del mundo.",
+        context: "Con estas palabras termina el Evangelio de Mateo: una promesa para todos los días.",
+      },
+      {
+        ref: "Salmo 25:16 (RV1909)",
+        text: "Mírame, y ten misericordia de mí; porque estoy solo y afligido.",
+        context: "La Biblia le pone palabras a la soledad. Puedes decirle a Dios exactamente cómo te sientes.",
+      },
+    ],
+    reflection:
+      "Estar a solas y sentir soledad no son lo mismo. Un rato a solas puede dar descanso; la soledad se siente como una ausencia. Dios está tan presente en un cuarto vacío como en una iglesia llena, y recordarlo puede aliviar parte del peso.\n\nPero Dios también nos hizo para vivir con otros, y muchas veces responde a la soledad por medio de personas. Por eso el camino tiene dos partes: apoyarte en él y atreverte a buscar a alguien. Si la soledad dura mucho o viene con una tristeza que no se va, cuéntaselo a un médico, a un consejero o a tu pastor.",
+    prayer:
+      "Padre, hoy la soledad me pesa. Tú conoces mi deseo de que alguien me vea, me escuche y me quiera.\n\nGracias porque prometiste no dejarme ni desampararme. Ayúdame a sentir que estás cerca, aquí mismo, en este silencio.\n\nLlévame a un lugar donde pueda pertenecer. Pon en mi camino a personas buenas y dame valor para buscarlas en lugar de esconderme. Muéstrame también a quién puedo acompañar yo.\n\nMientras tanto, sé tú mi compañía. En el nombre de Jesús, amén.",
+    actionStep:
+      "Da hoy un paso pequeño hacia alguien: manda un mensaje a una persona con la que hace tiempo no hablas, acepta una invitación o llama a un familiar. Después cuéntale a Dios en dos minutos cómo te sientes.",
+    prayerCta: {
+      text: "¿Te sientes así por algo en especial? Cuéntanos qué estás viviendo y recibe una oración personal.",
+      buttonLabel: "Crear una oración para la soledad",
+    },
+    related: [LINK.depression, LINK.grief, LINK.hope, LINK.peace],
+  },
+
+  "prayer-for-protection-over-my-family": {
+    linkLabel: LINK.family.label,
+    title: "Oración de protección para mi familia",
+    description:
+      "Una oración de protección para tu familia, tus hijos y tu hogar, con versículos de la Biblia sobre el cuidado de Dios y un paso sencillo para esta noche.",
+    headings: {
+      eyebrow: "Biblia y familia",
+      verses: "Versículos de protección para la familia",
+      prayer: "Oración de protección para mi familia",
+    },
+    datePublished: PUBLISHED,
+    intro:
+      "Cuando amas a tu familia quieres protegerla, y también te preocupas, porque no puedes cuidar cada camino que recorren ni cada decisión que toman. Lo que sí puedes hacer es ponerlos cada día en las manos de Dios. Aquí tienes versículos sobre su cuidado, una oración por tu hogar y un paso sencillo.",
+    verses: [
+      {
+        ref: "Salmo 121:7–8 (RV1909)",
+        text: "Jehová te guardará de todo mal: él guardará tu alma. Jehová guardará tu salida y tu entrada, desde ahora y para siempre.",
+        context: "Dios cuida las salidas y los regresos de cada día, también cuando tú no puedes estar.",
+      },
+      {
+        ref: "Números 6:24–26 (RV1909)",
+        text: "Jehová te bendiga, y te guarde: Haga resplandecer Jehová su rostro sobre ti, y haya de ti misericordia: Jehová alce a ti su rostro, y ponga en ti paz.",
+        context: "Es la bendición que Dios les dio a los sacerdotes para su pueblo. Puedes decirla sobre tus hijos.",
+      },
+      {
+        ref: "Proverbios 18:10 (RV1909)",
+        text: "Torre fuerte es el nombre de Jehová: a él correrá el justo, y será levantado.",
+        context: "“Levantado” aquí significa puesto a salvo, en un lugar alto. La seguridad está en Dios, no solo en nuestra vigilancia.",
+      },
+      {
+        ref: "Isaías 54:13 (RV1909)",
+        text: "Y todos tus hijos serán enseñados de Jehová; y multiplicará la paz de tus hijos.",
+        context: "Dios se ocupa también del corazón y de la paz de los hijos, no solo de su seguridad física.",
+      },
+      {
+        ref: "2 Tesalonicenses 3:3 (RV1909)",
+        text: "Mas fiel es el Señor, que os confirmará y guardará del mal.",
+        context: "“Confirmará” quiere decir que los hará firmes. Nuestra confianza se apoya en la fidelidad de Dios.",
+      },
+    ],
+    reflection:
+      "Orar por la protección de tu familia no es un escudo mágico. Las familias de fe también pasan por momentos duros. Lo que hace esta oración es llevar a los tuyos de tus manos, que no alcanzan para todo, a las manos de quien los ama aún más que tú.\n\nEse cambio importa, porque el miedo a todo lo que podría pasar puede adueñarse de un hogar. Ora, toma las medidas prudentes que estén a tu alcance y vuelve a entregárselos a Dios cada vez que la preocupación regrese.\n\nSi alguien de tu familia corre peligro en casa o fuera de ella, busca ayuda de inmediato con las autoridades o los servicios de emergencia. Pedir ayuda también es proteger.",
+    prayer:
+      "Padre, pongo a mi familia en tus manos. Tú conoces a cada uno por su nombre: [di aquí sus nombres].\n\nGuarda su salida y su entrada, su cuerpo y su corazón. Protégelos del mal que veo y del que no veo. Donde yo no pueda estar, quédate tú.\n\nCuida a los que están lejos y a los que viajan. Danos sabiduría para tomar buenas decisiones y personas buenas a nuestro alrededor.\n\nCalma en mí el miedo que quiere controlarlo todo. Acércanos a ti y que tu paz descanse sobre nuestro hogar. En el nombre de Jesús, amén.",
+    actionStep:
+      "Esta noche ora por cada persona de tu familia por su nombre, en voz alta si puedes. Hazlo costumbre: una bendición de un minuto en la puerta, en la mesa o antes de dormir.",
+    prayerCta: {
+      text: "¿Te preocupa algo específico de tu familia? Cuéntanos qué pasa y recibe una oración de protección para esa situación.",
+      buttonLabel: "Crear una oración por mi familia",
+    },
+    related: [LINK.psalm91, LINK.marriage, LINK.fear, LINK.provision],
+  },
+
+  "prayer-for-a-struggling-marriage": {
+    linkLabel: LINK.marriage.label,
+    title: "Oración por un matrimonio en crisis",
+    description:
+      "Una oración por un matrimonio en crisis, versículos de la Biblia sobre el amor y el perdón y un paso sencillo para acercarse de nuevo.",
+    headings: {
+      eyebrow: "Biblia y matrimonio",
+      verses: "Versículos bíblicos para el matrimonio",
+      prayer: "Oración por mi matrimonio",
+    },
+    datePublished: PUBLISHED,
+    intro:
+      "Hay temporadas en que el matrimonio se parece más a sobrevivir bajo el mismo techo que a caminar juntos: la distancia, las mismas discusiones, el amor escondido debajo del cansancio. No necesitas tenerlo todo resuelto para llevárselo a Dios. Aquí tienes versículos, una oración y un paso sencillo.\n\nEsta página habla de problemas difíciles, no de violencia. Si tu pareja te golpea, te amenaza o te controla, tu seguridad es lo primero: busca a alguien de confianza o llama a una línea de ayuda o a los servicios de emergencia de tu país.",
+    verses: [
+      {
+        ref: "1 Corintios 13:4–5 (RV1909)",
+        text: "La caridad es sufrida, es benigna; la caridad no tiene envidia, la caridad no hace sinrazón, no se ensancha; No es injuriosa, no busca lo suyo, no se irrita, no piensa el mal.",
+        context: "En esta versión, “caridad” significa amor y “sufrida” significa paciente. Pablo describe el amor como algo que se practica cada día.",
+      },
+      {
+        ref: "Eclesiastés 4:9–10 (RV1909)",
+        text: "Mejores son dos que uno; porque tienen mejor paga de su trabajo. Porque si cayeren, el uno levantará a su compañero: mas ¡ay del solo! que cuando cayere, no habrá segundo que lo levante.",
+        context: "Dos personas pueden levantarse la una a la otra. Un mal momento también puede ser una oportunidad para hacerlo.",
+      },
+      {
+        ref: "Efesios 4:2–3 (RV1909)",
+        text: "Con toda humildad y mansedumbre, con paciencia soportando los unos a los otros en amor; Solícitos a guardar la unidad del Espíritu en el vínculo de la paz.",
+        context: "La unidad se cuida con humildad y paciencia de los dos lados. “Soportar” aquí es tenerse paciencia, no aguantar maltrato.",
+      },
+      {
+        ref: "Efesios 4:32 (RV1909)",
+        text: "Antes sed los unos con los otros benignos, misericordiosos, perdonándoos los unos a los otros, como también Dios os perdonó en Cristo.",
+        context: "El perdón abre una puerta. La confianza se reconstruye después, con el tiempo y con hechos.",
+      },
+    ],
+    reflection:
+      "Es fácil repasar la lista de errores del otro. Cuesta más preguntarse: “¿Qué me toca a mí?”. Esa pregunta no te hace responsable de todo, pero sí te da un lugar por donde empezar.\n\nTampoco tienen que hacerlo sin ayuda. Un consejero matrimonial, un pastor o un sacerdote con experiencia puede ayudarlos a escucharse de nuevo. Buscar apoyo a tiempo no es un fracaso.\n\nOrar por tu matrimonio no garantiza lo que decidirá la otra persona. Sí te permite caminar con Dios en medio de esto, con honestidad y con esperanza.",
+    prayer:
+      "Padre, mi matrimonio está pasando por un momento difícil, y hay días en que no sé cómo acortar la distancia entre nosotros. Tú conoces cada palabra que nos dijimos y cada herida que llevamos.\n\nAblanda mi corazón donde se ha endurecido. Dame paciencia cuando siento que ya no me queda. Donde hay amargura, trae perdón. Donde hay silencio, abre un camino para volver a hablar.\n\nDanos sabiduría para pedir ayuda y humildad para recibirla. Sana lo que no podemos sanar por nuestra cuenta.\n\nMuéstrame qué me toca cambiar a mí, y empieza por ahí. En el nombre de Jesús, amén.",
+    actionStep:
+      "Antes de repasar otra vez los errores de tu pareja, lee 1 Corintios 13:4–5 y pregúntale a Dios en qué puedes crecer tú esta semana. Después da un paso pequeño hoy: un gracias sincero, una disculpa o diez minutos juntos sin teléfonos.",
+    prayerCta: {
+      text: "¿Qué está pasando en tu matrimonio? Cuéntanos lo que quieras compartir y recibe una oración basada en la Biblia para su situación.",
+      buttonLabel: "Crear una oración por mi matrimonio",
+    },
+    related: [LINK.family, LINK.peace, LINK.hope, LINK.strength],
+  },
+
+  "prayer-for-financial-provision": {
+    linkLabel: LINK.provision.label,
+    title: "Oración por provisión económica",
+    description:
+      "Una oración por provisión económica para cuando el dinero no alcanza, versículos de la Biblia sobre el cuidado de Dios y un paso práctico para hoy.",
+    headings: {
+      eyebrow: "Biblia y finanzas",
+      verses: "Versículos bíblicos sobre la provisión de Dios",
+      prayer: "Oración por provisión económica",
+    },
+    datePublished: PUBLISHED,
+    intro:
+      "La preocupación por el dinero se mete en todo: las cuentas a medianoche, el susto cuando llega una factura, la vergüenza de no estar donde esperabas. Dios no es ajeno a eso, y pasar por dificultades no significa que lo hayas decepcionado. Aquí tienes versículos sobre su provisión, una oración para cuando el dinero no alcanza y un paso práctico.",
+    verses: [
+      {
+        ref: "Mateo 6:26 (RV1909)",
+        text: "Mirad las aves del cielo, que no siembran, ni siegan, ni allegan en alfolíes; y vuestro Padre celestial las alimenta. ¿No sois vosotros mucho mejores que ellas?",
+        context: "“Alfolíes” son graneros. Si Dios alimenta a las aves, tampoco se ha olvidado de ti.",
+      },
+      {
+        ref: "Mateo 6:33 (RV1909)",
+        text: "Mas buscad primeramente el reino de Dios y su justicia, y todas estas cosas os serán añadidas.",
+        context: "Jesús habla aquí de comida, bebida y ropa: lo necesario para vivir. Nos invita a poner a Dios primero y a confiar en su cuidado.",
+      },
+      {
+        ref: "Filipenses 4:19 (RV1909)",
+        text: "Mi Dios, pues, suplirá todo lo que os falta conforme a sus riquezas en gloria en Cristo Jesús.",
+        context: "Pablo escribió esto para dar gracias a una iglesia que lo había ayudado con dinero. Dios suele proveer por medio de otras personas.",
+      },
+      {
+        ref: "Hebreos 13:5 (RV1909)",
+        text: "Sean las costumbres vuestras sin avaricia; contentos de lo presente; porque él dijo: No te desampararé, ni te dejaré.",
+        context: "La razón para estar tranquilos no es cuánto tenemos, sino quién no nos deja.",
+      },
+      {
+        ref: "Mateo 6:11 (RV1909)",
+        text: "Danos hoy nuestro pan cotidiano.",
+        context: "Jesús nos enseñó a pedir lo de hoy. Está bien orar por algo tan concreto como la comida.",
+      },
+    ],
+    reflection:
+      "Dios promete cuidar de nosotros, no hacernos ricos. El mismo Pablo que escribió “suplirá todo lo que os falta” también pasó hambre y necesidad (Filipenses 4:12). La falta de dinero no es un castigo ni una señal de poca fe.\n\nConfiar en Dios y actuar van juntos: hacer un presupuesto, hablar con quien le debes, buscar trabajo o pedir ayuda a tu iglesia o a una organización de tu comunidad.\n\nCuídate de quien te prometa dinero o un milagro económico a cambio de una ofrenda. El cuidado de Dios no se compra.",
+    prayer:
+      "Padre, las cuentas no salen y la preocupación me sigue hasta la noche. Tú sabes exactamente cuánto debo, qué me falta y qué me da miedo.\n\nGracias porque cuidas hasta de las aves. Danos hoy nuestro pan de cada día. Provee lo que mi familia necesita: trabajo, alimento, un techo y salud.\n\nDame sabiduría para usar bien lo que tengo, valor para hablar con sinceridad de mis deudas y humildad para aceptar ayuda.\n\nCalma la angustia que me dice que todo depende de mí. Ayúdame a buscarte primero, y cuando tenga más de lo necesario, haz que me acuerde de compartir. En el nombre de Jesús, amén.",
+    actionStep:
+      "Escribe la cantidad que más te preocupa y, debajo, Filipenses 4:19. Luego da hoy un paso práctico: una conversación sincera, un pago pequeño o una lista de tus gastos del mes.",
+    prayerCta: {
+      text: "¿Hay una deuda, una factura o un gasto que te quita el sueño? Cuéntanos qué enfrentas y recibe una oración para tu situación.",
+      buttonLabel: "Crear una oración por provisión",
+    },
+    related: [LINK.anxiety, LINK.family, LINK.peace, LINK.hope],
+    faqs: [
+      {
+        question: "¿Está bien pedirle dinero a Dios?",
+        answer:
+          "Sí, puedes pedirle lo que necesitas con toda confianza. Jesús enseñó a orar: “Danos hoy nuestro pan cotidiano” (Mateo 6:11). La Biblia también invita a estar contentos con lo que tenemos y a no poner el corazón en el dinero (Hebreos 13:5).",
+      },
+      {
+        question: "¿Qué significa “Mi Dios, pues, suplirá todo lo que os falta”?",
+        answer:
+          "Es una frase de Filipenses 4:19. Pablo se la escribe a una iglesia generosa que lo había ayudado, y les asegura que Dios cuidará también de ellos. Habla de necesidades, no de lujos ni de riqueza garantizada.",
+      },
+    ],
+  },
 };
 
 /** Sections of the /es/topics hub. Every Spanish topic belongs to one. */
 export const SPANISH_TOPIC_GROUPS: Array<{ title: string; slugs: string[] }> = [
   { title: "Ansiedad, miedo y paz", slugs: ["anxiety", "fear", "peace"] },
+  {
+    title: "Duelo, depresión y soledad",
+    slugs: ["bible-verses-for-grief", "bible-verses-for-depression", "bible-verses-for-loneliness"],
+  },
+  {
+    title: "Familia y finanzas",
+    slugs: [
+      "prayer-for-protection-over-my-family",
+      "prayer-for-a-struggling-marriage",
+      "prayer-for-financial-provision",
+    ],
+  },
   { title: "Esperanza, fortaleza y sanidad", slugs: ["hope", "strength", "healing"] },
   { title: "Salmos", slugs: ["psalm-23", "psalm-91"] },
 ];

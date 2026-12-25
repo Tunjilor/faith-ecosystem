@@ -131,7 +131,7 @@ export default function TopicPage({ params }: Props) {
           {headings.eyebrow}
         </div>
         <h1 className="mt-4 text-4xl font-extrabold text-white md:text-5xl">{data.title}</h1>
-        <p className="mt-4 max-w-2xl text-sm leading-7 text-white/65 md:text-base">{data.intro}</p>
+        <p className="mt-4 max-w-2xl whitespace-pre-line text-sm leading-7 text-white/65 md:text-base">{data.intro}</p>
       </header>
 
       {/* ── Full passage quote (optional — scripture passage pages) ── */}
