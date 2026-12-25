@@ -2,47 +2,75 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { TOPICS, TOPIC_SLUGS, getTopic } from "../data";
+import { TOPIC_SLUGS, getTopic } from "../data";
+import { getSpanishTopic } from "../data.es";
 import ShareBlock from "./ShareBlock";
 import GuestEmailCaptureClient from "@/components/GuestEmailCaptureClient";
-
-export const dynamic = "force-static";
+import { hreflangAlternates, withLocale } from "@/lib/i18n/config";
+import { topics } from "@/lib/i18n/dictionaries/topics";
+import { localizedHref } from "@/lib/i18n/links";
+import { getLocale } from "@/lib/i18n/server";
 
 type Props = { params: { topic: string } };
 
-export function generateStaticParams() {
-  return TOPIC_SLUGS.map((topic) => ({ topic }));
+/** The topic in the page's language; Spanish falls back to English when untranslated. */
+function loadTopic(slug: string) {
+  const english = getTopic(slug);
+  if (!english) return null;
+  const spanish = getLocale() === "es" ? getSpanishTopic(slug) : undefined;
+  if (spanish) {
+    return { data: { ...spanish, topic: english.topic, label: spanish.linkLabel }, headings: spanish.headings, locale: "es" as const };
+  }
+  const label = english.label ?? english.topic.charAt(0).toUpperCase() + english.topic.slice(1);
+  return {
+    data: english,
+    headings: {
+      eyebrow: `Scripture for ${label}`,
+      verses: `Key Bible Verses for ${label}`,
+      prayer: `A Prayer for ${label}`,
+    },
+    locale: "en" as const,
+  };
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const data = getTopic(params.topic);
-  if (!data) return { title: "Topic not found" };
+  const loaded = loadTopic(params.topic);
+  if (!loaded) return { title: "Topic not found" };
+  const { data, locale } = loaded;
+  const path = `/topics/${data.topic}`;
+  const url = withLocale(path, locale);
+  const languages = hreflangAlternates(path);
+  const image = locale === "es" ? "/brand/og-default-es.png" : "/brand/og-quiz.png";
 
   return {
     // Absolute title bypasses the root layout's "%s | Faith Companion AI" template,
     // avoiding double-branding. Keep `${data.title}` short so the total stays < 60 chars.
     title: { absolute: `${data.title} | Faith Companion AI` },
     description: data.description,
-    alternates: { canonical: `/topics/${data.topic}` },
+    alternates: { canonical: url, ...(languages ? { languages } : {}) },
     openGraph: {
       title: `${data.title} | Faith Companion AI`,
       description: data.description,
-      url: `https://faithcompanionai.com/topics/${data.topic}`,
+      url: `https://faithcompanionai.com${url}`,
+      ...(locale === "es" ? { locale: "es_LA" } : {}),
       type: "article",
-      images: [{ url: "/brand/og-quiz.png", width: 1200, height: 630, alt: data.title }],
+      images: [{ url: image, width: 1200, height: 630, alt: data.title }],
     },
     twitter: {
       card: "summary_large_image",
       title: data.title,
       description: data.description,
-      images: ["/brand/og-quiz.png"],
+      images: [image],
     },
   };
 }
 
 export default function TopicPage({ params }: Props) {
-  const data = getTopic(params.topic);
-  if (!data) notFound();
+  const loaded = loadTopic(params.topic);
+  if (!loaded) notFound();
+  const { data, headings, locale } = loaded;
+  const t = topics[locale].topic;
+  const href = (path: string) => localizedHref(path, locale);
 
   const otherTopics = TOPIC_SLUGS.filter((s) => s !== data.topic);
 
@@ -56,7 +84,8 @@ export default function TopicPage({ params }: Props) {
     ...(articleDate ? { dateModified: articleDate } : {}),
     author: { "@type": "Organization", name: "Faith Companion AI" },
     publisher: { "@type": "Organization", name: "Faith Companion AI", url: "https://faithcompanionai.com" },
-    mainEntityOfPage: { "@type": "WebPage", "@id": `https://faithcompanionai.com/topics/${data.topic}` },
+    mainEntityOfPage: { "@type": "WebPage", "@id": `https://faithcompanionai.com${withLocale(`/topics/${data.topic}`, locale)}` },
+    ...(locale === "es" ? { inLanguage: "es" } : {}),
   };
 
   // FAQPage structured data — emitted only when a page supplies an FAQ (for "People Also Ask" eligibility).
@@ -65,6 +94,7 @@ export default function TopicPage({ params }: Props) {
       ? {
           "@context": "https://schema.org",
           "@type": "FAQPage",
+          ...(locale === "es" ? { inLanguage: "es" } : {}),
           mainEntity: data.faqs.map((f) => ({
             "@type": "Question",
             name: f.question,
@@ -72,9 +102,6 @@ export default function TopicPage({ params }: Props) {
           })),
         }
       : null;
-
-  const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
-  const label = data.label ?? capitalize(data.topic);
 
   return (
     <>
@@ -91,9 +118,9 @@ export default function TopicPage({ params }: Props) {
 
       {/* Breadcrumb */}
       <nav className="mb-6 flex items-center gap-2 text-xs text-white/40">
-        <Link href="/" className="hover:text-white">Home</Link>
+        <Link href={href("/")} className="hover:text-white">{t.home}</Link>
         <span>›</span>
-        <Link href="/resources" className="hover:text-white">Resources</Link>
+        <Link href={href(t.parent.href)} className="hover:text-white">{t.parent.label}</Link>
         <span>›</span>
         <span className="text-white/60">{data.title}</span>
       </nav>
@@ -101,7 +128,7 @@ export default function TopicPage({ params }: Props) {
       {/* Hero */}
       <header className="mb-8">
         <div className="inline-flex rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-semibold text-white/60">
-          Scripture for {label}
+          {headings.eyebrow}
         </div>
         <h1 className="mt-4 text-4xl font-extrabold text-white md:text-5xl">{data.title}</h1>
         <p className="mt-4 max-w-2xl text-sm leading-7 text-white/65 md:text-base">{data.intro}</p>
@@ -122,7 +149,7 @@ export default function TopicPage({ params }: Props) {
       {/* ── What this passage means (optional — passage pages) ── */}
       {data.meaning && (
         <section className="mb-10">
-          <h2 className="text-2xl font-bold text-white md:text-3xl">What this passage means</h2>
+          <h2 className="text-2xl font-bold text-white md:text-3xl">{t.meaning}</h2>
           <div className="mt-6 rounded-[22px] border border-white/10 bg-white/5 p-6 md:p-8">
             <p className="whitespace-pre-line text-sm leading-7 text-white/75">{data.meaning}</p>
           </div>
@@ -133,7 +160,7 @@ export default function TopicPage({ params }: Props) {
       {data.verses.length > 0 && (
       <section>
         <h2 className="text-2xl font-bold text-white md:text-3xl">
-          Key Bible Verses for {label}
+          {headings.verses}
         </h2>
 
         <div className="mt-6 space-y-4">
@@ -153,9 +180,9 @@ export default function TopicPage({ params }: Props) {
 
         {!data.prayerCta && (
           <div className="mt-6 rounded-[20px] border border-white/10 bg-black/20 p-4 text-center text-sm text-white/55">
-            Want a verse tailored to your specific situation?{" "}
-            <Link href="/tools/verse" className="font-semibold text-orange-300 hover:text-orange-200">
-              Generate a personalized verse →
+            {t.verseHint}{" "}
+            <Link href={href("/tools/verse")} className="font-semibold text-orange-300 hover:text-orange-200">
+              {t.verseHintLink}
             </Link>
           </div>
         )}
@@ -259,7 +286,7 @@ export default function TopicPage({ params }: Props) {
       {/* ── Reflection (optional) ── */}
       {data.reflection && (
         <section className="mt-12">
-          <h2 className="text-2xl font-bold text-white md:text-3xl">Reflection</h2>
+          <h2 className="text-2xl font-bold text-white md:text-3xl">{t.reflection}</h2>
           <div className="mt-6 rounded-[22px] border border-white/10 bg-white/5 p-6 md:p-8">
             <p className="whitespace-pre-line text-sm leading-7 text-white/75">
               {data.reflection}
@@ -271,11 +298,10 @@ export default function TopicPage({ params }: Props) {
       {/* ── Prayer ── */}
       <section className="mt-12">
         <h2 className="text-2xl font-bold text-white md:text-3xl">
-          A Prayer for {label}
+          {headings.prayer}
         </h2>
         <p className="mt-2 text-sm text-white/55">
-          Use this prayer as-is, or let it guide your own words. There is no perfect formula — God
-          cares about honesty, not performance.
+          {t.prayerNote}
         </p>
 
         <div className="mt-6 rounded-[22px] border border-white/10 bg-white/5 p-6 md:p-8">
@@ -298,8 +324,8 @@ export default function TopicPage({ params }: Props) {
 
         {!data.prayerCta && (
           <div className="mt-4 text-center text-sm text-white/55">
-            <Link href="/tools/prayer" className="font-semibold text-orange-300 hover:text-orange-200">
-              Generate a personal prayer for your exact situation →
+            <Link href={href("/tools/prayer")} className="font-semibold text-orange-300 hover:text-orange-200">
+              {t.prayerHintLink}
             </Link>
           </div>
         )}
@@ -319,7 +345,7 @@ export default function TopicPage({ params }: Props) {
             </p>
             <div className="mt-6 rounded-[18px] border border-orange-400/20 bg-orange-500/5 p-5">
               <div className="text-xs font-semibold uppercase tracking-wide text-orange-300/80">
-                Sit with this
+                {t.question}
               </div>
               <p className="mt-2 text-sm leading-7 text-white/85">{data.devotional.question}</p>
             </div>
@@ -359,7 +385,7 @@ export default function TopicPage({ params }: Props) {
       {/* ── One small step (optional) ── */}
       {data.actionStep && (
         <section className="mt-12">
-          <h2 className="text-2xl font-bold text-white md:text-3xl">One Small Step</h2>
+          <h2 className="text-2xl font-bold text-white md:text-3xl">{t.actionStep}</h2>
           <div className="mt-6 rounded-[22px] border border-white/10 bg-white/5 p-6 md:p-8">
             <div className="flex gap-4">
               <div className="mt-0.5 flex h-8 w-8 flex-none items-center justify-center rounded-full bg-orange-500/20 text-sm font-bold text-orange-300">
@@ -412,7 +438,7 @@ export default function TopicPage({ params }: Props) {
           <p className="mx-auto max-w-xl text-sm leading-7 text-white/70">{data.prayerCta.text}</p>
           <div className="mt-6">
             <Link
-              href="/tools/prayer"
+              href={href("/tools/prayer")}
               className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-gradient-to-r from-purple-600 to-orange-500 px-6 py-3 text-sm font-semibold text-white transition hover:opacity-95"
             >
               {data.prayerCta.buttonLabel}
@@ -429,7 +455,7 @@ export default function TopicPage({ params }: Props) {
       {/* ── FAQ (optional — paired with FAQPage JSON-LD above) ── */}
       {data.faqs && data.faqs.length > 0 && (
         <section className="mt-12">
-          <h2 className="text-2xl font-bold text-white md:text-3xl">Frequently Asked Questions</h2>
+          <h2 className="text-2xl font-bold text-white md:text-3xl">{t.faqs}</h2>
           <div className="mt-6 space-y-4">
             {data.faqs.map((f, i) => (
               <div key={i} className="rounded-[22px] border border-white/10 bg-white/5 p-6">
@@ -442,21 +468,21 @@ export default function TopicPage({ params }: Props) {
       )}
 
       {/* ── Daily-verse email capture (logged-out visitors only) ──
-          Client-gated: this route is force-static, so the server gate can't see
-          the session. The footer instance hides on /topics/* to avoid a double ask. */}
+          The daily email is English-only, so Spanish pages leave it out. The footer
+          instance hides on /topics/* to avoid a double ask. */}
       <div className="mt-12">
-        <GuestEmailCaptureClient source={`topic:${data.topic}`} />
+        <GuestEmailCaptureClient source={`topic:${data.topic}`} hideOnSpanish />
       </div>
 
       {/* ── Related (explicit) or Explore other topics (auto) ── */}
       {data.related && data.related.length > 0 ? (
         <section className="mt-12">
-          <h2 className="text-xl font-bold text-white">Related</h2>
+          <h2 className="text-xl font-bold text-white">{t.related}</h2>
           <div className="mt-4 grid gap-3 sm:grid-cols-3">
             {data.related.map((r) => (
               <Link
                 key={r.slug}
-                href={`/topics/${r.slug}`}
+                href={href(`/topics/${r.slug}`)}
                 className="rounded-[18px] border border-white/10 bg-white/5 px-5 py-4 text-sm font-semibold text-white/75 transition hover:bg-white/10 hover:text-white"
               >
                 {r.label}

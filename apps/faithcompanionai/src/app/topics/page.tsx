@@ -2,32 +2,50 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { TOPICS, TOPIC_SLUGS, TOPIC_GROUPS, getTopic } from "./data";
+import { SPANISH_TOPIC_GROUPS, getSpanishTopic } from "./data.es";
+import { hreflangAlternates, withLocale } from "@/lib/i18n/config";
+import { topics } from "@/lib/i18n/dictionaries/topics";
+import { localizedHref } from "@/lib/i18n/links";
+import { localizedMetadata } from "@/lib/i18n/metadata";
+import { getLocale } from "@/lib/i18n/server";
 
-export const dynamic = "force-static";
-
-export const metadata: Metadata = {
-  title: "Prayer & Bible Verse Library",
-  description:
-    "Browse the full Faith Companion library — public-domain Bible verses, written prayers, and Scripture passage guides for anxiety, grief, marriage, money, faith, and more.",
-  alternates: { canonical: "/topics" },
-  openGraph: {
-    title: "Prayer & Bible Verse Library | Faith Companion AI",
+export function generateMetadata(): Metadata {
+  if (getLocale() === "es") {
+    const page = {
+      title: "Versículos y oraciones por tema",
+      description:
+        "Versículos y oraciones para la ansiedad, el miedo, la paz, la esperanza, la fortaleza y la sanidad, además del Salmo 23 y el Salmo 91 explicados.",
+      ogTitle: "Versículos y oraciones por tema | Faith Companion AI",
+      image: "/brand/og-default-es.png",
+      imageAlt: "Faith Companion AI: versículos y oraciones por tema",
+    };
+    return localizedMetadata("/topics", "es", { en: page, es: page });
+  }
+  return {
+    title: "Prayer & Bible Verse Library",
     description:
-      "Scripture, prayers, and passage guides for life's hardest moments — grouped by theme. All free, all grounded in God's Word.",
-    url: "https://faithcompanionai.com/topics",
-    type: "website",
-    images: [{ url: "/brand/og-quiz.png", width: 1200, height: 630, alt: "Faith Companion AI — Prayer & Bible Verse Library" }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Prayer & Bible Verse Library | Faith Companion AI",
-    description: "Bible verses, prayers, and passage guides for every season — grouped by theme.",
-    images: ["/brand/og-quiz.png"],
-  },
-};
+      "Browse the full Faith Companion library — public-domain Bible verses, written prayers, and Scripture passage guides for anxiety, grief, marriage, money, faith, and more.",
+    alternates: { canonical: "/topics", languages: hreflangAlternates("/topics") },
+    openGraph: {
+      title: "Prayer & Bible Verse Library | Faith Companion AI",
+      description:
+        "Scripture, prayers, and passage guides for life's hardest moments — grouped by theme. All free, all grounded in God's Word.",
+      url: "https://faithcompanionai.com/topics",
+      type: "website",
+      images: [{ url: "/brand/og-quiz.png", width: 1200, height: 630, alt: "Faith Companion AI — Prayer & Bible Verse Library" }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: "Prayer & Bible Verse Library | Faith Companion AI",
+      description: "Bible verses, prayers, and passage guides for every season — grouped by theme.",
+      images: ["/brand/og-quiz.png"],
+    },
+  };
+}
 
-export default function TopicsHubPage() {
-  // Build the sections from the data so the hub never drifts out of date:
+/** Sections built from the data so the hub never drifts out of date. */
+function englishSections() {
+  // Made of:
   //  - the editorial groups (TOPIC_GROUPS),
   //  - "Scripture Passages" derived from any page with a `passage` field,
   //  - "More Topics" — any remaining page, so nothing can ever be orphaned.
@@ -42,23 +60,32 @@ export default function TopicsHubPage() {
     ...(moreSlugs.length ? [{ title: "More Topics", slugs: moreSlugs }] : []),
   ];
 
+  return sections;
+}
+
+export default function TopicsHubPage() {
+  const locale = getLocale();
+  const t = topics[locale].hub;
+  const sections = locale === "es" ? SPANISH_TOPIC_GROUPS : englishSections();
+  const topicFor = (slug: string) => (locale === "es" ? getSpanishTopic(slug) : getTopic(slug));
+
   const allSlugs = sections.flatMap((s) => s.slugs);
 
   const schema = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "Faith Companion AI — Prayer & Bible Verse Library",
-    description:
-      "A library of Scripture-grounded pages — Bible verses, written prayers, and passage guides for life's hardest moments, grouped by theme.",
-    url: "https://faithcompanionai.com/topics",
+    name: t.schemaName,
+    description: t.schemaDescription,
+    url: `https://faithcompanionai.com${withLocale("/topics", locale)}`,
+    ...(locale === "es" ? { inLanguage: "es" } : {}),
     mainEntity: {
       "@type": "ItemList",
       numberOfItems: allSlugs.length,
       itemListElement: allSlugs.map((slug, i) => ({
         "@type": "ListItem",
         position: i + 1,
-        url: `https://faithcompanionai.com/topics/${slug}`,
-        name: getTopic(slug)?.title ?? slug,
+        url: `https://faithcompanionai.com${withLocale(`/topics/${slug}`, locale)}`,
+        name: topicFor(slug)?.title ?? slug,
       })),
     },
   };
@@ -73,16 +100,13 @@ export default function TopicsHubPage() {
       {/* Hero */}
       <header className="mb-10">
         <div className="inline-flex rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-semibold text-white/60">
-          The Library
+          {t.eyebrow}
         </div>
         <h1 className="mt-4 text-4xl font-extrabold text-white md:text-5xl">
-          Bible Verses &amp; Prayers for Every Season
+          {t.heading}
         </h1>
         <p className="mt-4 max-w-2xl text-sm leading-7 text-white/65 md:text-base">
-          A growing library of Scripture-grounded pages for the moments life actually brings —
-          fear, grief, a hard marriage, a new job, a wandering child, a faith that feels distant.
-          Every page pairs public-domain Bible verses with a written prayer you can pray right now
-          and one small step. Browse by theme below.
+          {t.intro}
         </p>
       </header>
 
@@ -93,19 +117,19 @@ export default function TopicsHubPage() {
             <h2 className="text-2xl font-bold text-white md:text-3xl">{section.title}</h2>
             <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {section.slugs.map((slug) => {
-                const data = getTopic(slug);
+                const data = topicFor(slug);
                 if (!data) return null;
                 return (
                   <Link
                     key={slug}
-                    href={`/topics/${slug}`}
+                    href={localizedHref(`/topics/${slug}`, locale)}
                     className="group flex flex-col rounded-[22px] border border-white/10 bg-white/5 p-5 transition hover:bg-white/10"
                   >
                     <div className="text-base font-bold text-white group-hover:text-orange-200">
                       {data.title}
                     </div>
                     <p className="mt-2 flex-1 text-sm leading-6 text-white/55">{data.description}</p>
-                    <span className="mt-3 text-sm font-semibold text-orange-300">Read →</span>
+                    <span className="mt-3 text-sm font-semibold text-orange-300">{t.read}</span>
                   </Link>
                 );
               })}
@@ -116,17 +140,16 @@ export default function TopicsHubPage() {
 
       {/* CTA */}
       <section className="mt-14 rounded-[28px] border border-white/10 bg-white/5 p-8 text-center">
-        <h2 className="text-xl font-bold text-white">Need a prayer for your exact situation?</h2>
+        <h2 className="text-xl font-bold text-white">{t.ctaHeading}</h2>
         <p className="mt-2 max-w-xl mx-auto text-sm text-white/60">
-          Tell Faith Companion what you&rsquo;re going through and get a personal, Scripture-based
-          prayer written for this moment — free, no account required.
+          {t.ctaBody}
         </p>
         <div className="mt-6">
           <Link
-            href="/tools/prayer"
+            href={localizedHref("/tools/prayer", locale)}
             className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-gradient-to-r from-purple-600 to-orange-500 px-6 py-3 text-sm font-semibold text-white transition hover:opacity-95"
           >
-            Write a prayer
+            {t.ctaButton}
           </Link>
         </div>
       </section>

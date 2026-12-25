@@ -3,6 +3,7 @@ import type { MetadataRoute } from "next";
 import { getPublishedPosts } from "./blog/content";
 import { getSpanishPost } from "./blog/content.es";
 import { TOPICS, TOPIC_SLUGS } from "./topics/data";
+import { getSpanishTopic } from "./topics/data.es";
 import { isTranslatedRoute, withLocale } from "@/lib/i18n/config";
 
 // Regenerate daily so scheduled blog posts appear on their publishDate
@@ -59,6 +60,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
       freq: "monthly",
       lastModified: TOPICS[t].dateModified ?? TOPICS[t].datePublished,
+      lastModifiedEs: getSpanishTopic(t)?.datePublished,
     }));
 
   const entries = [...static_pages, ...blog_posts, ...topic_pages];
