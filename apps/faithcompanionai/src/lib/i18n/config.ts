@@ -53,6 +53,12 @@ export const TRANSLATED_ROUTES: readonly string[] = [
   "/topics/new-year",
   "/topics/psalm-23",
   "/topics/psalm-91",
+  "/topics/psalm-121",
+  "/topics/faith",
+  "/topics/forgiveness",
+  "/topics/gratitude",
+  "/topics/bible-verses-for-when-you-cant-sleep",
+  "/topics/prayer-for-a-sick-parent",
   // Account pages set their own robots noindex, so they never enter search.
   "/login",
   "/reset-password",
