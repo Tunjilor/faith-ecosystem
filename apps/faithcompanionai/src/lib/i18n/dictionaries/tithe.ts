@@ -139,13 +139,13 @@ const es: Translation<typeof en> = {
   monthlyAverage: "Promedio mensual",
   yearlyProjection: "Proyección anual de lo que das",
   yearlySplit: (tithe: string, offering: string) => `Diezmo: ${tithe} · Ofrenda: ${offering}`,
-  bibleLink: "¿Qué dice la Biblia sobre el diezmo? (en inglés) →",
+  bibleLink: "¿Qué dice la Biblia sobre el diezmo? →",
   explainer: {
     heading: "¿Ingresos brutos o netos? ¿Cuál uso?",
     beforeLink:
       "La Biblia no especifica si el diezmo se calcula sobre los ingresos brutos o los netos, y hay creyentes sinceros en ambos casos. Algunos lo dan sobre sus ingresos brutos (antes de impuestos) como las “primicias” de todo lo que ganan; otros lo dan sobre su sueldo neto, la parte que realmente reciben. Esta calculadora sirve para los dos: solo ingresa la cantidad sobre la que decidiste diezmar. Para una explicación completa, incluida la diferencia entre diezmo y ofrenda y lo que dice la Biblia, consulta la",
     linkText: "guía completa sobre el diezmo",
-    afterLink: " (en inglés).",
+    afterLink: ".",
   },
   guide: {
     stepsHeading: "Cómo calcular tu diezmo a partir de tu salario",
@@ -179,7 +179,7 @@ const es: Translation<typeof en> = {
     },
     guideLinkBefore: "¿Te preguntas por qué los cristianos dan la décima parte? Nuestra",
     guideLinkText: "guía sobre el diezmo en la Biblia",
-    guideLinkAfter: "(en inglés) repasa los pasajes clave.",
+    guideLinkAfter: "repasa los pasajes clave.",
     faqHeading: "Preguntas frecuentes sobre la calculadora de diezmo",
   },
   faq: {
