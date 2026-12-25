@@ -2,17 +2,27 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import CurrencySelect from "./CurrencySelect";
 import TitheGuide from "./TitheGuide";
 import { useDictionary, useLocale } from "@/context/LocaleContext";
 import { localizedHref } from "@/lib/i18n/links";
-import { tithe, type Frequency } from "@/lib/i18n/dictionaries/tithe";
+import { USD, currencyFromLanguages, findCurrency, formatMoney, parseAmount } from "@/lib/currencies";
+import { currencyPicker, tithe, type Frequency } from "@/lib/i18n/dictionaries/tithe";
 
 const FREQUENCIES: Frequency[] = ["weekly", "biweekly", "monthly", "quarterly", "yearly"];
+// Most of Latin America is paid twice a month (24 pays), not every two weeks (26).
+const ES_FREQUENCIES: Frequency[] = ["weekly", "semimonthly", "monthly", "biweekly", "quarterly", "yearly"];
+
+const INPUT_CLASS =
+  "mt-2 w-full rounded-2xl border border-slate-300 bg-slate-100 px-4 py-3 text-base text-slate-900 placeholder:text-slate-500 outline-none focus:border-slate-500 focus:bg-white focus:ring-2 focus:ring-black/10";
+
+const CURRENCY_KEY = "fc_tithe_currency";
 
 const yearlyMultiplier: Record<Frequency, number> = {
   weekly: 52,
   biweekly: 26,
+  semimonthly: 24,
   monthly: 12,
   quarterly: 4,
   yearly: 1,
@@ -28,15 +38,41 @@ function money(value: number, numberLocale: string) {
 export default function TithePage() {
   const t = useDictionary(tithe);
   const locale = useLocale();
-  const fmt = (value: number) => money(value, t.numberLocale);
+  const isSpanish = locale === "es";
+  const [currency, setCurrency] = useState(USD);
+  const fmt = (value: number) =>
+    isSpanish ? formatMoney(value, currency) : money(value, t.numberLocale);
   const [income, setIncome] = useState("");
   const [frequency, setFrequency] = useState<Frequency>("monthly");
   const [percentage, setPercentage] = useState(10);
   const [offering, setOffering] = useState("0");
 
+  // Runs after hydration so the server HTML (US dollars) always matches first.
+  useEffect(() => {
+    if (!isSpanish) return;
+    let saved: string | null = null;
+    try {
+      saved = localStorage.getItem(CURRENCY_KEY);
+    } catch {
+      // Storage can be blocked; fall back to the browser language.
+    }
+    setCurrency(findCurrency(saved) ?? currencyFromLanguages(navigator.languages ?? []));
+  }, [isSpanish]);
+
+  function chooseCurrency(code: string) {
+    const next = findCurrency(code);
+    if (!next) return;
+    setCurrency(next);
+    try {
+      localStorage.setItem(CURRENCY_KEY, code);
+    } catch {
+      // The choice still applies for this visit.
+    }
+  }
+
   const results = useMemo(() => {
-    const incomeNumber = Number(income) || 0;
-    const offeringNumber = Number(offering) || 0;
+    const incomeNumber = isSpanish ? parseAmount(income) : Number(income) || 0;
+    const offeringNumber = isSpanish ? parseAmount(offering) : Number(offering) || 0;
 
     const tithePerPeriod = incomeNumber * (percentage / 100);
     const totalPerPeriod = tithePerPeriod + offeringNumber;
@@ -54,7 +90,7 @@ export default function TithePage() {
       monthlyAverage: annualTotal / 12,
       weeklyAverage: annualTotal / 52,
     };
-  }, [income, frequency, percentage, offering]);
+  }, [income, frequency, percentage, offering, isSpanish]);
 
   return (
     <main className="mx-auto max-w-5xl px-4 py-10 md:px-6 md:py-12">
@@ -68,23 +104,32 @@ export default function TithePage() {
       <div className="grid gap-6 lg:grid-cols-[1.05fr_0.95fr]">
         {/* ── Inputs ── */}
         <div className="rounded-[28px] border border-white/10 bg-white p-6 shadow-2xl md:p-8">
+          {isSpanish && (
+            <div className="mb-6">
+              <label htmlFor="currency" className="block text-sm font-medium text-slate-700">
+                {currencyPicker.label}
+              </label>
+              <CurrencySelect id="currency" value={currency.code} onChange={chooseCurrency} className={INPUT_CLASS} />
+            </div>
+          )}
+
           <label htmlFor="income" className="block text-sm font-medium text-slate-700">
             {t.incomeLabel}
           </label>
           <input
             id="income"
-            type="number"
+            type={isSpanish ? "text" : "number"}
             inputMode="decimal"
             min="0"
             value={income}
             onChange={(e) => setIncome(e.target.value)}
             placeholder={t.incomePlaceholder}
-            className="mt-2 w-full rounded-2xl border border-slate-300 bg-slate-100 px-4 py-3 text-base text-slate-900 placeholder:text-slate-500 outline-none focus:border-slate-500 focus:bg-white focus:ring-2 focus:ring-black/10"
+            className={INPUT_CLASS}
           />
 
           <label className="mt-6 block text-sm font-medium text-slate-700">{t.payPeriodLabel}</label>
-          <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-5">
-            {FREQUENCIES.map((key) => (
+          <div className={`mt-2 grid grid-cols-2 gap-2 ${isSpanish ? "sm:grid-cols-3" : "sm:grid-cols-5"}`}>
+            {(isSpanish ? ES_FREQUENCIES : FREQUENCIES).map((key) => (
               <button
                 key={key}
                 type="button"
@@ -134,13 +179,13 @@ export default function TithePage() {
           </label>
           <input
             id="offering"
-            type="number"
+            type={isSpanish ? "text" : "number"}
             inputMode="decimal"
             min="0"
             value={offering}
             onChange={(e) => setOffering(e.target.value)}
             placeholder={t.offeringPlaceholder}
-            className="mt-2 w-full rounded-2xl border border-slate-300 bg-slate-100 px-4 py-3 text-base text-slate-900 placeholder:text-slate-500 outline-none focus:border-slate-500 focus:bg-white focus:ring-2 focus:ring-black/10"
+            className={INPUT_CLASS}
           />
         </div>
 
@@ -155,8 +200,9 @@ export default function TithePage() {
         >
           <p className="text-xs font-semibold uppercase tracking-widest text-orange-300">
             {t.resultEyebrow}
+            {isSpanish && ` · ${currency.code}`}
           </p>
-          <h2 className="mt-3 text-4xl font-bold text-white md:text-5xl">
+          <h2 className={isSpanish ? "mt-3 break-words text-4xl font-bold text-white" : "mt-3 text-4xl font-bold text-white md:text-5xl"}>
             {fmt(results.tithePerPeriod)}
           </h2>
           <p className="mt-2 text-sm text-white/70">
@@ -210,7 +256,7 @@ export default function TithePage() {
         </p>
       </section>
 
-      <TitheGuide />
+      <TitheGuide currency={currency} onCurrencyChange={chooseCurrency} />
     </main>
   );
 }
