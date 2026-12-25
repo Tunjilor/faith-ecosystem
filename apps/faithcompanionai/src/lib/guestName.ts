@@ -45,8 +45,8 @@ export function sanitizeDisplayName(input: string) {
   // keep it simple and safe for URLs/sharing
   const trimmed = (input || "").trim();
 
-  // letters/numbers/space/_- only
-  const cleaned = trimmed.replace(/[^a-zA-Z0-9 _-]/g, "");
+  // letters (accents included)/numbers/space/_- only
+  const cleaned = trimmed.replace(/[^\p{L}\p{M}0-9 _-]/gu, "");
 
   // collapse spaces
   const collapsed = cleaned.replace(/\s+/g, " ").trim();

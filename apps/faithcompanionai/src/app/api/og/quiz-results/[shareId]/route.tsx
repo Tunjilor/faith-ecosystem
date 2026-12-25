@@ -1,6 +1,8 @@
 // src/app/api/og/quiz-results/[shareId]/route.tsx
 import { ImageResponse } from "next/og";
 import { db } from "@/lib/db";
+import { quiz } from "@/lib/i18n/dictionaries/quiz";
+import { splitQuizCategory } from "@/lib/quiz-locale";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -34,7 +36,11 @@ export async function GET(_req: Request, { params }: RouteProps) {
     },
   });
 
-  const categoryName = attempt ? titleCase(attempt.category || "general") : "Bible Quiz";
+  const { locale, base } = splitQuizCategory(attempt?.category || "general");
+  const isSpanish = locale === "es";
+  const categoryName = !attempt
+    ? "Bible Quiz"
+    : (isSpanish && quiz.es.categories.find((c) => c.id === base)?.name) || titleCase(base);
   const score = attempt?.score ?? 0;
   const total = attempt?.total ?? 10;
   const percent = pct(score, total);
@@ -73,7 +79,8 @@ export async function GET(_req: Request, { params }: RouteProps) {
           >
             <div
               style={{
-                display: "inline-flex",
+                display: "flex",
+                alignSelf: "flex-start",
                 alignItems: "center",
                 borderRadius: "999px",
                 background: "rgba(255,255,255,0.14)",
@@ -93,7 +100,7 @@ export async function GET(_req: Request, { params }: RouteProps) {
                 letterSpacing: "-0.03em",
               }}
             >
-              Bible Quiz Results
+              {isSpanish ? "Trivia bíblica" : "Bible Quiz Results"}
             </div>
 
             <div
@@ -127,7 +134,7 @@ export async function GET(_req: Request, { params }: RouteProps) {
                 lineHeight: 1,
               }}
             >
-              {score}/{total}
+              {`${score}/${total}`}
             </div>
             <div
               style={{
@@ -137,7 +144,7 @@ export async function GET(_req: Request, { params }: RouteProps) {
                 color: "rgba(255,255,255,0.9)",
               }}
             >
-              {percent}%
+              {`${percent}%`}
             </div>
           </div>
         </div>
@@ -157,7 +164,7 @@ export async function GET(_req: Request, { params }: RouteProps) {
               lineHeight: 1.4,
             }}
           >
-            Can your friends beat this score?
+            {isSpanish ? "¿Puedes superar este puntaje?" : "Can your friends beat this score?"}
           </div>
 
           <div

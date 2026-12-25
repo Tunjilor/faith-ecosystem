@@ -32,6 +32,7 @@ export const TRANSLATED_ROUTES: readonly string[] = [
   "/tools/verse",
   "/tools/devotional",
   "/tithing",
+  "/biblequiz",
   // Blog posts with a Spanish version in src/app/blog/content.es.tsx.
   "/blog/bible-quiz-questions-and-answers",
   // Account pages set their own robots noindex, so they never enter search.
@@ -51,8 +52,12 @@ function normalise(path: string) {
   return path.length > 1 ? path.replace(/\/+$/, "") : path;
 }
 
+/** Dynamic routes with Spanish versions. Each sets its own robots tags. */
+const TRANSLATED_PREFIXES: readonly string[] = ["/biblequiz/results/"];
+
 export function isTranslatedRoute(path: string) {
-  return TRANSLATED_ROUTES.includes(normalise(path));
+  const route = normalise(path);
+  return TRANSLATED_ROUTES.includes(route) || TRANSLATED_PREFIXES.some((prefix) => route.startsWith(prefix));
 }
 
 /**
