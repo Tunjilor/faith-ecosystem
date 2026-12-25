@@ -34,6 +34,12 @@ const LINK = {
   marriage: { slug: "prayer-for-a-struggling-marriage", label: "Oración por un matrimonio en crisis" },
   provision: { slug: "prayer-for-financial-provision", label: "Oración por provisión económica" },
   newYear: { slug: "new-year", label: "Oración de Año Nuevo" },
+  forgiveness: { slug: "forgiveness", label: "Versículos sobre el perdón" },
+  gratitude: { slug: "gratitude", label: "Oración de agradecimiento" },
+  faith: { slug: "faith", label: "Versículos sobre la fe" },
+  sleep: { slug: "bible-verses-for-when-you-cant-sleep", label: "Oración para dormir en paz" },
+  sickParent: { slug: "prayer-for-a-sick-parent", label: "Oración por mi mamá o papá enfermo" },
+  psalm121: { slug: "psalm-121", label: "Salmo 121: Mi socorro viene de Jehová" },
   psalm23: { slug: "psalm-23", label: "Salmo 23: El Señor es mi pastor" },
   psalm91: { slug: "psalm-91", label: "Salmo 91: Protección de Dios" },
 };
@@ -164,7 +170,7 @@ export const SPANISH_TOPICS: Record<string, SpanishTopic> = {
       text: "¿Algo te está quitando la paz en este momento? Cuéntanos qué es y recibe una oración basada en la Biblia para lo que estás viviendo.",
       buttonLabel: "Crear una oración por paz",
     },
-    related: [LINK.anxiety, LINK.psalm23, LINK.fear, LINK.strength],
+    related: [LINK.anxiety, LINK.sleep, LINK.forgiveness, LINK.psalm23],
   },
 
   fear: {
@@ -350,7 +356,7 @@ export const SPANISH_TOPICS: Record<string, SpanishTopic> = {
       text: "¿Hay algo que te está dejando sin fuerzas? Cuéntanos qué es y recibe una oración basada en la Biblia para este momento.",
       buttonLabel: "Crear una oración para pedir fuerzas",
     },
-    related: [LINK.hope, LINK.psalm91, LINK.anxiety, LINK.peace, LINK.healing],
+    related: [LINK.faith, LINK.hope, LINK.psalm91, LINK.anxiety, LINK.healing],
     faqs: [
       {
         question: "¿Qué dice la Biblia sobre la fortaleza?",
@@ -425,7 +431,7 @@ export const SPANISH_TOPICS: Record<string, SpanishTopic> = {
       text: "¿Estás orando por una enfermedad o una herida del corazón? Cuéntanos qué pasa y recibe una oración personal para esa situación.",
       buttonLabel: "Crear una oración de sanidad",
     },
-    related: [LINK.psalm23, LINK.strength, LINK.hope, LINK.peace],
+    related: [LINK.sickParent, LINK.psalm23, LINK.strength, LINK.hope],
   },
 
   "psalm-23": {
@@ -763,7 +769,7 @@ export const SPANISH_TOPICS: Record<string, SpanishTopic> = {
       text: "¿Te preocupa algo específico de tu familia? Cuéntanos qué pasa y recibe una oración de protección para esa situación.",
       buttonLabel: "Crear una oración por mi familia",
     },
-    related: [LINK.psalm91, LINK.marriage, LINK.fear, LINK.provision],
+    related: [LINK.psalm91, LINK.psalm121, LINK.marriage, LINK.provision],
   },
 
   "prayer-for-a-struggling-marriage": {
@@ -811,7 +817,7 @@ export const SPANISH_TOPICS: Record<string, SpanishTopic> = {
       text: "¿Qué está pasando en tu matrimonio? Cuéntanos lo que quieras compartir y recibe una oración basada en la Biblia para su situación.",
       buttonLabel: "Crear una oración por mi matrimonio",
     },
-    related: [LINK.family, LINK.peace, LINK.hope, LINK.strength],
+    related: [LINK.forgiveness, LINK.family, LINK.peace, LINK.hope],
   },
 
   "prayer-for-financial-provision": {
@@ -1007,7 +1013,7 @@ export const SPANISH_TOPICS: Record<string, SpanishTopic> = {
       text: "¿Empiezas el año con una decisión, un miedo o un sueño en el corazón? Cuéntanos qué es y recibe una oración personal.",
       buttonLabel: "Crear una oración para mi año",
     },
-    related: [LINK.hope, LINK.family, LINK.provision, LINK.peace],
+    related: [LINK.gratitude, LINK.hope, LINK.family, LINK.provision],
     faqs: [
       {
         question: "¿Cuál es una buena oración para recibir el Año Nuevo?",
@@ -1026,12 +1032,396 @@ export const SPANISH_TOPICS: Record<string, SpanishTopic> = {
       },
     ],
   },
+
+  forgiveness: {
+    linkLabel: LINK.forgiveness.label,
+    title: "Versículos sobre el perdón",
+    description:
+      "Qué dice la Biblia sobre el perdón: versículos para recibir el perdón de Dios y para perdonar a otros, una oración y un paso sencillo para hoy.",
+    headings: {
+      eyebrow: "Biblia y perdón",
+      verses: "Versículos bíblicos sobre el perdón",
+      prayer: "Oración de perdón",
+    },
+    datePublished: PUBLISHED,
+    intro:
+      "Perdonar es una de las cosas más liberadoras de la vida cristiana, y también una de las más difíciles. La Biblia habla de los dos lados: recibir el perdón de Dios y perdonar a quien nos hirió. Aquí tienes versículos, una reflexión sobre lo que el perdón es y lo que no es, una oración y un paso sencillo.",
+    verses: [
+      {
+        ref: "1 Juan 1:9 (RV1909)",
+        text: "Si confesamos nuestros pecados, él es fiel y justo para que nos perdone nuestros pecados, y nos limpie de toda maldad.",
+        context: "El perdón no depende de que lo merezcamos, sino de que Dios es fiel.",
+      },
+      {
+        ref: "Salmo 103:12 (RV1909)",
+        text: "Cuanto está lejos el oriente del occidente, hizo alejar de nosotros nuestras rebeliones.",
+        context: "El oriente y el occidente nunca se juntan. Así de lejos pone Dios nuestros pecados.",
+      },
+      {
+        ref: "Isaías 1:18 (RV1909)",
+        text: "Venid luego, dirá Jehová, y estemos a cuenta: si vuestros pecados fueren como la grana, como la nieve serán emblanquecidos: si fueren rojos como el carmesí, vendrán a ser como blanca lana.",
+        context: "La “grana” y el “carmesí” son tintes rojos muy difíciles de quitar. Para Dios no hay mancha imposible.",
+      },
+      {
+        ref: "Efesios 4:32 (RV1909)",
+        text: "Antes sed los unos con los otros benignos, misericordiosos, perdonándoos los unos a los otros, como también Dios os perdonó en Cristo.",
+        context: "Perdonamos porque primero fuimos perdonados.",
+      },
+      {
+        ref: "Mateo 18:21–22 (RV1909)",
+        text: "Entonces Pedro, llegándose a él, dijo: Señor, ¿cuántas veces perdonaré a mi hermano que pecare contra mí? ¿hasta siete? Jesús le dice: No te digo hasta siete, mas aun hasta setenta veces siete.",
+        context: "Jesús no da un número para llevar la cuenta. Invita a dejar de contar.",
+      },
+    ],
+    reflection:
+      "A veces no perdonamos porque creemos que perdonar es decir que no pasó nada. No es así. Perdonar es soltar la deuda y dejar la justicia en manos de Dios, sin negar el daño.\n\nPerdonar tampoco es lo mismo que reconciliarse. La confianza se reconstruye con tiempo, arrepentimiento y hechos, y no siempre es posible ni seguro. Si alguien te maltrata, puedes trabajar en el perdón y a la vez poner distancia, denunciar y pedir ayuda.\n\nCon el perdón de Dios pasa algo parecido: no lo recibes escondiendo tus faltas, sino confesándolas. Y si lo más difícil es perdonarte a ti, recuerda que Dios ya conoce lo que hiciste y aun así te invita a acercarte.",
+    prayer:
+      "Padre, necesito tu perdón. He dicho y hecho cosas de las que me arrepiento, y hoy te las confieso: [cuéntale a Dios con tus palabras].\n\nTu Palabra dice que si confesamos nuestros pecados, tú eres fiel y justo para perdonarnos. Recibo ese perdón. Ayúdame a reparar el daño que pueda reparar.\n\nTambién te pido ayuda para perdonar a [nombre o situación]. La herida es real, y no puedo hacerlo solo con mis fuerzas. Pongo en tus manos lo que me hicieron y te entrego mi deseo de venganza.\n\nLíbrame del peso de la culpa y de la amargura. Dame sabiduría para saber cuándo acercarme y cuándo cuidar mi distancia. En el nombre de Jesús, amén.",
+    actionStep:
+      "Escribe algo que te pese en la conciencia, ora 1 Juan 1:9 sobre eso y escribe encima: “Perdonado”. Si hay alguien a quien pedirle perdón, piensa hoy en cómo empezar esa conversación.",
+    prayerCta: {
+      text: "¿Te pesa una culpa o te cuesta perdonar a alguien? Cuéntanos la situación y recibe una oración basada en la Biblia para ese momento.",
+      buttonLabel: "Crear una oración de perdón",
+    },
+    related: [LINK.marriage, LINK.peace, LINK.faith, LINK.gratitude],
+    faqs: [
+      {
+        question: "¿Qué dice la Biblia sobre el perdón?",
+        answer:
+          "Dice que Dios perdona a quien confiesa sus pecados (1 Juan 1:9) y nos llama a perdonar a otros “como también Dios os perdonó en Cristo” (Efesios 4:32). Jesús le dijo a Pedro que perdonara “hasta setenta veces siete” (Mateo 18:22).",
+      },
+      {
+        question: "¿Perdonar significa olvidar?",
+        answer:
+          "No. Puedes perdonar y seguir recordando lo que pasó. Perdonar es dejar de cobrar la deuda y no buscar venganza (Romanos 12:19). No obliga a fingir que no dolió ni a confiar de inmediato.",
+      },
+      {
+        question: "¿Tengo que reconciliarme con quien me hizo daño?",
+        answer:
+          "No siempre. La reconciliación necesita a las dos personas, y también arrepentimiento y seguridad. Romanos 12:18 dice: “Si se puede hacer, cuanto está en vosotros, tened paz con todos los hombres”. Si hay abuso o amenazas, tu seguridad es lo primero.",
+      },
+    ],
+  },
+
+  gratitude: {
+    linkLabel: LINK.gratitude.label,
+    title: "Oración de agradecimiento a Dios",
+    description:
+      "Una oración de agradecimiento a Dios, versículos de la Biblia para dar gracias y un paso sencillo para notar lo bueno, también en días difíciles.",
+    headings: {
+      eyebrow: "Biblia y gratitud",
+      verses: "Versículos bíblicos para dar gracias",
+      prayer: "Oración de agradecimiento a Dios",
+    },
+    datePublished: PUBLISHED,
+    intro:
+      "Dar gracias aparece una y otra vez en la Biblia, y no solo para los días buenos. La gratitud nos ayuda a ver lo que Dios ya puso en nuestra vida cuando la mirada se nos va a lo que falta. Aquí tienes versículos, una oración de agradecimiento y un paso sencillo para practicarla hoy.",
+    verses: [
+      {
+        ref: "1 Tesalonicenses 5:18 (RV1909)",
+        text: "Dad gracias en todo; porque esta es la voluntad de Dios para con vosotros en Cristo Jesús.",
+        context: "Dice “en todo”, no “por todo”. Puedes dar gracias en medio de algo difícil sin llamar bueno a lo que duele.",
+      },
+      {
+        ref: "Salmo 107:1 (RV1909)",
+        text: "Alabad a Jehová, porque es bueno; porque para siempre es su misericordia.",
+        context: "La razón para dar gracias no cambia con el día: Dios es bueno.",
+      },
+      {
+        ref: "Salmo 103:2 (RV1909)",
+        text: "Bendice, alma mía a Jehová, y no olvides ninguno de sus beneficios.",
+        context: "David se habla a sí mismo para no olvidar. Recordar también es una forma de orar.",
+      },
+      {
+        ref: "Santiago 1:17 (RV1909)",
+        text: "Toda buena dádiva y todo don perfecto es de lo alto, que desciende del Padre de las luces, en el cual no hay mudanza, ni sombra de variación.",
+        context: "“Dádiva” es regalo. Detrás de cada cosa buena está la generosidad de Dios.",
+      },
+      {
+        ref: "Colosenses 3:17 (RV1909)",
+        text: "Y todo lo que hacéis, sea de palabra, o de hecho, hacedlo todo en el nombre del Señor Jesús, dando gracias a Dios Padre por él.",
+        context: "La gratitud cabe en lo de todos los días: el trabajo, la cocina, una conversación.",
+      },
+    ],
+    reflection:
+      "En Lucas 17:11–19, Jesús sanó a diez leprosos y solo uno volvió a darle las gracias. Los otros nueve también recibieron el regalo, pero siguieron de largo. Es fácil parecerse a ellos cuando vamos con prisa.\n\nLa gratitud no siempre empieza como un sentimiento. Muchas veces empieza con detenerse y nombrar algo concreto: una persona, una comida, un problema que no fue tan grave.\n\nTampoco sirve para tapar la tristeza. Los salmos agradecen y lloran, a veces en la misma página. Puedes hacer las dos cosas delante de Dios.",
+    prayer:
+      "Padre, hoy no vengo a pedirte, sino a darte gracias.\n\nGracias por [algo concreto de este día]. Gracias por la vida, por las personas que me quieren, por la comida y por el lugar donde duermo. Gracias por lo que recibí hoy sin darme cuenta.\n\nGracias por acompañarme en los momentos difíciles, por las puertas que abriste y también por las que cerraste para cuidarme.\n\nPerdóname cuando me comparo con otros y solo veo lo que me falta. Enséñame a notar tus regalos y a compartirlos con quien tiene menos.\n\nSobre todo, gracias por tu amor en Jesús. En su nombre, amén.",
+    actionStep:
+      "Escribe tres cosas concretas de hoy por las que das gracias. Después mándale un mensaje a una de las personas de tu lista y dile exactamente qué le agradeces.",
+    prayerCta: {
+      text: "¿Quieres dar gracias por algo especial? Cuéntanos qué pasó y recibe una oración de agradecimiento escrita para ese momento.",
+      buttonLabel: "Crear una oración de agradecimiento",
+    },
+    related: [LINK.newYear, LINK.faith, LINK.provision, LINK.peace],
+    faqs: [
+      {
+        question: "¿Cómo doy gracias a Dios en una oración?",
+        answer:
+          "Habla con sencillez y sé concreto. Nombra algo de hoy, dale gracias por quién es él y no solo por lo que da, y termina pidiéndole un corazón agradecido. Puedes usar la oración de esta página y cambiar las partes entre corchetes.",
+      },
+      {
+        question: "¿Qué salmo puedo leer para dar gracias?",
+        answer:
+          "Los Salmos 100, 103, 107 y 136 son muy conocidos. El Salmo 136 repite en cada versículo que la misericordia de Dios es para siempre, por eso funciona muy bien para leerlo en grupo o en familia.",
+      },
+    ],
+  },
+
+  faith: {
+    linkLabel: LINK.faith.label,
+    title: "Versículos sobre la fe",
+    description:
+      "Versículos de la Biblia sobre la fe, una oración para pedirle a Dios más fe y un paso sencillo para cuando tienes dudas o te cuesta confiar.",
+    headings: {
+      eyebrow: "Biblia y fe",
+      verses: "Versículos bíblicos sobre la fe",
+      prayer: "Oración para pedir más fe",
+    },
+    datePublished: PUBLISHED,
+    intro:
+      "Tener fe no es no tener dudas. Es decidir confiar en Dios aun con preguntas sin responder. La Biblia explica qué es la fe y la muestra en personas comunes que también tropezaron. Aquí tienes versículos sobre la fe, una reflexión, una oración para pedir más fe y un paso sencillo.",
+    verses: [
+      {
+        ref: "Hebreos 11:1 (RV1909)",
+        text: "Es pues la fe la sustancia de las cosas que se esperan, la demostración de las cosas que no se ven.",
+        context: "La fe es confiar en lo que Dios ha dicho, aunque todavía no se vea.",
+      },
+      {
+        ref: "Romanos 10:17 (RV1909)",
+        text: "Luego la fe es por el oir; y el oir por la palabra de Dios.",
+        context: "La fe crece al escuchar la Palabra. Leer la Biblia, aunque sea poco cada día, la alimenta.",
+      },
+      {
+        ref: "Marcos 9:24 (RV1909)",
+        text: "Y luego el padre del muchacho dijo clamando: Creo, ayuda mi incredulidad.",
+        context: "Es una de las oraciones más sinceras de los Evangelios, y Jesús ayudó a este padre.",
+      },
+      {
+        ref: "2 Corintios 5:7 (RV1909)",
+        text: "Porque por fe andamos, no por vista.",
+        context: "Andar por fe es dar el siguiente paso sin ver todavía todo el camino.",
+      },
+      {
+        ref: "Efesios 2:8 (RV1909)",
+        text: "Porque por gracia sois salvos por la fe; y esto no de vosotros, pues es don de Dios.",
+        context: "“Don” es regalo. La salvación no se gana: se recibe.",
+      },
+      {
+        ref: "Santiago 2:17 (RV1909)",
+        text: "Así también la fe, si no tuviere obras, es muerta en sí misma.",
+        context: "La fe verdadera se nota en lo que hacemos por Dios y por los demás.",
+      },
+    ],
+    reflection:
+      "Un padre desesperado le llevó su hijo a Jesús y le dijo: “Creo, ayuda mi incredulidad”. No fingió una fe perfecta. Llevó la que tenía, con todo y sus dudas, y Jesús sanó a su hijo.\n\nSi hoy tu fe se siente pequeña, no eres la única persona a la que le pasa. Gedeón, Elías, Tomás y Pedro también dudaron. Lo que cuenta es hacia dónde te vuelves cuando dudas.\n\nY si una oración no recibió la respuesta que esperabas, eso no prueba que te faltó fe. En la Biblia, personas de mucha fe también esperaron, lloraron y no entendieron.",
+    prayer:
+      "Señor, creo; ayuda mi incredulidad.\n\nHay partes de mi vida en las que me cuesta confiar en ti. Tú sabes cuáles son: [nómbralas aquí].\n\nGracias porque no me pides una fe perfecta. Toma la que tengo, aunque sea pequeña como un grano de mostaza, y hazla crecer.\n\nHáblame por medio de tu Palabra. Recuérdame lo que ya has hecho en mi vida. Pon cerca de mí a personas que me animen a creer, y ayúdame a vivir lo que digo que creo.\n\nConfío en ti, y donde todavía no puedo, sostenme tú. En el nombre de Jesús, amén.",
+    actionStep:
+      "Escribe algo que te cueste confiarle a Dios y ora con las palabras de Marcos 9:24: “Creo, ayuda mi incredulidad”. Después lee Hebreos 11 y fíjate en cuántas de esas personas tuvieron que esperar.",
+    prayerCta: {
+      text: "¿Hay algo en lo que te cuesta confiar? Cuéntanos qué es y recibe una oración basada en la Biblia para ese momento.",
+      buttonLabel: "Crear una oración por mi fe",
+    },
+    related: [LINK.hope, LINK.strength, LINK.gratitude, LINK.anxiety],
+    faqs: [
+      {
+        question: "¿Qué es la fe según la Biblia?",
+        answer:
+          "Hebreos 11:1 la llama “la sustancia de las cosas que se esperan, la demostración de las cosas que no se ven”. En palabras sencillas, es confiar en Dios y en lo que ha prometido, aunque todavía no lo veamos.",
+      },
+      {
+        question: "¿Cómo puedo tener más fe?",
+        answer:
+          "Romanos 10:17 dice que la fe viene por oír la palabra de Dios. Ayuda leer la Biblia con constancia, orar con sinceridad, recordar lo que Dios ya ha hecho y caminar con otros creyentes. También puedes pedírsela, como el padre de Marcos 9:24.",
+      },
+      {
+        question: "¿Está mal tener dudas?",
+        answer:
+          "Tener dudas es parte del camino de muchos creyentes. Tomás dudó de la resurrección, y Jesús se le acercó y le habló (Juan 20:24–29). Puedes llevarle tus preguntas a Dios y conversarlas con alguien de confianza en tu iglesia.",
+      },
+    ],
+  },
+
+  "bible-verses-for-when-you-cant-sleep": {
+    linkLabel: LINK.sleep.label,
+    title: "Oración para dormir en paz y versículos",
+    description:
+      "Una oración para dormir en paz, versículos de la Biblia para leer antes de acostarte y un paso sencillo para calmar la mente cuando no puedes dormir.",
+    headings: {
+      eyebrow: "Biblia y descanso",
+      verses: "Versículos bíblicos para dormir en paz",
+      prayer: "Oración para dormir en paz",
+    },
+    datePublished: PUBLISHED,
+    intro:
+      "Es tarde, la casa está en silencio y tu mente no se detiene: repasa el día, ensaya el de mañana, imagina lo peor. Si estás leyendo esto de madrugada, Dios está despierto contigo. Aquí tienes una oración para dormir en paz, versículos para calmar los pensamientos y algo sencillo que puedes hacer antes de volver a cerrar los ojos.",
+    verses: [
+      {
+        ref: "Salmo 4:8 (RV1909)",
+        text: "En paz me acostaré, y asimismo dormiré; porque solo tú, Jehová, me harás estar confiado.",
+        context: "Una oración corta para aprender de memoria y repetir al apagar la luz.",
+      },
+      {
+        ref: "Salmo 121:3–4 (RV1909)",
+        text: "No dará tu pie al resbaladero; ni se dormirá el que te guarda. He aquí, no se adormecerá ni dormirá el que guarda a Israel.",
+        context: "Puedes cerrar los ojos porque Dios no los cierra.",
+      },
+      {
+        ref: "Proverbios 3:24 (RV1909)",
+        text: "Cuando te acostares, no tendrás temor; antes te acostarás, y tu sueño será suave.",
+        context: "Este proverbio habla de la tranquilidad de quien vive con la sabiduría de Dios.",
+      },
+      {
+        ref: "Salmo 3:5 (RV1909)",
+        text: "Yo me acosté, y dormí, y desperté; porque Jehová me sostuvo.",
+        context: "Según el título del salmo, David lo escribió cuando huía de su hijo Absalón. Aun así, durmió.",
+      },
+      {
+        ref: "Mateo 11:28 (RV1909)",
+        text: "Venid a mí todos los que estáis trabajados y cargados, que yo os haré descansar.",
+        context: "“Trabajados” quiere decir cansados. La invitación también es para esta noche.",
+      },
+    ],
+    prayer:
+      "Padre, es tarde y todavía no puedo dormir.\n\nMi cuerpo está cansado, pero mi mente sigue dando vueltas. Repaso lo que pasó hoy y me preocupa lo que puede pasar mañana.\n\nGracias porque estás despierto conmigo. Mientras descanso, tú cuidas a los que amo y todo lo que no puedo controlar. Esta noche no tengo que sostenerlo todo.\n\nPongo este día en tus manos, con lo bueno y con lo que no salió bien. Dejo también el día de mañana.\n\nCalma mis pensamientos. Que tu paz llene este cuarto y esta casa. Guárdanos durante la noche y danos un sueño tranquilo. En el nombre de Jesús, amén.",
+    actionStep:
+      "Deja el teléfono y respira despacio. Con cada respiración, repite una parte del Salmo 4:8: “En paz me acostaré” al tomar aire, “y asimismo dormiré” al soltarlo. Si una preocupación vuelve, anótala en un papel para mañana.",
+    devotional: {
+      heading: "Devocional de 5 minutos para una noche sin dormir",
+      passage: { ref: "Salmo 4:8 (RV1909)", text: "En paz me acostaré, y asimismo dormiré; porque solo tú, Jehová, me harás estar confiado." },
+      reflection:
+        "Estar despierto cuando todos duermen puede sentirse muy solitario. La oscuridad parece más grande y los problemas también.\n\nFíjate en que el salmista no espera a que todo esté resuelto para acostarse. Descansa porque sabe quién lo cuida. Dormir es un pequeño acto de confianza: es reconocer que no nos toca sostener el mundo esta noche.\n\nNo tienes que resolver el día de mañana antes de dormir. Solo tienes que dejarlo, por unas horas, en manos de quien nunca duerme.",
+      question: "¿Qué estás tratando de vigilar esta noche que podrías dejar en manos de Dios hasta mañana?",
+    },
+    discussionGuide: {
+      heading: "Para orar con los niños antes de dormir",
+      text: "Lean juntos el Salmo 4:8 y dejen que cada uno diga algo bueno del día y algo que le preocupa. Pueden terminar con esta oración corta: “Dios, gracias por este día. Cuida nuestra casa esta noche y danos un sueño tranquilo. Amén”.\n\nSi a ti o a tu hijo le cuesta dormir casi todas las noches durante varias semanas, vale la pena hablarlo con un médico.",
+    },
+    prayerCta: {
+      text: "¿Qué te tiene despierto esta noche? Cuéntanos qué da vueltas en tu mente y recibe una oración para descansar.",
+      buttonLabel: "Crear una oración para descansar",
+    },
+    related: [LINK.psalm121, LINK.psalm91, LINK.anxiety, LINK.peace],
+    faqs: [
+      {
+        question: "¿Qué salmo es bueno para dormir?",
+        answer:
+          "El Salmo 4 es uno de los favoritos para la noche, porque termina así: “En paz me acostaré, y asimismo dormiré”. También puedes leer el Salmo 23, el Salmo 91 o el Salmo 121, que dice que Dios “no se adormecerá ni dormirá”.",
+      },
+      {
+        question: "¿Cuál es una oración corta para dormir?",
+        answer:
+          "Puedes decir: “Señor, gracias por este día. Dejo en tus manos mis preocupaciones y a las personas que amo. Cuídanos esta noche y dame un sueño tranquilo. Amén”.",
+      },
+    ],
+  },
+
+  "prayer-for-a-sick-parent": {
+    linkLabel: LINK.sickParent.label,
+    title: "Oración por mi mamá o papá enfermo",
+    description:
+      "Una oración por tu mamá o tu papá enfermo, versículos de consuelo y un paso sencillo para acompañar, de cerca o de lejos, a quien siempre te cuidó.",
+    headings: {
+      eyebrow: "Biblia y familia",
+      verses: "Versículos para cuando un padre o una madre está enfermo",
+      prayer: "Oración por mi mamá o mi papá",
+    },
+    datePublished: PUBLISHED,
+    intro:
+      "Cuando se enferma tu mamá o tu papá, la persona que te cuidó ahora necesita tu cuidado, y ese cambio puede dar miedo y cansar mucho. Duele también cuando vives lejos y no puedes estar a su lado. No necesitas palabras perfectas. Aquí tienes versículos, una oración que puedes hacer junto a su cama o a la distancia y un paso sencillo.",
+    verses: [
+      {
+        ref: "Salmo 41:3 (RV1909)",
+        text: "Jehová lo sustentará sobre el lecho del dolor: mullirás toda su cama en su enfermedad.",
+        context: "“Mullir” la cama es acomodarla para que esté suave. El salmo imagina a Dios atendiendo con ternura al enfermo.",
+      },
+      {
+        ref: "Isaías 46:4 (RV1909)",
+        text: "Y hasta la vejez yo mismo, y hasta las canas os soportaré yo: yo hice, yo llevaré, yo soportaré y guardaré.",
+        context: "“Soportaré” aquí significa que Dios los sostendrá. Es una promesa para las canas y la vejez.",
+      },
+      {
+        ref: "Isaías 41:10 (RV1909)",
+        text: "No temas, que yo soy contigo; no desmayes, que yo soy tu Dios que te esfuerzo: siempre te ayudaré, siempre te sustentaré con la diestra de mi justicia.",
+        context: "Esta promesa también es para ti, que acompañas y sientes que no puedes arreglar nada.",
+      },
+      {
+        ref: "Salmo 46:1 (RV1909)",
+        text: "Dios es nuestro amparo y fortaleza, nuestro pronto auxilio en las tribulaciones.",
+        context: "Dios es fortaleza para quien está en la cama y para quien espera en el pasillo.",
+      },
+      {
+        ref: "Mateo 11:28 (RV1909)",
+        text: "Venid a mí todos los que estáis trabajados y cargados, que yo os haré descansar.",
+        context: "Cuidar a alguien cansa. Jesús invita a descansar también a quien cuida.",
+      },
+    ],
+    reflection:
+      "Pocas cosas se sienten tan difíciles como amar a alguien y no poder sanarlo. Puedes hacer preguntas, dar las medicinas, llamar cada noche, y aun así lo que más quieres no está en tus manos.\n\nNo te toca salvar a tus padres. Te toca ser su hijo o su hija, y dejar que Dios cargue lo que tú no puedes. Pedir ayuda a tus hermanos, a la familia, a la iglesia o al personal médico no es fallarles: es cuidarlos mejor.\n\nSi vives lejos, tu amor también llega. Una llamada, una nota de voz o una oración por teléfono puede ser el mejor momento de su día.",
+    prayer:
+      "Padre, hoy te pido por mi [mamá / papá]. Tú conoces su cuerpo, su historia y todo lo que siente en este momento.\n\nTe pido sanidad. Alivia su dolor, dale descanso y quita su temor. Da sabiduría a los médicos y paciencia y ternura a quienes le cuidan.\n\nDame también fuerzas a mí. Ayúdame a acompañar con calma, a escuchar y a decir a tiempo lo que quiero decirle. Si estoy lejos, llega tú donde yo no puedo llegar.\n\nUne a nuestra familia y ayúdanos a repartirnos la carga con amor.\n\nPase lo que pase, confío en que está en tus manos, que son más fuertes y más tiernas que las mías. En el nombre de Jesús, amén.",
+    actionStep:
+      "Pasa hoy diez minutos con tu mamá o tu papá sin teléfono ni prisa, y léele el Salmo 41:3 en voz alta. Si vives lejos, mándale una nota de voz: dile que le quieres y que hoy oraste por su salud.",
+    discussionGuide: {
+      heading: "Para hermanos y familia",
+      text: "Lean juntos los versículos y la oración, en persona o por videollamada. Después, que cada quien diga una manera concreta de ayudar: una comida, un turno en el hospital, un gasto, una llamada diaria. El cuidado no debería caer sobre una sola persona.",
+    },
+    prayerCta: {
+      text: "¿Quieres una oración para su situación? Cuéntanos qué enfermedad enfrenta y cómo te sientes, y recibe palabras escritas para este momento.",
+      buttonLabel: "Crear una oración por mi mamá o papá",
+    },
+    related: [LINK.healing, LINK.strength, LINK.psalm23, LINK.family, LINK.sleep],
+  },
+
+  "psalm-121": {
+    linkLabel: LINK.psalm121.label,
+    title: "Salmo 121: texto y significado",
+    description:
+      "Lee el Salmo 121 completo en la Reina-Valera 1909, con una explicación sencilla de su significado y una oración para pedir la ayuda y el cuidado de Dios.",
+    headings: { eyebrow: "Salmo de ayuda", prayer: "Oración basada en el Salmo 121" },
+    datePublished: PUBLISHED,
+    intro:
+      "El Salmo 121 es una canción para el camino. Se cree que los peregrinos la cantaban al subir a Jerusalén, con un viaje largo y a veces peligroso por delante. Muchas personas vuelven a él antes de un viaje, al despedir a un hijo o cuando necesitan recordar quién las cuida. Aquí tienes el salmo completo, su significado y una oración.",
+    verses: [],
+    passage: { ref: "Salmo 121 (RV1909)", text: "1 Alzaré mis ojos a los montes, de donde vendrá mi socorro.\n2 Mi socorro viene de Jehová, que hizo los cielos y la tierra.\n3 No dará tu pie al resbaladero; ni se dormirá el que te guarda.\n4 He aquí, no se adormecerá ni dormirá el que guarda a Israel.\n5 Jehová es tu guardador: Jehová es tu sombra a tu mano derecha.\n6 El sol no te fatigará de día, ni la luna de noche.\n7 Jehová te guardará de todo mal: él guardará tu alma.\n8 Jehová guardará tu salida y tu entrada, desde ahora y para siempre." },
+    meaning:
+      "El salmo empieza con alguien que mira a los montes y piensa en la ayuda que necesita. La respuesta llega en el versículo 2: “Mi socorro viene de Jehová, que hizo los cielos y la tierra”. La ayuda no sale de los montes, sino de quien los creó.\n\nDesde ahí se repite una idea: Dios guarda. Es “tu guardador”, no se duerme, es “sombra” bajo el sol fuerte y cuida “tu salida y tu entrada”, es decir, toda la vida diaria. “No dará tu pie al resbaladero” significa que no te dejará caer.\n\nEl salmo no promete un viaje sin problemas. Quienes lo cantaban sabían que el camino era duro. Lo que promete es que Dios no los perderá de vista ni un momento, “desde ahora y para siempre”.",
+    reflection:
+      "Hay mucho que no puedes controlar: el camino, el futuro, lo que les pasa a los que amas cuando no estás con ellos. El Salmo 121 no te pide que lo controles. Te recuerda que alguien vela mientras tú duermes.\n\nQuizá por eso acompaña a tantas familias separadas por la distancia. Puedes orarlo por quien salió temprano a trabajar, por quien viaja o por quien vive en otro país. Donde tú no llegas, Dios ya está.",
+    prayer:
+      "Señor, tú hiciste los cielos y la tierra, y aun así te fijas en mí. Hoy levanto mis ojos y te pido ayuda.\n\nGuarda mi salida y mi entrada. Cuida a [di aquí los nombres de quienes amas], sobre todo cuando no puedo estar a su lado. Que su pie no resbale y que lleguen con bien.\n\nSé mi sombra en los días pesados y mi compañía en la noche. Cuando el miedo quiera quitarme el sueño, recuérdame que tú no duermes.\n\nDescanso en tu cuidado, desde ahora y para siempre. En el nombre de Jesús, amén.",
+    actionStep:
+      "Aprende de memoria el versículo 8: “Jehová guardará tu salida y tu entrada, desde ahora y para siempre”. Dilo mañana al salir de casa, por ti y por cada persona de tu familia.",
+    prayerCta: {
+      text: "¿Vas a viajar, empiezas algo nuevo o te preocupa alguien que está lejos? Cuéntanos y recibe una oración para pedir el cuidado de Dios.",
+      buttonLabel: "Crear una oración de cuidado",
+    },
+    related: [LINK.psalm91, LINK.psalm23, LINK.family, LINK.sleep],
+    faqs: [
+      {
+        question: "¿Qué significa “Alzaré mis ojos a los montes”?",
+        answer:
+          "Es la imagen de un viajero que mira las montañas y piensa en la ayuda que necesita. Muchas traducciones modernas lo escriben como una pregunta: ¿de dónde vendrá mi ayuda? El versículo 2 responde que viene de Dios, “que hizo los cielos y la tierra”.",
+      },
+      {
+        question: "¿Cuándo se puede orar el Salmo 121?",
+        answer:
+          "En cualquier momento. Muchos lo leen antes de un viaje, al empezar algo nuevo, al despedirse de un ser querido o antes de dormir.",
+      },
+      {
+        question: "¿Por qué en algunas Biblias católicas aparece como Salmo 120?",
+        answer:
+          "Porque la numeración griega y latina une los Salmos 9 y 10, así que muchos salmos llevan un número menos. Por eso puedes verlo escrito como Salmo 121 (120). Es el mismo salmo.",
+      },
+    ],
+  },
 };
 
 /** Sections of the /es/topics hub. Every Spanish topic belongs to one. */
 export const SPANISH_TOPIC_GROUPS: Array<{ title: string; slugs: string[] }> = [
   { title: "Fin de año y Año Nuevo", slugs: ["new-year"] },
-  { title: "Ansiedad, miedo y paz", slugs: ["anxiety", "fear", "peace"] },
+  { title: "Ansiedad, miedo y paz", slugs: ["anxiety", "fear", "peace", "bible-verses-for-when-you-cant-sleep"] },
   {
     title: "Duelo, depresión y soledad",
     slugs: ["bible-verses-for-grief", "bible-verses-for-depression", "bible-verses-for-loneliness"],
@@ -1044,8 +1434,9 @@ export const SPANISH_TOPIC_GROUPS: Array<{ title: string; slugs: string[] }> = [
       "prayer-for-financial-provision",
     ],
   },
-  { title: "Esperanza, fortaleza y sanidad", slugs: ["hope", "strength", "healing"] },
-  { title: "Salmos", slugs: ["psalm-23", "psalm-91"] },
+  { title: "Esperanza, fortaleza y sanidad", slugs: ["hope", "strength", "healing", "prayer-for-a-sick-parent"] },
+  { title: "Fe, perdón y gratitud", slugs: ["faith", "forgiveness", "gratitude"] },
+  { title: "Salmos", slugs: ["psalm-23", "psalm-91", "psalm-121"] },
 ];
 
 export function getSpanishTopic(slug: string): SpanishTopic | undefined {
