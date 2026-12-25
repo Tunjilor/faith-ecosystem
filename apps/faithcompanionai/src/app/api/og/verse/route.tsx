@@ -51,17 +51,13 @@ export async function GET(req: NextRequest) {
           }}
         />
 
-        {/* Star decoration */}
-        <div
-          style={{
-            fontSize: "38px",
-            color: "rgba(196,167,247,0.65)",
-            marginBottom: "28px",
-            lineHeight: 1,
-          }}
-        >
-          &#10038;
-        </div>
+        {/* Star decoration. Drawn as SVG: the renderer has no font for a star character. */}
+        <svg width="38" height="38" viewBox="0 0 24 24" style={{ marginBottom: "28px" }}>
+          <path
+            d="M12 0l1.8 8.9L20.5 3.5 15.1 10.2 24 12l-8.9 1.8 5.4 6.7-6.7-5.4L12 24l-1.8-8.9-6.7 5.4 5.4-6.7L0 12l8.9-1.8L3.5 3.5l6.7 5.4z"
+            fill="rgba(196,167,247,0.65)"
+          />
+        </svg>
 
         {/* Verse text */}
         <div
@@ -75,7 +71,8 @@ export async function GET(req: NextRequest) {
             maxWidth: "960px",
           }}
         >
-          &ldquo;{text}&rdquo;
+          {/* One string per div: the renderer rejects several children without flex. */}
+          {`\u201c${text}\u201d`}
         </div>
 
         {/* Reference */}
@@ -87,7 +84,7 @@ export async function GET(req: NextRequest) {
             letterSpacing: "0.02em",
           }}
         >
-          &mdash; {ref}
+          {`\u2014 ${ref}`}
         </div>
 
         {/* Bottom rule + branding */}
