@@ -50,6 +50,7 @@ export const TRANSLATED_ROUTES: readonly string[] = [
   "/topics/prayer-for-protection-over-my-family",
   "/topics/prayer-for-a-struggling-marriage",
   "/topics/prayer-for-financial-provision",
+  "/topics/new-year",
   "/topics/psalm-23",
   "/topics/psalm-91",
   // Account pages set their own robots noindex, so they never enter search.

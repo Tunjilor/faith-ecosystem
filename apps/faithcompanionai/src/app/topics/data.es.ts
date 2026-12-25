@@ -33,6 +33,7 @@ const LINK = {
   family: { slug: "prayer-for-protection-over-my-family", label: "Oración de protección para mi familia" },
   marriage: { slug: "prayer-for-a-struggling-marriage", label: "Oración por un matrimonio en crisis" },
   provision: { slug: "prayer-for-financial-provision", label: "Oración por provisión económica" },
+  newYear: { slug: "new-year", label: "Oración de Año Nuevo" },
   psalm23: { slug: "psalm-23", label: "Salmo 23: El Señor es mi pastor" },
   psalm91: { slug: "psalm-91", label: "Salmo 91: Protección de Dios" },
 };
@@ -296,7 +297,7 @@ export const SPANISH_TOPICS: Record<string, SpanishTopic> = {
       text: "¿Hay una situación en la que te cuesta tener esperanza? Cuéntanos qué pasa y recibe una oración basada en la Biblia para ese momento.",
       buttonLabel: "Crear una oración por esperanza",
     },
-    related: [LINK.strength, LINK.depression, LINK.grief, LINK.peace, LINK.healing],
+    related: [LINK.strength, LINK.newYear, LINK.depression, LINK.grief, LINK.peace],
   },
 
   strength: {
@@ -877,10 +878,159 @@ export const SPANISH_TOPICS: Record<string, SpanishTopic> = {
       },
     ],
   },
+
+  "new-year": {
+    linkLabel: LINK.newYear.label,
+    title: "Oración de Año Nuevo 2027 y versículos",
+    description:
+      "Oración de Año Nuevo 2027, una oración de fin de año para dar gracias, una oración corta en familia y versículos de la Biblia para empezar de nuevo.",
+    headings: {
+      eyebrow: "Biblia y Año Nuevo",
+      verses: "Versículos bíblicos para el Año Nuevo",
+      prayer: "Oración para recibir el Año Nuevo",
+    },
+    datePublished: PUBLISHED,
+    intro:
+      "El Año Nuevo nos invita a soltar lo que quedó atrás y a mirar lo que viene. A veces llega con ilusión, a veces con preocupación, y muchas veces con las dos cosas. Aquí tienes versículos para empezar de nuevo, una oración de fin de año, otra corta para hacer en familia a la medianoche y una oración para poner el 2027 en las manos de Dios.",
+    verses: [
+      {
+        ref: "Isaías 43:18–19 (RV1909)",
+        text: "No os acordéis de las cosas pasadas, ni traigáis a memoria las cosas antiguas. He aquí que yo hago cosa nueva: presto saldrá a luz: ¿no la sabréis? Otra vez pondré camino en el desierto, y ríos en la soledad.",
+        context: "“Soledad” aquí es un lugar desierto. Dios puede abrir camino donde hoy no ves ninguno.",
+      },
+      {
+        ref: "Lamentaciones 3:22–23 (RV1909)",
+        text: "Es por la misericordia de Jehová que no somos consumidos, porque nunca decayeron sus misericordias. Nuevas son cada mañana; grande es tu fidelidad.",
+        context: "La misericordia de Dios no se renueva solo en enero. Llega cada mañana del año.",
+      },
+      {
+        ref: "Salmo 90:12 (RV1909)",
+        text: "Enséñanos de tal modo a contar nuestros días, que traigamos al corazón sabiduría.",
+        context: "“Contar nuestros días” es recordar que el tiempo es un regalo y pedir sabiduría para vivirlo bien.",
+      },
+      {
+        ref: "2 Corintios 5:17 (RV1909)",
+        text: "De modo que si alguno está en Cristo, nueva criatura es: las cosas viejas pasaron; he aquí todas son hechas nuevas.",
+        context: "El comienzo más profundo no es un propósito de enero, sino la vida nueva que Dios da en Cristo.",
+      },
+      {
+        ref: "Filipenses 3:13–14 (RV1909)",
+        text: "Hermanos, yo mismo no hago cuenta de haberlo ya alcanzado; pero una cosa hago: olvidando ciertamente lo que queda atrás, y extendiéndome a lo que está delante, Prosigo al blanco, al premio de la soberana vocación de Dios en Cristo Jesús.",
+        context: "“Blanco” es la meta. Pablo no hace una lista de diez propósitos: “una cosa hago”.",
+      },
+      {
+        ref: "Jeremías 29:11 (RV1909)",
+        text: "Porque yo sé los pensamientos que tengo acerca de vosotros, dice Jehová, pensamientos de paz, y no de mal, para daros el fin que esperáis.",
+        context: "Dios le habló así a un pueblo en el exilio. No prometía un año fácil, sino un futuro con él.",
+      },
+      {
+        ref: "Proverbios 3:5–6 (RV1909)",
+        text: "Fíate de Jehová de todo tu corazón, y no estribes en tu prudencia. Reconócelo en todos tus caminos, y él enderezará tus veredas.",
+        context: "“No estribes” quiere decir no te apoyes. Un buen consejo para un año que todavía no conoces.",
+      },
+      {
+        ref: "Salmo 121:8 (RV1909)",
+        text: "Jehová guardará tu salida y tu entrada, desde ahora y para siempre.",
+        context: "Una promesa para cada salida y cada regreso, de enero a diciembre.",
+      },
+    ],
+    contentSections: [
+      {
+        kind: "prose",
+        heading: "Oración de fin de año para dar gracias",
+        body: "Padre, gracias por este año que termina. Gracias por los días buenos, por las personas que me acompañaron, por el pan en la mesa y por cada vez que me cuidaste sin que yo me diera cuenta.\n\nTe entrego también lo que dolió: las pérdidas, los planes que no salieron y las palabras que quisiera no haber dicho. Perdóname por mis errores y ayúdame a perdonar a quienes me hirieron.\n\nHasta aquí nos ayudaste, Señor. Cierro este año con gratitud y lo dejo en tus manos. En el nombre de Jesús, amén.",
+        callout:
+          "“Hasta aquí nos ayudó Jehová” (1 Samuel 7:12, RV1909). Samuel levantó una piedra para que el pueblo recordara la ayuda de Dios. Tú puedes escribir tres cosas por las que das gracias este año.",
+      },
+      {
+        kind: "prose",
+        heading: "Oración corta de Año Nuevo para la familia",
+        body: "Señor, gracias por permitirnos llegar juntos a este nuevo año. Bendice nuestro hogar en 2027. Danos salud, trabajo, paz y paciencia para querernos bien. Cuida a los que están lejos y consuela a quienes hoy extrañan a alguien. Ve delante de nosotros cada día. En el nombre de Jesús, amén.",
+        callout:
+          "Pueden leerla a la medianoche, antes de los abrazos o alrededor de la mesa. Si hay niños, dejen que cada uno diga una cosa por la que quiere dar gracias.",
+      },
+      {
+        kind: "prose",
+        heading: "Propósitos de Año Nuevo que acercan a Dios",
+        body: "Muchos propósitos se apoyan solo en la fuerza de voluntad, y por eso se acaban pronto. En lugar de una lista larga, elige uno o dos pasos pequeños: leer un Evangelio completo, orar cinco minutos antes de mirar el teléfono, aprender un versículo al mes, visitar o llamar a alguien que está solo, o dar el primer paso para perdonar.\n\nSi un día fallas, no has arruinado el año. Las misericordias de Dios “nuevas son cada mañana”, también en febrero.",
+      },
+      {
+        kind: "moodVerses",
+        heading: "Elige una palabra para tu año",
+        intro:
+          "Algunas personas escogen una sola palabra para orar con ella todo el año. Elige la que más necesites, busca su versículo y ponla donde la veas cada día.",
+        groups: [
+          { mood: "Esperanza", ref: "Romanos 15:13", note: "Para cuando el futuro se ve incierto y necesitas recordar que Dios sigue obrando." },
+          { mood: "Confianza", ref: "Proverbios 3:5", note: "Para las decisiones que no puedes controlar por completo." },
+          { mood: "Paz", ref: "Isaías 26:3", note: "Para una mente cansada de preocuparse." },
+          { mood: "Valor", ref: "Josué 1:9", note: "Para empezar algo nuevo, aunque dé miedo." },
+          { mood: "Gratitud", ref: "Salmo 103:2", note: "Para no olvidar lo bueno que Dios ya ha hecho." },
+          { mood: "Gozo", ref: "Nehemías 8:10", note: "Para sacar fuerzas de la alegría que viene de Dios." },
+        ],
+      },
+    ],
+    reflection:
+      "Un año nuevo no es un examen. No tienes que cruzar la medianoche cargando cada error del año pasado ni prometer que ahora sí lo harás todo bien.\n\nLa Biblia pone el comienzo en otro lugar: en la misericordia de Dios, que se renueva cada mañana, hayas cumplido o no tus propósitos. Por eso puedes mirar lo que viene con honestidad, tanto lo que te ilusiona como lo que te asusta. No sabemos qué traerá el año, pero sí quién va con nosotros.",
+    prayer:
+      "Padre, empiezo este año en tu presencia. Te traigo mis planes, mis sueños y todo lo que todavía no puedo ver.\n\nGracias porque tus misericordias son nuevas cada mañana. Recibo tu perdón por lo que hice mal y te pido ayuda para soltar lo que ya pasó.\n\nNo sé qué traerá el 2027, pero confío en ti. Guía mis pasos y endereza mis caminos. Abre las puertas que convienen, cierra las que me harían daño y dame sabiduría para notar la diferencia.\n\nBendice a mi familia. Danos salud, trabajo y un corazón dispuesto a ayudar. Si llegan días difíciles, recuérdanos que no los vivimos sin ti.\n\nVe delante de mí en cada día de este año. En el nombre de Jesús, amén.",
+    actionStep:
+      "Elige uno de los versículos de esta página para que te acompañe en 2027. Escríbelo en una hoja o ponlo en la pantalla de tu teléfono, y vuelve a él cuando el año se ponga difícil.",
+    devotional: {
+      heading: "Devocional de 5 minutos para empezar el año",
+      passage: { ref: "Filipenses 3:13–14 (RV1909)", text: "Hermanos, yo mismo no hago cuenta de haberlo ya alcanzado; pero una cosa hago: olvidando ciertamente lo que queda atrás, y extendiéndome a lo que está delante, Prosigo al blanco, al premio de la soberana vocación de Dios en Cristo Jesús." },
+      reflection:
+        "Pablo mira en dos direcciones. Atrás están sus errores y también sus logros. Adelante está la vida a la que Dios lo llama. “Olvidar” no significa borrar la memoria, sino no dejar que el pasado decida quién eres.\n\nFíjate en que dice “una cosa hago”, no diez. El año nuevo no te pide arreglar toda tu vida en enero. Te pide volver la mirada a Dios y dar el siguiente paso.",
+      question: "¿Qué necesitas dejar atrás este año, y cuál es la única cosa hacia la que quieres avanzar?",
+    },
+    reflectionQuestions: {
+      heading: "Para conversar en familia",
+      questions: [
+        "¿Cuál fue el mejor momento de este año?",
+        "¿Qué fue lo más difícil, y quién te ayudó?",
+        "¿Qué le quieres pedir a Dios para el 2027?",
+      ],
+    },
+    hardSeason: {
+      heading: "Si este fin de año es difícil",
+      text: "No todos llegan a la medianoche con ganas de celebrar. Puede faltar alguien en la mesa, estar lejos la familia o pesar un año muy duro. No tienes que fingir alegría. Dios está cerca también en una noche callada.\n\nSi la tristeza es muy fuerte, llama a alguien de confianza. Si piensas en hacerte daño, busca ayuda de inmediato en una línea de crisis o en los servicios de emergencia de tu país.",
+      links: [LINK.grief, LINK.loneliness, LINK.depression],
+    },
+    toolCtas: {
+      heading: "Empieza el año con una oración para ti",
+      intro: "Cuéntanos qué esperas del 2027 o qué te preocupa, y recibe palabras basadas en la Biblia para tu situación.",
+      buttons: [
+        { href: "/tools/prayer", label: "Crear mi oración de Año Nuevo" },
+        { href: "/tools/verse", label: "Buscar un versículo para el año" },
+      ],
+    },
+    prayerCta: {
+      text: "¿Empiezas el año con una decisión, un miedo o un sueño en el corazón? Cuéntanos qué es y recibe una oración personal.",
+      buttonLabel: "Crear una oración para mi año",
+    },
+    related: [LINK.hope, LINK.family, LINK.provision, LINK.peace],
+    faqs: [
+      {
+        question: "¿Cuál es una buena oración para recibir el Año Nuevo?",
+        answer:
+          "Una que ponga el año en manos de Dios: dale gracias por lo vivido, pide perdón, encomiéndale tus planes y tu familia y pide sabiduría para lo que viene. En esta página tienes una oración completa para el 2027 y otra corta para hacer en familia.",
+      },
+      {
+        question: "¿Qué versículo puedo leer en Año Nuevo?",
+        answer:
+          "Algunos de los más conocidos son Isaías 43:18–19 (“yo hago cosa nueva”), Lamentaciones 3:22–23 (“Nuevas son cada mañana”), Salmo 90:12 y Proverbios 3:5–6. Para una bendición en familia puedes leer Números 6:24–26.",
+      },
+      {
+        question: "¿Qué salmo se puede leer para despedir el año?",
+        answer:
+          "El Salmo 103 es muy apropiado para dar gracias: “no olvides ninguno de sus beneficios” (Salmo 103:2). El Salmo 90 habla del paso del tiempo, y el Salmo 121 pide el cuidado de Dios para lo que viene.",
+      },
+    ],
+  },
 };
 
 /** Sections of the /es/topics hub. Every Spanish topic belongs to one. */
 export const SPANISH_TOPIC_GROUPS: Array<{ title: string; slugs: string[] }> = [
+  { title: "Fin de año y Año Nuevo", slugs: ["new-year"] },
   { title: "Ansiedad, miedo y paz", slugs: ["anxiety", "fear", "peace"] },
   {
     title: "Duelo, depresión y soledad",
