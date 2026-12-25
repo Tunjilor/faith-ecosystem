@@ -1,52 +1,33 @@
 // src/app/faq/page.tsx
 import type { Metadata } from "next";
 import JsonLd from "@/components/seo/JsonLd";
+import { infoPages } from "@/lib/i18n/dictionaries/infoPages";
+import { simpleLocalizedMetadata } from "@/lib/i18n/metadata";
+import { getLocale } from "@/lib/i18n/server";
 
-export const metadata: Metadata = {
-  title: "FAQ",
-  description:
-    "Frequently asked questions about Faith Companion AI, including free access and how the tools work.",
-  alternates: {
-    canonical: "/faq",
-  },
-};
-
-const faqs = [
-  {
-    q: "What is Faith Companion AI?",
-    a: "Faith Companion AI is an AI-powered platform that provides personalized Scripture, prayers, devotionals, and Bible quiz insights based on your current situation. It is designed to help you stay connected to your faith in a simple, accessible way.",
-  },
-  {
-    q: "Can I use Faith Companion AI for free?",
-    a: "Yes. Faith Companion AI is free to use. Scripture generation, prayers, devotionals, the Bible quiz, and your saved faith journal are available to everyone.",
-  },
-  {
-    q: "Is this a replacement for church or pastoral care?",
-    a: "No. Faith Companion AI is not a replacement for church, pastoral care, counseling, or personal Bible study. It is designed to support and encourage your faith, not replace real community or guidance.",
-  },
-  {
-    q: "Is the content denominational?",
-    a: "Faith Companion AI is broadly Christian and Scripture-based. It is designed to be useful across a wide range of believers rather than tied to a specific denomination.",
-  },
-  {
-    q: "How do I sign in?",
-    a: "You can sign in using a secure magic link sent to your email. Simply enter your email address, check your inbox, and click the link to access your account.",
-  },
-  {
-    q: "How does the Bible quiz work?",
-    a: "The Bible quiz is designed to give you insight into your current faith journey. You answer a series of questions, and based on your responses, Faith Companion AI provides a result that reflects your strengths, growth areas, and personalized guidance to help you move forward.",
-  },
-  {
-    q: "Is my data private and secure?",
-    a: "Yes. We take your privacy seriously. Your account information and activity are handled securely and used only to provide and improve the service. We do not sell your personal data.",
-  },
-];
+export function generateMetadata(): Metadata {
+  return simpleLocalizedMetadata("/faq", getLocale(), {
+    en: {
+      title: "FAQ",
+      description:
+        "Frequently asked questions about Faith Companion AI, including free access and how the tools work.",
+    },
+    es: {
+      title: "Preguntas frecuentes",
+      description:
+        "Respuestas sobre Faith Companion AI: si es gratis, cómo iniciar sesión, qué Biblia usamos y cómo funcionan las herramientas.",
+    },
+  });
+}
 
 export default function FAQPage() {
+  const locale = getLocale();
+  const t = infoPages[locale].faq;
   const schema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: faqs.map((item) => ({
+    ...(locale === "es" ? { inLanguage: "es" } : {}),
+    mainEntity: t.items.map((item) => ({
       "@type": "Question",
       name: item.q,
       acceptedAnswer: {
@@ -61,10 +42,10 @@ export default function FAQPage() {
       <JsonLd data={schema} />
 
       <div className="rounded-[28px] border border-white/10 bg-white/5 p-8 shadow-2xl backdrop-blur md:p-10">
-        <h1 className="text-3xl font-bold text-white md:text-4xl">Frequently Asked Questions</h1>
+        <h1 className="text-3xl font-bold text-white md:text-4xl">{t.heading}</h1>
 
         <div className="mt-8 space-y-4">
-          {faqs.map((item) => (
+          {t.items.map((item) => (
             <details
               key={item.q}
               className="rounded-[22px] border border-white/10 bg-black/15 p-5"

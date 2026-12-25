@@ -355,8 +355,8 @@ const es: Translation<typeof en> = {
     support: "Ayuda",
     supportNeed: "¿Necesitas ayuda con tu cuenta, el acceso o lo que guardaste?",
     supportHow: "Lo más rápido es escribirnos desde el correo de tu cuenta.",
-    contact: "Contactar a soporte (en inglés)",
-    faq: "Preguntas frecuentes (en inglés)",
+    contact: "Contactar a soporte",
+    faq: "Preguntas frecuentes",
     createHeading: "Crea una cuenta gratis para guardar tu camino",
     createBody:
       "Inicia sesión para guardar versículos, llevar tu racha y crear tu diario de oración.",

@@ -2,144 +2,74 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "@/components/seo/JsonLd";
+import { withLocale } from "@/lib/i18n/config";
+import { infoPages } from "@/lib/i18n/dictionaries/infoPages";
+import { localizedHref } from "@/lib/i18n/links";
+import { localizedMetadata } from "@/lib/i18n/metadata";
+import { getLocale } from "@/lib/i18n/server";
 
-export const metadata: Metadata = {
-  // Root layout applies the "%s | Faith Companion AI" title template — no brand here.
-  // Title/description lead with "AI prayer" + "Bible verse" — the terms this page is
-  // already surfacing for in Search Console ("prayer bible verses using ai").
-  title: "Free AI Prayer & Bible Verse Tools",
-  description:
-    "Free Christian resources: AI prayer generator, Bible verse finder, devotionals, Bible quiz, and Scripture memory. Scripture-grounded, made for daily use.",
-  keywords: [
-    "Christian resources",
-    "Bible study tools",
-    "AI prayer generator",
-    "Christian devotional app",
-    "Scripture memory",
-    "daily Bible verse",
-    "Bible quiz online",
-    "faith tools online",
-    "free Christian app",
-  ],
-  alternates: { canonical: "/resources" },
-  openGraph: {
-    // OG/Twitter titles are not run through the template, so carry the brand explicitly.
-    title: "Free AI Prayer & Bible Verse Tools | Faith Companion AI",
-    description:
-      "Free Christian resources: AI prayer generator, Bible verse finder, devotionals, Bible quiz, and Scripture memory. Scripture-grounded, made for daily use.",
-    url: "https://faithcompanionai.com/resources",
-    siteName: "Faith Companion AI",
-    type: "website",
-    images: [{ url: "/brand/og-quiz.png", width: 1200, height: 630, alt: "Faith Companion AI Resources" }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Free AI Prayer & Bible Verse Tools | Faith Companion AI",
-    description:
-      "Free Christian resources: AI prayer generator, Bible verse finder, devotionals, Bible quiz, and Scripture memory. Scripture-grounded, made for daily use.",
-    images: ["/brand/og-quiz.png"],
-  },
-};
-
-const startHere = [
-  {
-    label: "Verse",
-    tag: "Most used",
-    description:
-      "Get a Scripture-based verse for any topic — peace, anxiety, hope, healing, strength, grief, or guidance. Includes references and a simple next step.",
-    href: "/tools/verse",
-    cta: "Get a verse →",
-  },
-  {
-    label: "Prayer",
-    tag: "Daily use",
-    description:
-      "Generate a personal prayer for what you're facing right now. Calm, Scripture-grounded, and suited for any situation or tone.",
-    href: "/tools/prayer",
-    cta: "Write a prayer →",
-  },
-  {
-    label: "Devotional",
-    tag: "Go deeper",
-    description:
-      "Get a full devotional with Scripture, reflection, prayer, and two action steps. Great for morning routines and group study.",
-    href: "/tools/devotional",
-    cta: "Read a devotional →",
-  },
-];
-
-const goDeeper = [
-  {
-    label: "Bible Quiz",
-    tag: "Free",
-    description:
-      "Test your Scripture knowledge across six categories — General Bible, Women of the Bible, Parables, Theology, Church History, and AI Bible Questions. Share your score and challenge friends.",
-    href: "/biblequiz",
-    cta: "Take the quiz →",
-  },
-  {
-    label: "Bible Search",
-    tag: "Search",
-    description:
-      "Look up any passage by reference, like John 3:16 or Psalm 23, or search by keyword to find verses on peace, hope, love, or strength.",
-    href: "/tools/bible-search",
-    cta: "Search Scripture →",
-  },
-  {
-    label: "Scripture Memory",
-    tag: "Practice",
-    description:
-      "Build a consistent habit of memorizing key Bible verses. Great for staying grounded in Scripture across the week.",
-    href: "/tools/scripture-memory",
-    cta: "Start memorizing →",
-  },
-];
-
-const faqs = [
-  {
-    q: "Are these resources free?",
-    a: "Yes. The core tools — Verse, Prayer, and Devotional — are free, and a free account lets you save content to your personal faith journal.",
-  },
-  {
-    q: "Do I need to create an account?",
-    a: "No account is required to use any of the tools. Creating a free account lets you save everything to your personal faith journal.",
-  },
-  {
-    q: "Is this denominational?",
-    a: "No. These tools are designed to be broadly Christian, Scripture-grounded, and welcoming for believers across a wide range of traditions.",
-  },
-  {
-    q: "What is the best way to start?",
-    a: "Most people start with Verse for quick encouragement, Prayer when they need help articulating something, or Devotional for a fuller daily practice. The Bible Quiz is great for learning Scripture in a fun way.",
-  },
-  {
-    q: "Can I use this on my phone?",
-    a: "Yes. Faith Companion AI is mobile-first and works on any device — no app download required.",
-  },
-];
+export function generateMetadata(): Metadata {
+  return localizedMetadata("/resources", getLocale(), {
+    en: {
+      // Root layout applies the "%s | Faith Companion AI" title template — no brand here.
+      // Title/description lead with "AI prayer" + "Bible verse" — the terms this page is
+      // already surfacing for in Search Console ("prayer bible verses using ai").
+      title: "Free AI Prayer & Bible Verse Tools",
+      description:
+        "Free Christian resources: AI prayer generator, Bible verse finder, devotionals, Bible quiz, and Scripture memory. Scripture-grounded, made for daily use.",
+      ogTitle: "Free AI Prayer & Bible Verse Tools | Faith Companion AI",
+      image: "/brand/og-quiz.png",
+      imageAlt: "Faith Companion AI Resources",
+      keywords: [
+        "Christian resources",
+        "Bible study tools",
+        "AI prayer generator",
+        "Christian devotional app",
+        "Scripture memory",
+        "daily Bible verse",
+        "Bible quiz online",
+        "faith tools online",
+        "free Christian app",
+      ],
+    },
+    es: {
+      title: "Recursos cristianos gratis: oraciones, versículos y trivia",
+      description:
+        "Recursos cristianos gratis en español: crea oraciones, encuentra versículos, lee devocionales, juega la trivia bíblica y calcula tu diezmo.",
+      ogTitle: "Recursos cristianos gratis | Faith Companion AI",
+      image: "/brand/og-default-es.png",
+      imageAlt: "Faith Companion AI",
+      keywords: ["recursos cristianos", "recursos cristianos gratis", "herramientas cristianas", "oraciones y versículos"],
+    },
+  });
+}
 
 export default function ResourcesPage() {
+  const locale = getLocale();
+  const t = infoPages[locale].resources;
+  const pageUrl = `https://faithcompanionai.com${withLocale("/resources", locale)}`;
+  const homeUrl = locale === "es" ? "https://faithcompanionai.com/es" : "https://faithcompanionai.com/";
   const schema = [
     {
       "@context": "https://schema.org",
       "@type": "CollectionPage",
-      name: "Faith Companion AI Resources",
-      url: "https://faithcompanionai.com/resources",
-      description:
-        "Free Christian resources for daily Bible study, prayer, devotionals, and spiritual growth.",
+      name: t.schema.name,
+      url: pageUrl,
+      description: t.schema.description,
+      ...(locale === "es" ? { inLanguage: "es" } : {}),
     },
     {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: "https://faithcompanionai.com/" },
-        { "@type": "ListItem", position: 2, name: "Resources", item: "https://faithcompanionai.com/resources" },
+        { "@type": "ListItem", position: 1, name: t.schema.home, item: homeUrl },
+        { "@type": "ListItem", position: 2, name: t.schema.crumb, item: pageUrl },
       ],
     },
     {
       "@context": "https://schema.org",
       "@type": "FAQPage",
-      mainEntity: faqs.map((item) => ({
+      mainEntity: t.faqs.map((item) => ({
         "@type": "Question",
         name: item.q,
         acceptedAnswer: { "@type": "Answer", text: item.a },
@@ -155,30 +85,29 @@ export default function ResourcesPage() {
       <section className="rounded-[28px] border border-white/10 bg-white/5 p-8 shadow-2xl backdrop-blur md:p-10">
         <div className="max-w-3xl">
           <div className="inline-flex rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-semibold text-white/70">
-            Faith Companion AI Resources
+            {t.eyebrow}
           </div>
 
           <h1 className="mt-4 text-4xl font-bold tracking-tight text-white md:text-5xl">
-            Everything you need for your daily walk with God
+            {t.heading}
           </h1>
 
           <p className="mt-4 max-w-2xl text-sm leading-7 text-white/70 md:text-base">
-            Scripture-grounded tools for verses, prayer, devotionals, Bible study, and community — all in one place.
-            Free to start. No app download required.
+            {t.intro}
           </p>
 
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
-              href="/tools/verse"
+              href={localizedHref("/tools/verse", locale)}
               className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-black transition hover:opacity-90"
             >
-              Start with Verse
+              {t.startButton}
             </Link>
             <Link
-              href="/biblequiz"
+              href={localizedHref("/biblequiz", locale)}
               className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-white/15 bg-white/5 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
             >
-              Take the Bible Quiz
+              {t.quizButton}
             </Link>
           </div>
         </div>
@@ -187,20 +116,20 @@ export default function ResourcesPage() {
       {/* ── Start Here Today ── */}
       <section className="mt-12">
         <div className="mb-2 text-xs font-semibold uppercase tracking-widest text-orange-400">
-          Start here today
+          {t.startEyebrow}
         </div>
         <h2 className="text-2xl font-bold text-white md:text-3xl">
-          Verse, Prayer, and Devotional
+          {t.startHeading}
         </h2>
         <p className="mt-2 max-w-2xl text-sm leading-7 text-white/65">
-          The three core tools. Use one or all three — each takes under a minute and is grounded in Scripture.
+          {t.startIntro}
         </p>
 
         <div className="mt-6 grid gap-5 md:grid-cols-3">
-          {startHere.map((item) => (
+          {t.start.map((item) => (
             <Link
               key={item.label}
-              href={item.href}
+              href={localizedHref(item.href, locale)}
               className="group flex flex-col rounded-[24px] border border-white/10 bg-white/5 p-6 transition hover:bg-white/10"
             >
               <div className="flex items-center justify-between gap-3">
@@ -221,20 +150,20 @@ export default function ResourcesPage() {
       {/* ── Go Deeper ── */}
       <section className="mt-12">
         <div className="mb-2 text-xs font-semibold uppercase tracking-widest text-orange-400">
-          Go deeper
+          {t.deeperEyebrow}
         </div>
         <h2 className="text-2xl font-bold text-white md:text-3xl">
-          Bible Quiz, Verse Finder & Scripture Memory
+          {t.deeperHeading}
         </h2>
         <p className="mt-2 max-w-2xl text-sm leading-7 text-white/65">
-          Build Bible knowledge, explore the text, and develop a habit of Scripture in your daily life.
+          {t.deeperIntro}
         </p>
 
         <div className="mt-6 grid gap-5 md:grid-cols-3">
-          {goDeeper.map((item) => (
+          {t.deeper.map((item) => (
             <Link
               key={item.label}
-              href={item.href}
+              href={localizedHref(item.href, locale)}
               className="group flex flex-col rounded-[24px] border border-white/10 bg-white/5 p-6 transition hover:bg-white/10"
             >
               <div className="flex items-center justify-between gap-3">
@@ -255,28 +184,27 @@ export default function ResourcesPage() {
       {/* ── Community ── */}
       <section className="mt-12 rounded-[28px] border border-white/10 bg-white/5 p-8 md:p-10">
         <div className="mb-2 text-xs font-semibold uppercase tracking-widest text-orange-400">
-          Community
+          {t.feature.eyebrow}
         </div>
         <h2 className="text-2xl font-bold text-white md:text-3xl">
-          Pray together
+          {t.feature.heading}
         </h2>
         <p className="mt-3 max-w-2xl text-sm leading-7 text-white/70">
-          The Prayer Wall is live. Share a prayer request, read what others are believing for, and lift one
-          another up — no account needed. For personal support, the Prayer tool can help you put your heart into words.
+          {t.feature.body}
         </p>
 
         <div className="mt-6 flex flex-wrap gap-3">
           <Link
-            href="/community/prayer-wall"
+            href={localizedHref(t.feature.primary.href, locale)}
             className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-white/15 bg-white/5 px-5 py-2 text-sm font-semibold text-white transition hover:bg-white/10"
           >
-            View Prayer Wall
+            {t.feature.primary.label}
           </Link>
           <Link
-            href="/tools/prayer"
+            href={localizedHref(t.feature.secondary.href, locale)}
             className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-white px-5 py-2 text-sm font-semibold text-black transition hover:opacity-90"
           >
-            Generate a Prayer
+            {t.feature.secondary.label}
           </Link>
         </div>
       </section>
@@ -284,11 +212,11 @@ export default function ResourcesPage() {
       {/* ── FAQ ── */}
       <section className="mt-12">
         <h2 className="text-2xl font-bold text-white md:text-3xl">
-          Frequently asked questions
+          {t.faqHeading}
         </h2>
 
         <div className="mt-6 space-y-4">
-          {faqs.map((item) => (
+          {t.faqs.map((item) => (
             <details
               key={item.q}
               className="rounded-[20px] border border-white/10 bg-white/5 p-5"

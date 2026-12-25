@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import { useContentDictionary, useContentLocale } from "@/context/LocaleContext";
+import { CONTACT_FIELD_ERRORS_ES, contactErrorEs, infoPages } from "@/lib/i18n/dictionaries/infoPages";
 
 const SUPPORT_EMAIL = "support@faithcompanionai.com";
 
@@ -13,6 +15,8 @@ const inputClass =
   "mt-2 w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white outline-none placeholder:text-white/35 focus:border-white/25";
 
 export default function ContactClient() {
+  const locale = useContentLocale();
+  const { contactForm: t, contact } = useContentDictionary(infoPages);
   const [values, setValues] = useState<Record<Field, string>>({ name: "", email: "", subject: "", message: "" });
   const [fcHp, setFcHp] = useState(""); // honeypot — real visitors never see or fill this
   const [status, setStatus] = useState<Status>("idle");
@@ -60,11 +64,18 @@ export default function ContactClient() {
         return;
       }
 
-      setFieldErrors(data?.fields ?? {});
-      setError(data?.error || "We couldn't send your message right now.");
+      const fields = data?.fields ?? {};
+      if (locale === "es") {
+        const failed = (Object.keys(fields) as Field[]).filter((field) => field in CONTACT_FIELD_ERRORS_ES);
+        setFieldErrors(Object.fromEntries(failed.map((field) => [field, CONTACT_FIELD_ERRORS_ES[field]])));
+        setError(contactErrorEs(res.status, failed.length > 0));
+      } else {
+        setFieldErrors(fields);
+        setError(data?.error || t.sendFailed);
+      }
       setStatus("error");
     } catch {
-      setError("We couldn't reach the server. Please check your connection and try again.");
+      setError(t.offline);
       setStatus("error");
     }
   }
@@ -77,16 +88,16 @@ export default function ContactClient() {
         role="status"
         className="rounded-[22px] border border-emerald-400/30 bg-emerald-400/10 p-5 outline-none focus-visible:ring-2 focus-visible:ring-emerald-300/60"
       >
-        <div className="text-base font-semibold text-white">Thank you — your message has been sent.</div>
+        <div className="text-base font-semibold text-white">{t.sent}</div>
         <p className="mt-2 text-sm leading-7 text-white/75">
-          We&rsquo;ll reply to <span className="font-semibold text-white">{sentTo}</span> as soon as we can.
+          {t.replyBefore} <span className="font-semibold text-white">{sentTo}</span> {t.replyAfter}
         </p>
         <button
           type="button"
           onClick={() => setStatus("idle")}
           className="mt-4 text-sm font-semibold text-orange-300 hover:text-orange-200"
         >
-          Send another message
+          {t.another}
         </button>
       </div>
     );
@@ -106,9 +117,9 @@ export default function ContactClient() {
       {status === "error" && error ? (
         <div role="alert" className="rounded-xl border border-red-400/30 bg-red-400/10 p-4 text-sm leading-6 text-white/85">
           {error}{" "}
-          You can also email us at{" "}
+          {t.alsoEmail}{" "}
           <a
-            href={`mailto:${SUPPORT_EMAIL}?subject=Faith%20Companion%20AI%20Support`}
+            href={`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(contact.emailSubject)}`}
             className="font-semibold text-white underline underline-offset-4 hover:text-orange-300"
           >
             {SUPPORT_EMAIL}
@@ -119,14 +130,14 @@ export default function ContactClient() {
 
       <div className="grid gap-4 md:grid-cols-2">
         <div>
-          <label htmlFor="contact-name" className="text-sm font-semibold text-white/80">Name</label>
+          <label htmlFor="contact-name" className="text-sm font-semibold text-white/80">{t.name}</label>
           <input
             id="contact-name"
             name="name"
             className={inputClass}
             value={values.name}
             onChange={(e) => update("name", e.target.value)}
-            placeholder="Your name"
+            placeholder={t.namePlaceholder}
             autoComplete="name"
             maxLength={MAX.name}
             required
@@ -137,7 +148,7 @@ export default function ContactClient() {
         </div>
 
         <div>
-          <label htmlFor="contact-email" className="text-sm font-semibold text-white/80">Email</label>
+          <label htmlFor="contact-email" className="text-sm font-semibold text-white/80">{t.email}</label>
           <input
             id="contact-email"
             name="email"
@@ -145,7 +156,7 @@ export default function ContactClient() {
             className={inputClass}
             value={values.email}
             onChange={(e) => update("email", e.target.value)}
-            placeholder="you@example.com"
+            placeholder={t.emailPlaceholder}
             autoComplete="email"
             maxLength={MAX.email}
             required
@@ -157,14 +168,14 @@ export default function ContactClient() {
       </div>
 
       <div>
-        <label htmlFor="contact-subject" className="text-sm font-semibold text-white/80">Subject</label>
+        <label htmlFor="contact-subject" className="text-sm font-semibold text-white/80">{t.subject}</label>
         <input
           id="contact-subject"
           name="subject"
           className={inputClass}
           value={values.subject}
           onChange={(e) => update("subject", e.target.value)}
-          placeholder="What is this about?"
+          placeholder={t.subjectPlaceholder}
           minLength={3}
           maxLength={MAX.subject}
           required
@@ -175,14 +186,14 @@ export default function ContactClient() {
       </div>
 
       <div>
-        <label htmlFor="contact-message" className="text-sm font-semibold text-white/80">Message</label>
+        <label htmlFor="contact-message" className="text-sm font-semibold text-white/80">{t.message}</label>
         <textarea
           id="contact-message"
           name="message"
           className={`${inputClass} min-h-[160px]`}
           value={values.message}
           onChange={(e) => update("message", e.target.value)}
-          placeholder="How can we help?"
+          placeholder={t.messagePlaceholder}
           minLength={10}
           maxLength={MAX.message}
           required
@@ -215,7 +226,7 @@ export default function ContactClient() {
         disabled={status === "sending"}
         className="inline-flex min-h-[48px] w-full items-center justify-center rounded-full bg-gradient-to-r from-purple-600 to-orange-500 px-6 py-3 text-sm font-semibold text-white transition hover:opacity-95 disabled:opacity-60 sm:w-auto"
       >
-        {status === "sending" ? "Sending…" : "Send Message"}
+        {status === "sending" ? t.sending : t.send}
       </button>
     </form>
   );
