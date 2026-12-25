@@ -533,10 +533,10 @@ export default function DashboardPage() {
               <p>{t.supportHow}</p>
             </div>
             <div className="mt-5 flex flex-wrap gap-3">
-              <Link href="/contact" className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-white px-4 py-2 text-sm font-semibold text-black transition hover:opacity-90">
+              <Link href={localizedHref("/contact", locale)} className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-white px-4 py-2 text-sm font-semibold text-black transition hover:opacity-90">
                 {t.contact}
               </Link>
-              <Link href="/faq" className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/10">
+              <Link href={localizedHref("/faq", locale)} className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/10">
                 {t.faq}
               </Link>
             </div>

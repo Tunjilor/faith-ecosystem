@@ -70,3 +70,28 @@ export function localizedMetadata(
     },
   };
 }
+
+/**
+ * For simple pages whose English version sets only a title, description and
+ * canonical. English output keeps exactly those (plus hreflang); Spanish also
+ * gets its own share card, since the root layout's describes the home page.
+ */
+export function simpleLocalizedMetadata(
+  path: string,
+  locale: Locale,
+  pages: Record<Locale, { title: string; description: string }>,
+): Metadata {
+  if (locale === "es") {
+    const page = {
+      ...pages.es,
+      ogTitle: `${pages.es.title} | ${SITE_NAME}`,
+      image: "/brand/og-default-es.png",
+      imageAlt: SITE_NAME,
+    };
+    return localizedMetadata(path, "es", { en: page, es: page });
+  }
+  return {
+    ...pages.en,
+    alternates: { canonical: path, languages: hreflangAlternates(path) },
+  };
+}
