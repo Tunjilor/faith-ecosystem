@@ -65,7 +65,7 @@ export default function HomeCtaLayer() {
     return (
       <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
         <Link
-          href="/biblequiz"
+          href={localizedHref("/biblequiz", locale)}
           className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-black transition hover:opacity-90"
         >
           {t.start}
@@ -104,7 +104,7 @@ export default function HomeCtaLayer() {
     <div className="space-y-4">
       <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
         <Link
-          href="/biblequiz"
+          href={localizedHref("/biblequiz", locale)}
           className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-black transition hover:opacity-90"
         >
           {t.start}

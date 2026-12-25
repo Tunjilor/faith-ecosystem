@@ -803,7 +803,7 @@ export default async function HomePage() {
 
           <div className="mt-6">
             <Link
-              href="/biblequiz"
+              href={localizedHref("/biblequiz", locale)}
               className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-gradient-to-r from-purple-600 to-orange-500 px-6 py-3 text-sm font-semibold text-white transition hover:opacity-95"
             >
               {c.journeyButton}
@@ -976,7 +976,7 @@ export default async function HomePage() {
 
         <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Link
-            href="/biblequiz"
+            href={localizedHref("/biblequiz", locale)}
             className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-gradient-to-r from-purple-600 to-orange-500 px-8 py-3 text-sm font-semibold text-white transition hover:opacity-95"
           >
             {c.finalButton}

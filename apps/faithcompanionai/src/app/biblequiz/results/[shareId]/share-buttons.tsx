@@ -2,6 +2,8 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
+import { useContentDictionary } from "@/context/LocaleContext";
+import { quiz } from "@/lib/i18n/dictionaries/quiz";
 
 function classNames(...xs: Array<string | false | null | undefined>) {
   return xs.filter(Boolean).join(" ");
@@ -35,6 +37,7 @@ export default function ShareButtons({
   shareText: string;
   tierLabel?: string;
 }) {
+  const t = useContentDictionary(quiz).share;
   const [copied, setCopied] = useState(false);
   const [shared, setShared] = useState(false);
 
@@ -57,12 +60,12 @@ export default function ShareButtons({
         // fall through
       }
     }
-    window.prompt("Copy this link:", shareUrl);
+    window.prompt(t.copyPrompt, shareUrl);
   }
 
   async function nativeShare() {
     try {
-      await navigator.share({ title: "My Bible Quiz Result", text: shareText, url: shareUrl });
+      await navigator.share({ title: t.nativeTitle, text: shareText, url: shareUrl });
       setShared(true);
       window.setTimeout(() => setShared(false), 2000);
     } catch {
@@ -76,11 +79,11 @@ export default function ShareButtons({
     <div className="rounded-2xl border border-purple-500/30 bg-gradient-to-br from-purple-900/40 to-black/40 p-5 sm:p-6">
       {/* Header */}
       <div className="mb-4">
-        <div className="text-base font-bold text-white">Challenge a friend to discover their faith journey</div>
+        <div className="text-base font-bold text-white">{t.heading}</div>
         <div className="mt-1 text-xs text-white/60">
           {tierLabel
-            ? `You scored as a "${tierLabel}" — see if they can match it.`
-            : "Share your result and see how your friends compare."}
+            ? t.withTier(tierLabel)
+            : t.withoutTier}
         </div>
       </div>
 
@@ -96,7 +99,7 @@ export default function ShareButtons({
               : "bg-gradient-to-r from-purple-600 to-orange-500 text-white hover:opacity-95"
           )}
         >
-          {shared ? "Shared!" : "Share Your Result"}
+          {shared ? t.shared : t.shareResult}
         </button>
       )}
 
@@ -110,7 +113,7 @@ export default function ShareButtons({
             copied ? "bg-green-600 text-white" : "bg-white/10 text-white hover:bg-white/15"
           )}
         >
-          {copied ? "Copied!" : "Copy link"}
+          {copied ? t.copied : t.copyLink}
         </button>
 
         <a
@@ -119,7 +122,7 @@ export default function ShareButtons({
           rel="noopener noreferrer"
           className="rounded-full bg-white/10 px-4 py-2 text-xs font-semibold text-white hover:bg-white/15 transition"
         >
-          Share on X
+          {t.onX}
         </a>
 
         <a
@@ -147,7 +150,7 @@ export default function ShareButtons({
         target="_blank"
         rel="noopener noreferrer"
         className="mt-4 block truncate rounded-xl bg-black/30 px-3 py-2 text-xs text-white/50 hover:text-white/80 transition"
-        title="Open share link"
+        title={t.openLink}
       >
         {shareUrl}
       </a>

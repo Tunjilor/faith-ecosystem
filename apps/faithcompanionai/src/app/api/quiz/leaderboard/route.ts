@@ -1,6 +1,7 @@
 // src/app/api/quiz/leaderboard/route.ts
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
+import { quizResultsPath, splitQuizCategory } from "@/lib/quiz-locale";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -38,9 +39,10 @@ export async function GET(req: Request) {
       },
     });
 
+    const fallbackName = splitQuizCategory(category).locale === "es" ? "Jugador" : "Player";
     const items = attempts.map((row, index) => {
       // Public list: only a name the player chose, never anything from their email.
-      const displayName = row.user?.displayName?.trim() || `Player ${index + 1}`;
+      const displayName = row.user?.displayName?.trim() || `${fallbackName} ${index + 1}`;
 
       const percent = row.total ? Math.round((row.score / row.total) * 100) : 0;
 
@@ -52,7 +54,7 @@ export async function GET(req: Request) {
         percent,
         createdAt: row.createdAt.toISOString(),
         shareId: row.shareId,
-        href: row.shareId ? `/biblequiz/results/${row.shareId}` : null,
+        href: row.shareId ? quizResultsPath(row.shareId, category) : null,
       };
     });
 

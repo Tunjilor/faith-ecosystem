@@ -5,6 +5,10 @@ import { useUser } from "@/context/UserContext";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useContentDictionary, useContentLocale } from "@/context/LocaleContext";
+import { withLocale } from "@/lib/i18n/config";
+import { quiz } from "@/lib/i18n/dictionaries/quiz";
+import { localizedHref } from "@/lib/i18n/links";
 import DenominationSelect, { readDenomination } from "@/components/DenominationSelect";
 
 type Choice = "A" | "B" | "C" | "D";
@@ -18,12 +22,6 @@ type CategoryId =
   | "christmas"
   | "thanksgiving"
   | "new-year";
-
-type Category = {
-  id: CategoryId;
-  name: string;
-  hover?: string;
-};
 
 type ServerQuestion = {
   id: string;
@@ -71,18 +69,6 @@ function classNames(...xs: Array<string | false | null | undefined>) {
 
 const QUESTIONS_PER_QUIZ = 10;
 
-const categories: Category[] = [
-  { id: "general", name: "General Bible Knowledge" },
-  { id: "women", name: "Women of the Bible" },
-  { id: "parables", name: "Jesus' Parables" },
-  { id: "christmas", name: "Christmas & the Nativity", hover: "Seasonal: the Christmas story" },
-  { id: "thanksgiving", name: "Thanksgiving & Gratitude", hover: "Seasonal: gratitude in Scripture" },
-  { id: "new-year", name: "New Year & New Beginnings", hover: "Seasonal: fresh starts in Scripture" },
-  { id: "ai", name: "AI Bible Questions", hover: "Fresh AI-generated questions" },
-  { id: "theology", name: "Theology", hover: "Fresh AI-generated questions" },
-  { id: "history", name: "Church History", hover: "Fresh AI-generated questions" },
-];
-
 async function postJSON<T>(url: string, body?: unknown): Promise<{ ok: boolean; data: T | any; status: number }> {
   const res = await fetch(url, {
     method: "POST",
@@ -117,6 +103,11 @@ function addLocalSeenIds(cat: string, ids: string[]): void {
 // â"€â"€ Main component â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€
 export default function QuizClient() {
   const router = useRouter();
+  const locale = useContentLocale();
+  const { categories, play: t, review: r } = useContentDictionary(quiz);
+  const loginHref = `${localizedHref("/login", locale)}?redirect=${encodeURIComponent(withLocale("/biblequiz", locale))}`;
+  // Seen questions are tracked per language: "es-general" vs "general".
+  const seenKey = (cat: string) => (locale === "es" ? `es-${cat}` : cat);
   const [busy, setBusy] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
@@ -175,14 +166,14 @@ export default function QuizClient() {
     const match = categories.find((c) => c.id === requested);
     if (!match) return;
     autoStartedRef.current = true;
-    setCategory(match.id);
-    void startQuiz(match.id);
+    setCategory(match.id as CategoryId);
+    void startQuiz(match.id as CategoryId);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const activeCategoryName = useMemo(
-    () => categories.find((c) => c.id === category)?.name ?? "General Bible Knowledge",
-    [category]
+    () => categories.find((c) => c.id === category)?.name ?? categories[0].name,
+    [categories, category]
   );
 
   const answeredCount = useMemo(
@@ -203,16 +194,22 @@ export default function QuizClient() {
 
   function handleApiError(data: any) {
     if (!data) {
-      setInlineError("Something went wrong. Please try again.");
+      setInlineError(t.genericError);
       return;
     }
 
     if (data.error === "reset_not_allowed") {
-      setInlineError(data.message || "You can only reset today's quiz.");
+      setInlineError((locale === "en" && data.message) || t.resetError);
       return;
     }
 
-    setInlineError(data.message || data.error || "Something went wrong. Please try again.");
+    // The API answers in English; Spanish shows its own text for each case.
+    if (locale === "es") {
+      setInlineError(data.error === "db_waking" ? t.waking : t.genericError);
+      return;
+    }
+
+    setInlineError(data.message || data.error || t.genericError);
   }
 
   async function startQuiz(nextCategory?: CategoryId) {
@@ -228,10 +225,11 @@ export default function QuizClient() {
     setReviewItems([]);
     setShowInlineReview(false);
 
-    const clientSeenIds = !signedIn ? getLocalSeenIds(cat) : [];
+    const clientSeenIds = !signedIn ? getLocalSeenIds(seenKey(cat)) : [];
 
     const { ok, data } = await postJSON<StartResponse>("/api/quiz/start", {
       category: cat,
+      ...(locale === "es" ? { locale } : {}),
       ...(clientSeenIds.length > 0 ? { clientSeenIds } : {}),
     });
 
@@ -244,7 +242,7 @@ export default function QuizClient() {
     const attempt = data as StartResponse;
 
     if (!attempt?.attemptId || !Array.isArray(attempt?.questions)) {
-      setInlineError("Quiz start returned an unexpected response.");
+      setInlineError(t.unexpected);
       setBusy(false);
       return;
     }
@@ -259,7 +257,7 @@ export default function QuizClient() {
     });
 
     if (!signedIn && dedupedQuestions.length > 0) {
-      addLocalSeenIds(cat, dedupedQuestions.map((q) => q.id));
+      addLocalSeenIds(seenKey(cat), dedupedQuestions.map((q) => q.id));
     }
 
     setAttemptId(attempt.attemptId);
@@ -291,14 +289,14 @@ export default function QuizClient() {
 
   async function saveGuestName() {
     const name = displayName.trim();
-    if (!name) { setToast("Enter a display name first."); return; }
+    if (!name) { setToast(t.enterName); return; }
 
     setSavingName(true);
     const { ok, data } = await postJSON("/api/guest/name", { name });
     setSavingName(false);
 
-    if (!ok) { setToast(data?.message || "Could not save name."); return; }
-    setToast("Saved ✅");
+    if (!ok) { setToast(data?.message || t.nameFailed); return; }
+    setToast(t.nameSaved);
   }
 
   function setChoice(qid: string, choice: Choice) {
@@ -306,8 +304,8 @@ export default function QuizClient() {
   }
 
   async function submitQuiz() {
-    if (!attemptId) { setToast("Start a quiz first."); return; }
-    if (!allAnswered) { setToast("Please answer all questions before submitting."); return; }
+    if (!attemptId) { setToast(t.startFirst); return; }
+    if (!allAnswered) { setToast(t.answerAll); return; }
 
     setSubmitting(true);
 
@@ -326,7 +324,7 @@ export default function QuizClient() {
     // The API already returns the canonical results path; only build one ourselves
     // if it is absent. Either way it must be /biblequiz/results/<shareId> — that is
     // what the submit, leaderboard, and share routes all link to.
-    const resultsHref = data?.redirectTo ?? (shareId ? `/biblequiz/results/${shareId}` : null);
+    const resultsHref = data?.redirectTo ?? (shareId ? withLocale(`/biblequiz/results/${shareId}`, locale) : null);
 
     if (Array.isArray(data?.review)) setReviewItems(data.review);
     setCompletionScore({ score, total, resultsHref });
@@ -339,8 +337,8 @@ export default function QuizClient() {
         {/* â"€â"€ Header â"€â"€ */}
         <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h1 className="text-4xl font-extrabold text-white">Bible Quiz</h1>
-            <div className="mt-1 text-white/70">Test your Scripture knowledge</div>
+            <h1 className="text-4xl font-extrabold text-white">{t.heading}</h1>
+            <div className="mt-1 text-white/70">{t.intro}</div>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
@@ -350,9 +348,9 @@ export default function QuizClient() {
               onClick={restartQuiz}
               disabled={busy}
               className="rounded-full bg-white/10 px-4 py-2 text-sm font-semibold text-white hover:bg-white/15 disabled:opacity-60"
-              title="Restart resets today's quiz (if allowed)"
+              title={t.restartTitle}
             >
-              Restart
+              {t.restart}
             </button>
           </div>
         </div>
@@ -370,7 +368,7 @@ export default function QuizClient() {
             <div className="font-semibold">⚠️ {inlineError}</div>
             <div className="mt-3 flex flex-wrap gap-2">
               <button onClick={() => setInlineError(null)} className="rounded-md bg-white/10 px-4 py-2 text-sm font-semibold text-white hover:bg-white/15">
-                Close
+                {t.close}
               </button>
             </div>
           </div>
@@ -381,14 +379,14 @@ export default function QuizClient() {
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             {signedIn ? (
               <div className="text-white/80">
-                Playing as{" "}
-                <span className="font-semibold text-white">{userDisplayName || userEmail || "Member"}</span>
-                <span className="ml-2 text-white/40 text-sm">• {answeredCount}/{QUESTIONS_PER_QUIZ} answered</span>
+                {t.playingAs}{" "}
+                <span className="font-semibold text-white">{userDisplayName || userEmail || t.member}</span>
+                <span className="ml-2 text-white/40 text-sm">• {answeredCount}/{QUESTIONS_PER_QUIZ} {t.answered}</span>
               </div>
             ) : (
               <div className="text-white/80">
-                Playing as <span className="font-semibold text-white">Guest</span>
-                <span className="ml-2 text-white/50 text-sm">• {answeredCount}/{QUESTIONS_PER_QUIZ} answered</span>
+                {t.playingAs} <span className="font-semibold text-white">{t.guest}</span>
+                <span className="ml-2 text-white/50 text-sm">• {answeredCount}/{QUESTIONS_PER_QUIZ} {t.answered}</span>
               </div>
             )}
 
@@ -397,7 +395,7 @@ export default function QuizClient() {
                 <input
                   value={displayName}
                   onChange={(e) => setDisplayName(e.target.value)}
-                  placeholder="Set your display name"
+                  placeholder={t.namePlaceholder}
                   className="w-full sm:w-56 rounded-md border border-white/10 bg-black/30 px-3 py-2 text-white outline-none"
                 />
                 <button
@@ -405,13 +403,13 @@ export default function QuizClient() {
                   disabled={savingName}
                   className="rounded-md bg-white/10 px-4 py-2 text-sm font-semibold text-white hover:bg-white/15 disabled:opacity-60"
                 >
-                  {savingName ? "Saving…" : "Save name"}
+                  {savingName ? t.saving : t.saveName}
                 </button>
                 <Link
-                  href="/login?redirect=%2Fbiblequiz"
+                  href={loginHref}
                   className="rounded-md bg-white/10 px-4 py-2 text-sm font-semibold text-white hover:bg-white/15"
                 >
-                  Sign in
+                  {t.signIn}
                 </Link>
               </div>
             )}
@@ -428,8 +426,8 @@ export default function QuizClient() {
                 title={c.hover || c.name}
                 disabled={busy}
                 onClick={async () => {
-                  setCategory(c.id);
-                  await startQuiz(c.id);
+                  setCategory(c.id as CategoryId);
+                  await startQuiz(c.id as CategoryId);
                 }}
                 className={classNames(
                   "rounded-2xl border px-5 py-4 text-left transition",
@@ -449,13 +447,13 @@ export default function QuizClient() {
         <div ref={quizAreaRef} className="rounded-2xl bg-white/5 p-5">
           <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <div className="text-white/80">
-              Category: <span className="font-semibold text-white">{activeCategoryName}</span>
+              {t.category} <span className="font-semibold text-white">{activeCategoryName}</span>
             </div>
           </div>
 
           {busy ? (
             <div className="rounded-xl border border-white/10 bg-black/20 p-4 text-white/80">
-              Loading quiz…
+              {t.loading}
             </div>
           ) : quizCompleted && completionScore ? (
             <div className="space-y-5">
@@ -466,12 +464,12 @@ export default function QuizClient() {
                 </div>
                 <div className="mt-2 text-lg font-semibold text-white/70">
                   {completionScore.score === completionScore.total
-                    ? "Perfect score! 🎉"
+                    ? t.perfect
                     : completionScore.score >= completionScore.total * 0.8
-                    ? "Excellent work!"
+                    ? t.excellent
                     : completionScore.score >= completionScore.total * 0.6
-                    ? "Good effort!"
-                    : "Keep studying — you've got this!"}
+                    ? t.good
+                    : t.keepGoing}
                 </div>
                 <div className="mt-1 text-sm text-white/50">{activeCategoryName}</div>
               </div>
@@ -479,16 +477,16 @@ export default function QuizClient() {
               {/* Guest warm CTA */}
               {!signedIn && (
                 <div className="rounded-2xl border border-white/10 bg-white/5 p-5">
-                  <div className="text-sm font-semibold text-white">Great job!</div>
+                  <div className="text-sm font-semibold text-white">{t.greatJob}</div>
                   <p className="mt-2 text-sm text-white/70">
-                    Create a free account to track your progress and avoid repeat questions. It takes 30 seconds — just your email, no password required.
+                    {t.accountPitch}
                   </p>
                   <div className="mt-4 flex flex-wrap gap-3">
                     <Link
-                      href="/login?redirect=%2Fbiblequiz"
+                      href={loginHref}
                       className="rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-black hover:opacity-90"
                     >
-                      Create Free Account
+                      {t.createAccount}
                     </Link>
                     {completionScore.resultsHref && (
                       <button
@@ -501,7 +499,7 @@ export default function QuizClient() {
                         }}
                         className="rounded-full border border-white/20 bg-white/5 px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/10"
                       >
-                        Continue as Guest
+                        {t.continueGuest}
                       </button>
                     )}
                   </div>
@@ -515,7 +513,7 @@ export default function QuizClient() {
                     href={completionScore.resultsHref}
                     className="rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-black hover:opacity-90"
                   >
-                    View Results
+                    {t.viewResults}
                   </Link>
                 )}
                 <button
@@ -524,7 +522,7 @@ export default function QuizClient() {
                   disabled={busy}
                   className="rounded-full border border-white/20 bg-white/5 px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/10 disabled:opacity-60"
                 >
-                  Play Again
+                  {t.playAgain}
                 </button>
               </div>
 
@@ -536,7 +534,7 @@ export default function QuizClient() {
                     onClick={() => setShowInlineReview((v) => !v)}
                     className="rounded-full border border-white/20 bg-white/5 px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/10"
                   >
-                    {showInlineReview ? "Hide Answers" : "See Correct Answers"}
+                    {showInlineReview ? t.hideAnswers : t.seeAnswers}
                   </button>
 
                   {showInlineReview && (
@@ -555,19 +553,19 @@ export default function QuizClient() {
                               {idx + 1}. {item.prompt}
                             </div>
                             <span className={`shrink-0 text-xs font-bold ${item.isCorrect ? "text-green-400" : "text-red-400"}`}>
-                              {item.isCorrect ? "Correct" : "Incorrect"}
+                              {item.isCorrect ? r.correct : r.incorrect}
                             </span>
                           </div>
                           <div className="mt-3 space-y-1 text-sm">
                             <div className="text-white/70">
-                              Your answer:{" "}
+                              {r.yourAnswer}{" "}
                               <span className={item.isCorrect ? "text-green-300" : "text-red-300"}>
                                 {item.chosen ? `${item.chosen}. ${item.choices[item.chosen]}` : "—"}
                               </span>
                             </div>
                             {!item.isCorrect && (
                               <div className="text-white/70">
-                                Correct answer:{" "}
+                                {r.correctAnswer}{" "}
                                 <span className="text-green-300">
                                   {item.correctAnswer}. {item.choices[item.correctAnswer]}
                                 </span>
@@ -575,7 +573,7 @@ export default function QuizClient() {
                             )}
                             {item.explanation && (
                               <div className="mt-2 rounded-xl bg-white/5 px-3 py-2 text-xs leading-6 text-white/70">
-                                <span className="font-semibold text-white/85">Explanation: </span>
+                                <span className="font-semibold text-white/85">{r.explanation}</span>
                                 {item.explanation}
                               </div>
                             )}
@@ -583,7 +581,7 @@ export default function QuizClient() {
                         </div>
                       )) : (
                         <div className="rounded-xl border border-white/10 bg-white/5 p-4 text-sm text-white/60">
-                          Review data unavailable for this session.
+                          {t.noReview}
                         </div>
                       )}
                     </div>
@@ -594,7 +592,7 @@ export default function QuizClient() {
             </div>
           ) : !attemptId || questions.length === 0 || !currentQuestion ? (
             <div className="rounded-xl border border-white/10 bg-black/20 p-4 text-white/70">
-              Select a category above to start.
+              {t.selectCategory}
             </div>
           ) : (
             <div className="space-y-5">
@@ -602,14 +600,14 @@ export default function QuizClient() {
               {showSoftPrompt && (
                 <div className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white/70">
                   {questionsLeftInQuiz === 1
-                    ? "Last question of this quiz."
-                    : `${questionsLeftInQuiz} questions left in this quiz.`}
+                    ? t.lastQuestion
+                    : t.questionsLeft(questionsLeftInQuiz ?? 0)}
                 </div>
               )}
 
               <div className="rounded-2xl border border-white/10 bg-black/20 p-4">
                 <div className="text-sm text-white/60">
-                  Question {currentIndex + 1} of {questions.length}
+                  {t.question(currentIndex + 1, questions.length)}
                 </div>
 
                 <div className="mt-2 font-semibold text-white">{currentQuestion.prompt}</div>
@@ -634,7 +632,7 @@ export default function QuizClient() {
 
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="text-sm text-white/60">
-                  Answered {answeredCount}/{questions.length}
+                  {t.answeredCount} {answeredCount}/{questions.length}
                 </div>
 
                 <div className="flex gap-2">
@@ -643,7 +641,7 @@ export default function QuizClient() {
                     onClick={() => setCurrentIndex((i) => i - 1)}
                     className="rounded-md bg-white/10 px-4 py-2 text-sm font-semibold text-white hover:bg-white/15 disabled:opacity-40"
                   >
-                    Previous
+                    {t.previous}
                   </button>
 
                   {currentIndex < questions.length - 1 ? (
@@ -651,7 +649,7 @@ export default function QuizClient() {
                       onClick={() => setCurrentIndex((i) => i + 1)}
                       className="rounded-md bg-white/10 px-4 py-2 text-sm font-semibold text-white hover:bg-white/15"
                     >
-                      Next
+                      {t.next}
                     </button>
                   ) : (
                     <button
@@ -659,7 +657,7 @@ export default function QuizClient() {
                       disabled={!allAnswered || submitting}
                       className="rounded-md bg-gradient-to-r from-purple-600 to-orange-500 px-5 py-3 text-sm font-semibold text-white hover:opacity-95 disabled:opacity-60"
                     >
-                      {submitting ? "Submitting..." : "Submit & Share"}
+                      {submitting ? t.submitting : t.submit}
                     </button>
                   )}
                 </div>
@@ -667,7 +665,7 @@ export default function QuizClient() {
 
               {!allAnswered && currentIndex === questions.length - 1 && (
                 <div className="rounded-xl border border-yellow-500/20 bg-yellow-500/10 p-3 text-sm text-yellow-100">
-                  Answer all questions to unlock your shareable results page.
+                  {t.answerToUnlock}
                 </div>
               )}
             </div>

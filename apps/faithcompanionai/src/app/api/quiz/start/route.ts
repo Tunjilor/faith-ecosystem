@@ -4,6 +4,7 @@ import { cookies } from "next/headers";
 import { db } from "@/lib/db";
 import { readSessionToken, sessionCookieName } from "@/lib/session";
 import { ensureGuestCookie } from "@/lib/guest";
+import { isSpanishQuizCategory, spanishQuestions } from "@/lib/quiz-es";
 import { generateQuizQuestions, supportsGeneration } from "@/lib/quiz-generate";
 
 export const runtime = "nodejs";
@@ -127,7 +128,7 @@ async function getActor() {
 
 export async function POST(req: Request) {
   try {
-    let body: { category?: string; timed?: boolean; clientSeenIds?: string[] } = {};
+    let body: { category?: string; timed?: boolean; clientSeenIds?: string[]; locale?: string } = {};
     try {
       const text = await req.text();
       if (text) body = JSON.parse(text);
@@ -153,9 +154,19 @@ export async function POST(req: Request) {
       );
     }
 
-    // Narrowed to CategoryId after the set check above
-    const category = rawCategory as CategoryId;
-    const isSeasonal = SEASONAL_CATEGORIES.has(category);
+    // Spanish has its own checked questions under "es-" categories.
+    const isSpanish = body?.locale === "es";
+    if (isSpanish && !isSpanishQuizCategory(rawCategory)) {
+      return NextResponse.json(
+        { ok: false, error: "invalid_category", message: "Category not available in Spanish." },
+        { status: 400 }
+      );
+    }
+    const spanish = isSpanish && isSpanishQuizCategory(rawCategory) ? spanishQuestions(rawCategory) : null;
+
+    // Validated against CATEGORY_LABELS above; Spanish adds its prefix.
+    const category: string = spanish ? spanish[0].category : rawCategory;
+    const isSeasonal = SEASONAL_CATEGORIES.has(rawCategory as CategoryId);
 
     const ident = await getActor();
     if (!ident.ok) {
@@ -189,16 +200,24 @@ export async function POST(req: Request) {
         : [];
     const seenIds = [...new Set([...seenRows.map((row) => row.questionId), ...clientSeenIds])];
 
+    if (spanish) {
+      // Copy new or edited questions into the table. Ids are content hashes, so
+      // rows that already exist are skipped.
+      await withDbRetry(() => db.question.createMany({ data: spanish, skipDuplicates: true }));
+    }
+
     let candidateRows = await withDbRetry(() =>
       db.question.findMany({
-        where: {
-          category,
-          ...(seenIds.length > 0 ? { id: { notIn: seenIds } } : {}),
-        },
+        where: spanish
+          ? { id: { in: spanish.map((q) => q.id) } }
+          : {
+              category,
+              ...(seenIds.length > 0 ? { id: { notIn: seenIds } } : {}),
+            },
       })
     );
 
-    if (candidateRows.length < QUESTIONS_PER_QUIZ) {
+    if (!spanish && candidateRows.length < QUESTIONS_PER_QUIZ) {
       if (supportsGeneration(category)) {
         // Generate fresh questions to fill the gap and save them to the bank.
         const deficit = QUESTIONS_PER_QUIZ - candidateRows.length;
@@ -278,7 +297,16 @@ export async function POST(req: Request) {
     // Deduplicate by ID before slicing — guards against any upstream duplicate
     // (e.g. DB retry inserting createMany twice) reaching the client.
     const seen = new Set<string>();
-    const rows = shuffle(candidateRows).filter((q) => {
+    // Spanish keeps the whole set and puts unseen questions first, so repeats
+    // appear only when a player has run out of new ones.
+    const seenIdLookup = new Set(seenIds);
+    const ordered = spanish
+      ? [
+          ...shuffle(candidateRows.filter((q) => !seenIdLookup.has(q.id))),
+          ...shuffle(candidateRows.filter((q) => seenIdLookup.has(q.id))),
+        ]
+      : shuffle(candidateRows);
+    const rows = ordered.filter((q) => {
       if (seen.has(q.id)) return false;
       seen.add(q.id);
       return true;
@@ -333,7 +361,8 @@ export async function POST(req: Request) {
       );
     }
 
-    const questions = rows.map((q) => ({
+    // Unseen questions came first above; mix them so repeats are not all at the end.
+    const questions = (spanish ? shuffle(rows) : rows).map((q) => ({
       id: q.id,
       category: q.category,
       prompt: q.prompt,

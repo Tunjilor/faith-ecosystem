@@ -184,8 +184,8 @@ const bibleQuizBody: ReactNode = (
       </Link>
       <p className="mt-4 text-sm text-white/65">
         También puedes jugar nuestra{" "}
-        <Link href="/biblequiz" className="underline underline-offset-4 hover:text-white">
-          trivia bíblica interactiva (en inglés)
+        <Link href="/es/biblequiz" className="underline underline-offset-4 hover:text-white">
+          trivia bíblica interactiva
         </Link>
         .
       </p>

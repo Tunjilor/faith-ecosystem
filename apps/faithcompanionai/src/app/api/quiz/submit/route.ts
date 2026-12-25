@@ -4,6 +4,7 @@ import { NextResponse } from "next/server";
 import OpenAI from "openai";
 import { db } from "@/lib/db";
 import { getUserFromSession } from "@/lib/access";
+import { quizResultsPath, splitQuizCategory } from "@/lib/quiz-locale";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -303,7 +304,9 @@ export async function POST(req: Request) {
       },
     }));
 
-    const explanations = await buildAiExplanations(reviewItems);
+    // Spanish questions carry explanations that were checked, so no AI rewrite.
+    const explanations =
+      splitQuizCategory(attempt.category).locale === "es" ? [] : await buildAiExplanations(reviewItems);
 
     const mergedReview = reviewItems.map((item) => ({
       ...item,
@@ -326,7 +329,7 @@ export async function POST(req: Request) {
       total,
       review: mergedReview,
       share,
-      redirectTo: `/biblequiz/results/${shareId}`,
+      redirectTo: quizResultsPath(shareId, attempt.category),
     });
   } catch (err: any) {
     console.error("POST /api/quiz/submit error:", err);
