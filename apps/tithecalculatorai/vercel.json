@@ -1,5 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "ignoreCommand": "git diff --quiet ${VERCEL_GIT_PREVIOUS_SHA:-HEAD~5} HEAD -- . || exit 1",
   "redirects": [
     { "source": "/what-is-a-tithe", "destination": "https://faithcompanionai.com/tithing", "permanent": true },
     { "source": "/how-to-tithe", "destination": "https://faithcompanionai.com/tithing", "permanent": true },
