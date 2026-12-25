@@ -44,6 +44,12 @@ export const TRANSLATED_ROUTES: readonly string[] = [
   "/topics/hope",
   "/topics/strength",
   "/topics/healing",
+  "/topics/bible-verses-for-grief",
+  "/topics/bible-verses-for-depression",
+  "/topics/bible-verses-for-loneliness",
+  "/topics/prayer-for-protection-over-my-family",
+  "/topics/prayer-for-a-struggling-marriage",
+  "/topics/prayer-for-financial-provision",
   "/topics/psalm-23",
   "/topics/psalm-91",
   // Account pages set their own robots noindex, so they never enter search.

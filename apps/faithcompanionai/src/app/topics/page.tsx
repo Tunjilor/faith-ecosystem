@@ -14,7 +14,7 @@ export function generateMetadata(): Metadata {
     const page = {
       title: "Versículos y oraciones por tema",
       description:
-        "Versículos y oraciones para la ansiedad, el miedo, la paz, la esperanza, la fortaleza y la sanidad, además del Salmo 23 y el Salmo 91 explicados.",
+        "Versículos y oraciones para la ansiedad, el miedo, el duelo, la soledad, la familia y las finanzas, además del Salmo 23 y el Salmo 91 explicados.",
       ogTitle: "Versículos y oraciones por tema | Faith Companion AI",
       image: "/brand/og-default-es.png",
       imageAlt: "Faith Companion AI: versículos y oraciones por tema",
