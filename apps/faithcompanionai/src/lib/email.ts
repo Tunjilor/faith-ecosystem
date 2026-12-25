@@ -1,5 +1,7 @@
 // src/lib/email.ts
 import { parseDevotional } from "@/lib/devotional-format";
+import type { Locale } from "@/lib/i18n/config";
+import { authEmails } from "@/lib/i18n/dictionaries/authEmails";
 
 export type DevotionalEmailPayload = {
   to: string;
@@ -173,7 +175,10 @@ export async function sendDevotionalEmail(opts: DevotionalEmailPayload) {
 export async function sendPasswordResetEmail(opts: {
   to: string;
   resetLink: string;
+  locale?: Locale;
 }) {
+  const text = authEmails[opts.locale ?? "en"];
+  const t = text.reset;
   const resendApiKey = process.env.RESEND_API_KEY;
   const fromEmail =
     process.env.EMAIL_FROM || "Faith Companion AI <noreply@faithcompanionai.com>";
@@ -194,19 +199,19 @@ export async function sendPasswordResetEmail(opts: {
     body: JSON.stringify({
       from: fromEmail,
       to: [opts.to],
-      subject: "Reset your Faith Companion AI password",
+      subject: t.subject,
       html: `
         <div style="font-family: Arial, sans-serif; line-height: 1.6; color: #111;">
-          <h2>Reset your password</h2>
-          <p>Click the button below to set a new password for your Faith Companion AI account:</p>
+          <h2>${t.heading}</h2>
+          <p>${t.intro}</p>
           <p>
             <a href="${opts.resetLink}" style="display:inline-block;padding:12px 20px;background:linear-gradient(to right,#7c3aed,#f97316);color:#fff;text-decoration:none;border-radius:999px;font-weight:700;">
-              Set new password
+              ${t.button}
             </a>
           </p>
-          <p>If the button does not work, copy and paste this link into your browser:</p>
+          <p>${text.fallback}</p>
           <p style="word-break:break-all;">${opts.resetLink}</p>
-          <p>This link expires in 20 minutes. If you did not request a password reset, you can ignore this email.</p>
+          <p>${t.note}</p>
         </div>
       `,
     }),
@@ -223,7 +228,10 @@ export async function sendPasswordResetEmail(opts: {
 export async function sendMagicLinkEmail(opts: {
   to: string;
   magicLink: string;
+  locale?: Locale;
 }) {
+  const text = authEmails[opts.locale ?? "en"];
+  const t = text.magic;
   const resendApiKey = process.env.RESEND_API_KEY;
   const fromEmail =
     process.env.EMAIL_FROM || "Faith Companion AI <noreply@faithcompanionai.com>";
@@ -244,19 +252,19 @@ export async function sendMagicLinkEmail(opts: {
     body: JSON.stringify({
       from: fromEmail,
       to: [opts.to],
-      subject: "Your Faith Companion AI sign-in link",
+      subject: t.subject,
       html: `
         <div style="font-family: Arial, sans-serif; line-height: 1.6; color: #111;">
-          <h2>Sign in to Faith Companion AI</h2>
-          <p>Click the button below to securely sign in:</p>
+          <h2>${t.heading}</h2>
+          <p>${t.intro}</p>
           <p>
             <a href="${opts.magicLink}" style="display:inline-block;padding:12px 20px;background:#111;color:#fff;text-decoration:none;border-radius:999px;">
-              Sign in
+              ${t.button}
             </a>
           </p>
-          <p>If the button does not work, copy and paste this link into your browser:</p>
+          <p>${text.fallback}</p>
           <p style="word-break:break-all;">${opts.magicLink}</p>
-          <p>This link will expire soon for your security.</p>
+          <p>${t.note}</p>
         </div>
       `,
     }),

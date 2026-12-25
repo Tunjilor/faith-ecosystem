@@ -32,6 +32,12 @@ export const TRANSLATED_ROUTES: readonly string[] = [
   "/tools/verse",
   "/tools/devotional",
   "/tithing",
+  // Account pages set their own robots noindex, so they never enter search.
+  "/login",
+  "/reset-password",
+  "/dashboard",
+  "/saved",
+  "/profile",
 ];
 
 export function isLocale(value: unknown): value is Locale {

@@ -45,7 +45,7 @@ export async function PATCH(req: Request) {
     if (name.length > 32) {
       return NextResponse.json({ error: "Display name must be 32 characters or fewer." }, { status: 400 });
     }
-    if (name.length > 0 && !/^[a-zA-Z0-9 _'-]+$/.test(name)) {
+    if (name.length > 0 && !/^[\p{L}\p{M}0-9 _'-]+$/u.test(name)) {
       return NextResponse.json({ error: "Display name may only contain letters, numbers, spaces, hyphens, apostrophes, and underscores." }, { status: 400 });
     }
     updates.displayName = name.length > 0 ? name : null as any;

@@ -178,7 +178,7 @@ const en = {
     eyebrow: "Next step",
     heading: "Grow Beyond the Calculation",
     body: "Tithing is a starting point, not a finish line. If you are ready to build a deeper, more consistent faith practice — prayer, scripture, and daily devotion are all part of the journey.",
-    // The dashboard is English-only, so Spanish sends readers to a translated page.
+    // Spanish readers mostly arrive from the calculator, so it leads there.
     primary: { label: "Open Faith Dashboard", href: "/dashboard" },
     prayer: "Generate a Prayer",
     verse: "Find a Verse",

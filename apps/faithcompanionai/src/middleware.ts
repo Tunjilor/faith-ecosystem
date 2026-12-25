@@ -58,7 +58,10 @@ export function middleware(request: NextRequest) {
     const requestHeaders = new Headers(request.headers);
     requestHeaders.set(LOCALE_HEADER, locale);
     requestHeaders.set(ROUTE_PATH_HEADER, stripped);
-    const response = NextResponse.rewrite(new URL(stripped, request.url), {
+    // Keep the query: /es/reset-password?token=... needs it during server rendering.
+    const target = new URL(stripped, request.url);
+    target.search = request.nextUrl.search;
+    const response = NextResponse.rewrite(target, {
       request: { headers: requestHeaders },
     });
     // Untranslated pages under /es render English content; keep them out of

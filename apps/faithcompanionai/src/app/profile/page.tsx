@@ -3,8 +3,13 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useUser } from "@/context/UserContext";
 import Link from "next/link";
+import { account, apiErrorText } from "@/lib/i18n/dictionaries/account";
+import { useDictionary, useLocale } from "@/context/LocaleContext";
+import { localizedHref } from "@/lib/i18n/links";
 
 export default function ProfilePage() {
+  const locale = useLocale();
+  const { profile: t, common } = useDictionary(account);
   const me = useUser();
   const router = useRouter();
 
@@ -41,9 +46,9 @@ export default function ProfilePage() {
   // Redirect unauthenticated users once context loads
   useEffect(() => {
     if (me.authed === false && me.userId === null && loaded) {
-      router.replace("/login");
+      router.replace(localizedHref("/login", locale));
     }
-  }, [me.authed, me.userId, loaded, router]);
+  }, [me.authed, me.userId, loaded, router, locale]);
 
   async function saveDisplayName(e: React.FormEvent) {
     e.preventDefault();
@@ -57,13 +62,13 @@ export default function ProfilePage() {
       });
       const data = await res.json();
       if (!res.ok) {
-        setNameMsg({ ok: false, text: data.error || "Failed to save." });
+        setNameMsg({ ok: false, text: apiErrorText(data.error, locale, common.failedToSave) });
       } else {
         setDisplayName(data.displayName ?? "");
-        setNameMsg({ ok: true, text: "Display name saved." });
+        setNameMsg({ ok: true, text: t.nameSaved });
       }
     } catch {
-      setNameMsg({ ok: false, text: "Network error. Try again." });
+      setNameMsg({ ok: false, text: common.networkErrorShort });
     } finally {
       setNameSaving(false);
     }
@@ -73,11 +78,11 @@ export default function ProfilePage() {
     e.preventDefault();
     setPwMsg(null);
     if (newPw !== confirmPw) {
-      setPwMsg({ ok: false, text: "Passwords do not match." });
+      setPwMsg({ ok: false, text: common.passwordMismatch });
       return;
     }
     if (newPw.length < 8) {
-      setPwMsg({ ok: false, text: "Password must be at least 8 characters." });
+      setPwMsg({ ok: false, text: common.passwordTooShort });
       return;
     }
     setPwSaving(true);
@@ -89,16 +94,16 @@ export default function ProfilePage() {
       });
       const data = await res.json();
       if (!res.ok) {
-        setPwMsg({ ok: false, text: data.error || "Failed to save." });
+        setPwMsg({ ok: false, text: apiErrorText(data.error, locale, common.failedToSave) });
       } else {
         setHasPassword(true);
         setCurrentPw("");
         setNewPw("");
         setConfirmPw("");
-        setPwMsg({ ok: true, text: "Password saved. You can now log in with email + password." });
+        setPwMsg({ ok: true, text: t.passwordSaved });
       }
     } catch {
-      setPwMsg({ ok: false, text: "Network error. Try again." });
+      setPwMsg({ ok: false, text: common.networkErrorShort });
     } finally {
       setPwSaving(false);
     }
@@ -107,7 +112,7 @@ export default function ProfilePage() {
   if (!loaded) {
     return (
       <main className="mx-auto max-w-xl px-4 py-12">
-        <div className="text-sm text-white/50">Loading profile…</div>
+        <div className="text-sm text-white/50">{t.loading}</div>
       </main>
     );
   }
@@ -115,18 +120,18 @@ export default function ProfilePage() {
   return (
     <main className="mx-auto max-w-xl px-4 py-10 md:px-6 md:py-12">
       <div className="mb-6">
-        <Link href="/dashboard" className="text-sm text-orange-300 hover:text-orange-200">
-          ← Back to dashboard
+        <Link href={localizedHref("/dashboard", locale)} className="text-sm text-orange-300 hover:text-orange-200">
+          {t.back}
         </Link>
-        <h1 className="mt-3 text-3xl font-bold text-white">Profile &amp; Settings</h1>
+        <h1 className="mt-3 text-3xl font-bold text-white">{t.heading}</h1>
         <p className="mt-1 text-sm text-white/60">{me.email}</p>
       </div>
 
       {/* ── Display Name ─────────────────────────────────────────── */}
       <section className="rounded-[24px] border border-white/10 bg-white/5 p-6">
-        <h2 className="text-lg font-semibold text-white">Display Name</h2>
+        <h2 className="text-lg font-semibold text-white">{t.nameHeading}</h2>
         <p className="mt-1 text-sm text-white/60">
-          Shown in the navbar instead of your email address. Letters, numbers, spaces, hyphens, and underscores only.
+          {t.nameIntro}
         </p>
 
         <form onSubmit={saveDisplayName} className="mt-4 space-y-3">
@@ -134,7 +139,7 @@ export default function ProfilePage() {
             type="text"
             value={nameInput}
             onChange={(e) => setNameInput(e.target.value)}
-            placeholder="e.g. Sarah, JohnDoe, FaithWalker"
+            placeholder={t.namePlaceholder}
             maxLength={32}
             className="w-full rounded-2xl border border-white/20 bg-black/40 px-4 py-3 text-sm text-white placeholder-white/40 outline-none focus:ring-2 focus:ring-purple-500"
           />
@@ -144,10 +149,10 @@ export default function ProfilePage() {
               disabled={nameSaving}
               className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-purple-600 to-orange-500 px-5 py-2.5 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-60"
             >
-              {nameSaving ? "Saving…" : "Save display name"}
+              {nameSaving ? t.saving : t.saveName}
             </button>
             {displayName && (
-              <span className="text-xs text-white/50">Current: <span className="text-white/80">{displayName}</span></span>
+              <span className="text-xs text-white/50">{t.current} <span className="text-white/80">{displayName}</span></span>
             )}
           </div>
           {nameMsg && (
@@ -159,18 +164,18 @@ export default function ProfilePage() {
       {/* ── Password Login ───────────────────────────────────────── */}
       <section className="mt-6 rounded-[24px] border border-white/10 bg-white/5 p-6">
         <h2 className="text-lg font-semibold text-white">
-          {hasPassword ? "Change Password" : "Set a Password"}
+          {hasPassword ? t.changePassword : t.setPasswordHeading}
         </h2>
         <p className="mt-1 text-sm text-white/60">
           {hasPassword
-            ? "Update your password. Magic link login still works too."
-            : "Add a password so you can log in from any device without needing your email (useful on library or shared computers). Magic link login still works."}
+            ? t.changeIntro
+            : t.setIntro}
         </p>
 
         <form onSubmit={savePassword} className="mt-4 space-y-3">
           {hasPassword && (
             <div>
-              <label className="block text-xs font-medium text-white/60 mb-1">Current password</label>
+              <label className="block text-xs font-medium text-white/60 mb-1">{t.currentPassword}</label>
               <input
                 type="password"
                 value={currentPw}
@@ -182,7 +187,7 @@ export default function ProfilePage() {
           )}
           <div>
             <label className="block text-xs font-medium text-white/60 mb-1">
-              {hasPassword ? "New password" : "Password"} <span className="text-white/40">(min 8 characters)</span>
+              {hasPassword ? common.newPassword : common.password} <span className="text-white/40">{common.minChars}</span>
             </label>
             <input
               type="password"
@@ -193,7 +198,7 @@ export default function ProfilePage() {
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-white/60 mb-1">Confirm password</label>
+            <label className="block text-xs font-medium text-white/60 mb-1">{common.confirmPassword}</label>
             <input
               type="password"
               value={confirmPw}
@@ -207,7 +212,7 @@ export default function ProfilePage() {
             disabled={pwSaving || !newPw}
             className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-purple-600 to-orange-500 px-5 py-2.5 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-60"
           >
-            {pwSaving ? "Saving…" : hasPassword ? "Update password" : "Set password"}
+            {pwSaving ? t.saving : hasPassword ? t.updatePassword : t.setPassword}
           </button>
           {pwMsg && (
             <p className={`text-sm ${pwMsg.ok ? "text-emerald-400" : "text-red-400"}`}>{pwMsg.text}</p>
@@ -216,7 +221,7 @@ export default function ProfilePage() {
       </section>
 
       <p className="mt-6 text-center text-xs text-white/30">
-        Magic link login always works regardless of whether a password is set.
+        {t.footnote}
       </p>
     </main>
   );

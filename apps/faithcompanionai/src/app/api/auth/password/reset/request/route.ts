@@ -2,6 +2,7 @@ import crypto from "crypto";
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { sendPasswordResetEmail } from "@/lib/email";
+import { isLocale, withLocale } from "@/lib/i18n/config";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -14,6 +15,8 @@ export async function POST(req: Request) {
   try {
     const body = await req.json().catch(() => null);
     const email = typeof body?.email === "string" ? body.email.trim().toLowerCase() : "";
+
+    const locale = isLocale(body?.locale) ? body.locale : "en";
 
     if (!email || !email.includes("@")) {
       return NextResponse.json({ error: "Enter a valid email address." }, { status: 400 });
@@ -31,9 +34,9 @@ export async function POST(req: Request) {
 
       const reqOrigin = new URL(req.url).origin;
       const appUrl = process.env.NEXT_PUBLIC_APP_URL?.trim() || reqOrigin;
-      const resetLink = `${appUrl}/reset-password?token=${token}`;
+      const resetLink = `${appUrl}${withLocale("/reset-password", locale)}?token=${token}`;
 
-      await sendPasswordResetEmail({ to: email, resetLink });
+      await sendPasswordResetEmail({ to: email, resetLink, locale });
 
       // Expose link in dev when Resend is not configured
       if (!process.env.RESEND_API_KEY) {

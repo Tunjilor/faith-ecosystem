@@ -1,6 +1,8 @@
 ﻿// src/app/dashboard/page.tsx
 "use client";
-import { useUser } from "@/context/UserContext";
+import { account } from "@/lib/i18n/dictionaries/account";
+import { useDictionary, useLocale } from "@/context/LocaleContext";
+import { localizedHref } from "@/lib/i18n/links";
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
@@ -45,8 +47,8 @@ type EmailPrefs = {
 
 // â”€â”€ Helpers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
-function formatDate(input: string) {
-  return new Date(input).toLocaleDateString(undefined, {
+function formatDate(input: string, dateLocale?: string) {
+  return new Date(input).toLocaleDateString(dateLocale, {
     month: "short",
     day: "numeric",
     year: "numeric",
@@ -68,6 +70,8 @@ function PrayerCard({
   item: SavedItem;
   onAnswered: (id: string, answeredAt: string, answerNote: string | null) => void;
 }) {
+  const locale = useLocale();
+  const { dashboard: t, common, dateLocale } = useDictionary(account);
   const [expanded, setExpanded] = useState(false);
   const [showForm, setShowForm] = useState(false);
   const [note, setNote] = useState("");
@@ -86,12 +90,12 @@ function PrayerCard({
         body: JSON.stringify({ answerNote: note.trim() || null }),
       });
       const data = await res.json().catch(() => null);
-      if (!res.ok) throw new Error(data?.error || "Failed to save.");
+      if (!res.ok) throw new Error((locale === "en" && data?.error) || common.failedToSave);
       onAnswered(item.id, data.item.answeredAt, data.item.answerNote);
       setShowForm(false);
       setNote("");
     } catch (e: any) {
-      setError(e?.message || "Something went wrong.");
+      setError(e?.message || common.genericError);
     } finally {
       setSaving(false);
     }
@@ -123,20 +127,20 @@ function PrayerCard({
       <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-xs font-semibold uppercase tracking-wide text-white/45">
-            Prayer
+            {t.prayer}
           </span>
           {isAnswered && (
             <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/20 px-2 py-0.5 text-xs font-semibold text-emerald-300">
-              ✅ Answered
+              {t.answeredTag}
             </span>
           )}
         </div>
-        <span className="text-xs text-white/40">{formatDate(item.createdAt)}</span>
+        <span className="text-xs text-white/40">{formatDate(item.createdAt, dateLocale)}</span>
       </div>
 
       {/* Title */}
       <h3 className="mt-2 text-base font-semibold text-white">
-        {item.title || "Prayer"}
+        {item.title || t.prayer}
       </h3>
 
       {/* Content */}
@@ -149,19 +153,19 @@ function PrayerCard({
           onClick={() => setExpanded((v) => !v)}
           className="mt-1 text-xs font-semibold text-white/40 hover:text-white/70"
         >
-          {expanded ? "Show less" : "Read more"}
+          {expanded ? t.showLess : t.readMore}
         </button>
       )}
 
       {/* Answered note */}
       {isAnswered && item.answerNote && (
         <div className="mt-3 rounded-xl border border-emerald-500/20 bg-emerald-900/15 px-4 py-3 text-sm text-emerald-200">
-          <span className="font-semibold">Answer note: </span>{item.answerNote}
+          <span className="font-semibold">{t.answerNote}</span>{item.answerNote}
         </div>
       )}
       {isAnswered && item.answeredAt && (
         <div className="mt-2 text-xs text-emerald-400/70">
-          Answered on {formatDate(item.answeredAt)}
+          {t.answeredOn(formatDate(item.answeredAt, dateLocale))}
         </div>
       )}
 
@@ -173,7 +177,7 @@ function PrayerCard({
             onClick={() => setShowForm(true)}
             className="rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-xs font-semibold text-white/70 hover:bg-white/10 hover:text-white"
           >
-            Mark Answered
+            {t.markAnswered}
           </button>
         )}
         {isAnswered && (
@@ -183,7 +187,7 @@ function PrayerCard({
             disabled={saving}
             className="rounded-full border border-white/10 px-4 py-1.5 text-xs font-semibold text-white/40 hover:text-white/70 disabled:opacity-50"
           >
-            {saving ? "Saving..." : "Unmark"}
+            {saving ? t.saving : t.unmark}
           </button>
         )}
       </div>
@@ -192,12 +196,12 @@ function PrayerCard({
       {showForm && !isAnswered && (
         <div className="mt-4 rounded-2xl border border-white/10 bg-black/20 p-4">
           <label className="block text-xs font-semibold text-white/70">
-            Add a note (optional)
+            {t.addNote}
           </label>
           <textarea
             value={note}
             onChange={(e) => setNote(e.target.value)}
-            placeholder="How did God answer this prayer?"
+            placeholder={t.notePlaceholder}
             rows={3}
             className="mt-2 w-full rounded-xl border border-white/10 bg-black/30 px-3 py-2 text-sm text-white outline-none placeholder:text-white/30 focus:border-white/25"
           />
@@ -209,14 +213,14 @@ function PrayerCard({
               disabled={saving}
               className="rounded-full bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-500 disabled:opacity-60"
             >
-              {saving ? "Saving..." : "Record Answer"}
+              {saving ? t.saving : t.recordAnswer}
             </button>
             <button
               type="button"
               onClick={() => { setShowForm(false); setNote(""); setError(""); }}
               className="rounded-full border border-white/10 px-4 py-2 text-xs font-semibold text-white/60 hover:text-white"
             >
-              Cancel
+              {t.cancel}
             </button>
           </div>
         </div>
@@ -228,6 +232,9 @@ function PrayerCard({
 // â”€â”€ Main dashboard â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 export default function DashboardPage() {
+  const locale = useLocale();
+  const { dashboard: t, common, saved: savedText, dateLocale } = useDictionary(account);
+  const loadFailed = t.loadFailed;
   const [me, setMe] = useState<MeResponse | null>(null);
   const [savedItems, setSavedItems] = useState<SavedItem[]>([]);
   const [streak, setStreak] = useState<StreakData | null>(null);
@@ -237,6 +244,9 @@ export default function DashboardPage() {
   const [journalFilter, setJournalFilter] = useState<"all" | "unanswered" | "answered">("all");
   const [emailPrefs, setEmailPrefs] = useState<EmailPrefs | null>(null);
   const [emailPrefsDraft, setEmailPrefsDraft] = useState<EmailPrefs | null>(null);
+  // Daily emails are English-only, so /es offers the switch only to people who
+  // already receive them and may want to turn them off.
+  const [hadEmails, setHadEmails] = useState(false);
   const [emailPrefsSaving, setEmailPrefsSaving] = useState(false);
   const [emailPrefsStatus, setEmailPrefsStatus] = useState<"" | "saved" | "error">("");
 
@@ -270,6 +280,7 @@ export default function DashboardPage() {
               const withTz: EmailPrefs = (prefs.emailTimezone === "UTC" && tz)
                 ? { ...prefs, emailTimezone: tz } : prefs;
               setEmailPrefs(withTz);
+              setHadEmails(withTz.emailOptIn);
               setEmailPrefsDraft(withTz);
             }
           }
@@ -284,7 +295,7 @@ export default function DashboardPage() {
         }
       } catch {
         if (!cancelled) {
-          setError("Could not load your dashboard right now.");
+          setError(loadFailed);
           setSavedItems([]);
         }
       } finally {
@@ -294,17 +305,17 @@ export default function DashboardPage() {
 
     load();
     return () => { cancelled = true; };
-  }, []);
+  }, [loadFailed]);
 
   async function handleLogout() {
     try {
       setLoggingOut(true);
       setError("");
       const res = await fetch("/api/auth/logout", { method: "POST" });
-      if (!res.ok) throw new Error("Failed to log out.");
-      window.location.href = "/login";
+      if (!res.ok) throw new Error(t.logOutFailed);
+      window.location.href = localizedHref("/login", locale);
     } catch (err: any) {
-      setError(err?.message || "Failed to log out.");
+      setError(err?.message || t.logOutFailed);
       setLoggingOut(false);
     }
   }
@@ -381,7 +392,7 @@ export default function DashboardPage() {
     return (
       <main className="mx-auto max-w-6xl px-4 py-10 md:px-6">
         <div className="rounded-[28px] border border-white/10 bg-white/5 p-8 text-white/70 backdrop-blur">
-          Loading dashboard...
+          {t.loading}
         </div>
       </main>
     );
@@ -394,14 +405,14 @@ export default function DashboardPage() {
       <section className="rounded-[28px] border border-white/10 bg-white/5 p-6 shadow-2xl backdrop-blur md:p-8">
         <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div>
-            <div className="text-sm font-medium text-white/60">Dashboard</div>
+            <div className="text-sm font-medium text-white/60">{t.eyebrow}</div>
             <h1 className="mt-2 text-3xl font-bold text-white md:text-4xl">
-              {signedIn ? "Welcome back" : "Your faith journey starts here"}
+              {signedIn ? t.welcomeBack : t.startHere}
             </h1>
             <p className="mt-3 max-w-2xl text-sm leading-7 text-white/70 md:text-base">
               {signedIn
-                ? "Your faith journal is ready. Revisit what matters, stay consistent, and keep growing."
-                : "Sign in to save your spiritual journey, revisit meaningful verses, and build your personal faith journal."}
+                ? t.memberIntro
+                : t.guestIntro}
             </p>
             {signedIn && me?.email && (
               <div className="mt-3 text-sm text-white/50">{me.email}</div>
@@ -409,20 +420,20 @@ export default function DashboardPage() {
           </div>
 
           <div className="flex flex-wrap gap-3">
-            <Link href="/tools/verse" className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-white/15 bg-white/10 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/15">
-              New Verse
+            <Link href={localizedHref("/tools/verse", locale)} className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-white/15 bg-white/10 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/15">
+              {t.newVerse}
             </Link>
-            <Link href="/tools" className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-white/15 bg-white/10 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/15">
-              Open Tools
+            <Link href={localizedHref(t.tools.href, locale)} className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-white/15 bg-white/10 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/15">
+              {t.tools.label}
             </Link>
             {signedIn ? (
               <button type="button" onClick={handleLogout} disabled={loggingOut}
                 className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-white px-5 py-3 text-sm font-semibold text-black transition hover:opacity-90 disabled:opacity-60">
-                {loggingOut ? "Logging out..." : "Log out"}
+                {loggingOut ? t.loggingOut : t.logOut}
               </button>
             ) : (
-              <Link href="/login" className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-white px-5 py-3 text-sm font-semibold text-black transition hover:opacity-90">
-                Sign in
+              <Link href={localizedHref("/login", locale)} className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-white px-5 py-3 text-sm font-semibold text-black transition hover:opacity-90">
+                {common.signIn}
               </Link>
             )}
           </div>
@@ -438,24 +449,24 @@ export default function DashboardPage() {
       {/* â”€â”€ Stats grid â”€â”€ */}
       <section className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <div className="rounded-[24px] border border-white/10 bg-white/5 p-5">
-          <div className="text-sm text-white/60">Account</div>
+          <div className="text-sm text-white/60">{t.account}</div>
           <div className="mt-2 text-2xl font-bold text-white">
-            {signedIn ? "Member" : "Guest"}
+            {signedIn ? t.member : t.guest}
           </div>
         </div>
 
         <div className="rounded-[24px] border border-white/10 bg-white/5 p-5">
-          <div className="text-sm text-white/60">Saved items</div>
+          <div className="text-sm text-white/60">{t.savedItems}</div>
           <div className="mt-2 text-2xl font-bold text-white">{signedIn ? counts.total : "—"}</div>
         </div>
 
         <div className="rounded-[24px] border border-white/10 bg-white/5 p-5">
-          <div className="text-sm text-white/60">Saved verses</div>
+          <div className="text-sm text-white/60">{t.savedVerses}</div>
           <div className="mt-2 text-2xl font-bold text-white">{signedIn ? counts.verses : "—"}</div>
         </div>
 
         <div className="rounded-[24px] border border-white/10 bg-white/5 p-5">
-          <div className="text-sm text-white/60">Prayers saved</div>
+          <div className="text-sm text-white/60">{t.savedPrayers}</div>
           <div className="mt-2 text-2xl font-bold text-white">{signedIn ? counts.prayers : "—"}</div>
         </div>
       </section>
@@ -473,27 +484,27 @@ export default function DashboardPage() {
                   {streak ? (
                     <>
                       <div className="text-2xl font-extrabold text-white">
-                        Day {streak.currentStreak} streak
+                        {t.streakDay(streak.currentStreak)}
                       </div>
                       <div className="mt-0.5 text-sm text-white/65">
                         {streak.currentStreak === 1
-                          ? "Great start — come back tomorrow to build your streak!"
+                          ? t.streakFirst
                           : streak.currentStreak < 7
-                          ? "Keep it going — consistency is everything."
+                          ? t.streakWeek
                           : streak.currentStreak < 30
-                          ? "You're building a real habit. Don't break the chain!"
-                          : "Incredible dedication. Your faith is consistent."}
+                          ? t.streakMonth
+                          : t.streakLong}
                       </div>
                       {streak.longestStreak > streak.currentStreak && (
                         <div className="mt-1 text-xs text-white/40">
-                          Personal best: {streak.longestStreak} days
+                          {t.streakBest(streak.longestStreak)}
                         </div>
                       )}
                     </>
                   ) : (
                     <>
-                      <div className="text-2xl font-extrabold text-white">Streak</div>
-                      <div className="mt-0.5 text-sm text-white/65">Loading your streak...</div>
+                      <div className="text-2xl font-extrabold text-white">{t.streak}</div>
+                      <div className="mt-0.5 text-sm text-white/65">{t.streakLoading}</div>
                     </>
                   )}
                 </div>
@@ -504,7 +515,7 @@ export default function DashboardPage() {
                   <div className="text-3xl font-extrabold text-orange-300">
                     {streak?.currentStreak ?? "—"}
                   </div>
-                  <div className="text-xs text-white/50">days in a row</div>
+                  <div className="text-xs text-white/50">{t.streakDays}</div>
                 </div>
               </div>
             </div>
@@ -516,17 +527,17 @@ export default function DashboardPage() {
       {signedIn && (
         <section className="mt-8">
           <div className="rounded-[24px] border border-white/10 bg-white/5 p-6">
-            <h2 className="text-xl font-bold text-white">Support</h2>
+            <h2 className="text-xl font-bold text-white">{t.support}</h2>
             <div className="mt-4 space-y-3 text-sm text-white/75">
-              <p>Need help with your account, access, or saved content?</p>
-              <p>The fastest path is to email support with the email tied to your account.</p>
+              <p>{t.supportNeed}</p>
+              <p>{t.supportHow}</p>
             </div>
             <div className="mt-5 flex flex-wrap gap-3">
               <Link href="/contact" className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-white px-4 py-2 text-sm font-semibold text-black transition hover:opacity-90">
-                Contact support
+                {t.contact}
               </Link>
               <Link href="/faq" className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/10">
-                Read FAQ
+                {t.faq}
               </Link>
             </div>
           </div>
@@ -535,16 +546,16 @@ export default function DashboardPage() {
 
       {!signedIn && (
         <section className="mt-8 rounded-2xl border border-white/10 bg-white/5 p-5">
-          <div className="text-base font-bold text-white">Create a free account to keep your journey</div>
+          <div className="text-base font-bold text-white">{t.createHeading}</div>
           <p className="mt-2 text-sm leading-6 text-white/75">
-            Sign in to save meaningful verses, track your streak, and build your personal prayer journal.
+            {t.createBody}
           </p>
           <div className="mt-4 flex flex-wrap gap-3">
             <Link
-              href="/login"
+              href={localizedHref("/login", locale)}
               className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-black px-5 py-3 text-sm font-semibold text-white transition hover:opacity-90"
             >
-              Sign in
+              {common.signIn}
             </Link>
           </div>
         </section>
@@ -555,13 +566,13 @@ export default function DashboardPage() {
         <section className="mt-8 rounded-[24px] p-6" style={{ background: 'rgba(255,255,255,0.07)', border: '1px solid rgba(255,255,255,0.1)' }}>
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h2 className="text-xl font-bold text-white">Share Faith Companion AI</h2>
+              <h2 className="text-xl font-bold text-white">{t.shareHeading}</h2>
               <p className="mt-1 text-sm text-white/60">
-                Share your unique link. Every friend who joins is tracked — rewards coming soon.
+                {t.shareBody}
               </p>
               {typeof me.referralCount === "number" && (
                 <div className="mt-2 text-sm font-semibold text-orange-300">
-                  🙌 You&apos;ve invited {me.referralCount} friend{me.referralCount !== 1 ? "s" : ""}
+                  {t.invited(me.referralCount)}
                 </div>
               )}
             </div>
@@ -577,7 +588,7 @@ export default function DashboardPage() {
                 }}
                 className="rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-white hover:bg-white/10 transition"
               >
-                Copy link
+                {t.copyLink}
               </button>
             </div>
           </div>
@@ -585,13 +596,13 @@ export default function DashboardPage() {
       )}
 
       {/* -- Daily Email Devotionals -- */}
-      {signedIn && emailPrefsDraft && (
+      {signedIn && emailPrefsDraft && (locale === "en" || hadEmails) && (
         <section className="mt-8 rounded-[24px] border border-white/10 bg-white/5 p-6">
           <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h2 className="text-xl font-bold text-white">Daily Email Devotionals</h2>
+              <h2 className="text-xl font-bold text-white">{t.emailsHeading}</h2>
               <p className="mt-1 text-sm text-white/60">
-                A short devotional in your inbox every morning: a Bible verse, a brief reflection, and a word of encouragement.
+                {t.emailsIntro}
               </p>
             </div>
             <button
@@ -616,7 +627,7 @@ export default function DashboardPage() {
 
           {emailPrefsDraft.emailOptIn && (
             <p className="mt-5 text-xs text-white/50">
-              Emails go out once a day at 9:00 AM UTC (early morning in the US).
+              {t.emailsTime}
             </p>
           )}
 
@@ -627,19 +638,19 @@ export default function DashboardPage() {
               disabled={emailPrefsSaving}
               className="inline-flex min-h-[40px] items-center justify-center rounded-full bg-gradient-to-r from-purple-600 to-orange-500 px-5 py-2 text-sm font-semibold text-white hover:opacity-95 disabled:opacity-60"
             >
-              {emailPrefsSaving ? "Saving..." : "Save preferences"}
+              {emailPrefsSaving ? t.saving : t.savePreferences}
             </button>
             {emailPrefsStatus === "saved" && (
-              <span className="text-sm font-semibold text-emerald-400">Saved!</span>
+              <span className="text-sm font-semibold text-emerald-400">{t.savedOk}</span>
             )}
             {emailPrefsStatus === "error" && (
-              <span className="text-sm font-semibold text-red-400">Failed to save. Try again.</span>
+              <span className="text-sm font-semibold text-red-400">{t.saveFailed}</span>
             )}
           </div>
 
           {!emailPrefsDraft.emailOptIn && (
             <p className="mt-4 text-xs text-white/35">
-              Every morning: a Bible verse, a short reflection, and a word of encouragement.
+              {t.emailsOff}
             </p>
           )}
         </section>
@@ -649,11 +660,11 @@ export default function DashboardPage() {
       <section className="mt-8">
         <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h2 className="text-2xl font-bold text-white">My Prayer Journal</h2>
+            <h2 className="text-2xl font-bold text-white">{t.journalHeading}</h2>
             <p className="mt-1 text-sm text-white/60">
               {prayers.length > 0
-                ? `${prayers.length} prayer${prayers.length !== 1 ? "s" : ""} saved — ${answeredCount} answered`
-                : "Save prayers from the Prayer tool to build your journal."}
+                ? t.journalCount(prayers.length, answeredCount)
+                : t.journalIntro}
             </p>
           </div>
 
@@ -666,7 +677,7 @@ export default function DashboardPage() {
                       ? "bg-white text-black"
                       : "border border-white/10 bg-white/5 text-white/70 hover:bg-white/10"
                   }`}>
-                  {f === "all" ? "All" : f === "unanswered" ? "Unanswered" : "Answered"}
+                  {t.filters[f]}
                 </button>
               ))}
             </div>
@@ -675,18 +686,18 @@ export default function DashboardPage() {
 
         {!signedIn ? (
           <div className="rounded-[24px] border border-dashed border-white/10 bg-black/10 p-6 text-sm text-white/60">
-            Sign in to start building your prayer journal.
+            {t.journalSignIn}
           </div>
         ) : prayers.length === 0 ? (
           <div className="rounded-[24px] border border-dashed border-white/10 bg-black/10 p-6 text-sm text-white/60">
-            No prayers saved yet. Generate a prayer and save it to start your journal.{" "}
-            <Link href="/tools/prayer" className="font-semibold text-orange-400 hover:text-orange-300">
-              Write a prayer →
+            {t.journalEmpty}{" "}
+            <Link href={localizedHref("/tools/prayer", locale)} className="font-semibold text-orange-400 hover:text-orange-300">
+              {t.writePrayer}
             </Link>
           </div>
         ) : filteredPrayers.length === 0 ? (
           <div className="rounded-[24px] border border-dashed border-white/10 bg-black/10 p-6 text-sm text-white/60">
-            No {journalFilter} prayers yet.
+            {t.journalNoMatch(journalFilter)}
           </div>
         ) : (
           <div className="space-y-4">
@@ -701,26 +712,26 @@ export default function DashboardPage() {
       <section className="mt-8 rounded-[28px] border border-white/10 bg-white/5 p-6 md:p-8">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
-            <h2 className="text-2xl font-bold text-white">Saved journey</h2>
+            <h2 className="text-2xl font-bold text-white">{t.journeyHeading}</h2>
             <p className="mt-2 text-sm leading-7 text-white/70">
-              Revisit your most meaningful verses, prayers, and devotional moments.
+              {t.journeyIntro}
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <Link href="/tools/verse"
+            <Link href={localizedHref("/tools/verse", locale)}
               className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/15">
-              Generate More
+              {t.generateMore}
             </Link>
           </div>
         </div>
 
         {!signedIn ? (
           <div className="mt-6 rounded-[24px] border border-dashed border-white/10 bg-black/10 p-6 text-sm leading-7 text-white/70">
-            Sign in first to start saving your verses and building a personal faith journal.
+            {t.journeySignIn}
           </div>
         ) : savedItems.length === 0 ? (
           <div className="mt-6 rounded-[24px] border border-dashed border-white/10 bg-black/10 p-6 text-sm leading-7 text-white/70">
-            Nothing saved yet. Generate a verse or prayer and save it to start building your faith journal.
+            {t.journeyEmpty}
           </div>
         ) : (
           <div className="mt-6 grid gap-4">
@@ -728,21 +739,21 @@ export default function DashboardPage() {
               <article key={item.id} className="rounded-[24px] border border-white/10 bg-black/15 p-5">
                 <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-semibold uppercase tracking-wide text-white/50">{item.type}</span>
+                    <span className="text-xs font-semibold uppercase tracking-wide text-white/50">{savedText.types[item.type] ?? item.type}</span>
                     {item.type === "prayer" && item.answeredAt && (
-                      <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-bold text-emerald-300">✅ Answered</span>
+                      <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-bold text-emerald-300">{t.answeredTag}</span>
                     )}
                   </div>
-                  <div className="text-xs text-white/50">{formatDate(item.createdAt)}</div>
+                  <div className="text-xs text-white/50">{formatDate(item.createdAt, dateLocale)}</div>
                 </div>
-                <h3 className="mt-3 text-base font-semibold text-white">{item.title || "Saved item"}</h3>
+                <h3 className="mt-3 text-base font-semibold text-white">{item.title || savedText.untitled}</h3>
                 <p className="mt-3 whitespace-pre-wrap text-sm leading-7 text-white/75">{truncate(item.content)}</p>
                 {item.reference && <div className="mt-3 text-xs text-white/50">{item.reference}</div>}
               </article>
             ))}
             {savedItems.length > 10 && (
               <p className="text-center text-sm text-white/50">
-                Showing 10 of {savedItems.length} saved items.
+                {t.showing(savedItems.length)}
               </p>
             )}
           </div>
