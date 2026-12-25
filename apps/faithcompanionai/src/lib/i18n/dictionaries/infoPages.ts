@@ -27,11 +27,11 @@ const en = {
     items: [
       {
         q: "What is Faith Companion AI?",
-        a: "Faith Companion AI is an AI-powered platform that provides personalized Scripture, prayers, devotionals, and Bible quiz insights based on your current situation. It is designed to help you stay connected to your faith in a simple, accessible way.",
+        a: "Faith Companion AI is a Christian website that uses AI to help you find Bible verses, write prayers, and read devotionals based on what you are going through. It also has a Bible trivia quiz, a Prayer Wall, and a tithe calculator.",
       },
       {
         q: "Can I use Faith Companion AI for free?",
-        a: "Yes. Faith Companion AI is free to use. Scripture generation, prayers, devotionals, the Bible quiz, and your saved faith journal are available to everyone.",
+        a: "Yes. Verses, prayers, devotionals, the Bible quiz, and the tithe calculator are all free, and you can use them without an account. A free account lets you save what you create to your personal faith journal.",
       },
       {
         q: "Is this a replacement for church or pastoral care?",
@@ -43,11 +43,11 @@ const en = {
       },
       {
         q: "How do I sign in?",
-        a: "You can sign in using a secure magic link sent to your email. Simply enter your email address, check your inbox, and click the link to access your account.",
+        a: "Enter your email address and we will send you a link that signs you in with one click. If you are new, this also creates your free account. If you would rather use a password, you can set one on your profile page and sign in with it next time.",
       },
       {
         q: "How does the Bible quiz work?",
-        a: "The Bible quiz is designed to give you insight into your current faith journey. You answer a series of questions, and based on your responses, Faith Companion AI provides a result that reflects your strengths, growth areas, and personalized guidance to help you move forward.",
+        a: "Choose a category, such as General Bible Knowledge, Women of the Bible, or Jesus’ Parables, and answer 10 multiple-choice questions. At the end you see your score, the correct answers, and explanations to help you learn, and you can share your result with friends.",
       },
       {
         q: "Is my data private and secure?",
