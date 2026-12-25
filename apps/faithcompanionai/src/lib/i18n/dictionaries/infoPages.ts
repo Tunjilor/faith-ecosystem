@@ -14,7 +14,7 @@ const en = {
       "Discover Scripture that speaks to your situation",
       "Generate meaningful prayers when words are hard to find",
       "Reflect through devotionals tailored to your current season",
-      "Gain insight through Bible quiz results and guided reflection",
+      "Learn more of the Bible with a trivia quiz and clear explanations",
     ],
     closing: [
       "Our goal is not to replace church, pastoral care, prayer, wise counsel, or personal Bible study. Instead, we aim to reduce friction and help you begin where you are — whether you need encouragement, clarity, or a place to start.",
