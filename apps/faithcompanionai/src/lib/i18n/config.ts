@@ -21,9 +21,6 @@ export const ROUTE_PATH_HEADER = "x-route-path";
  *   - stops middleware sending X-Robots-Tag: noindex on its /es version
  *   - adds the /es URL and hreflang alternates to the sitemap
  *   - makes localizedHref() keep Spanish readers on /es for links to it
- *
- * Long-form pages (topics) join only after a native
- * speaker has reviewed the Spanish.
  */
 export const TRANSLATED_ROUTES: readonly string[] = [
   "/",
@@ -39,6 +36,16 @@ export const TRANSLATED_ROUTES: readonly string[] = [
   "/contact",
   // Blog posts with a Spanish version in src/app/blog/content.es.tsx.
   "/blog/bible-quiz-questions-and-answers",
+  // Topic hub, and topics with a Spanish version in src/app/topics/data.es.ts.
+  "/topics",
+  "/topics/anxiety",
+  "/topics/fear",
+  "/topics/peace",
+  "/topics/hope",
+  "/topics/strength",
+  "/topics/healing",
+  "/topics/psalm-23",
+  "/topics/psalm-91",
   // Account pages set their own robots noindex, so they never enter search.
   "/login",
   "/reset-password",
