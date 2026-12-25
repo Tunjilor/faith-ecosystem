@@ -4,7 +4,7 @@
 // The current locale comes from LocaleContext, which the server fills from the
 // URL, so server and client render the same markup (no window access in render).
 import { useLocale } from "@/context/LocaleContext";
-import { LOCALES, LOCALE_COOKIE, splitLocale, withLocale, type Locale } from "@/lib/i18n/config";
+import { LOCALES, LOCALE_COOKIE, isTranslatedRoute, splitLocale, withLocale, type Locale } from "@/lib/i18n/config";
 import { SITE_ORIGIN, googleTranslateUrl, isBlogPath, isGoogleTranslateHost } from "@/lib/i18n/googleTranslate";
 import { nav } from "@/lib/i18n/dictionaries/nav";
 
@@ -18,8 +18,8 @@ export default function LanguageSwitcher() {
     document.cookie = `${LOCALE_COOKIE}=${code};path=/;max-age=${60 * 60 * 24 * 365};samesite=lax`;
     // Read the browser URL at click time (never during render).
     const { path } = splitLocale(window.location.pathname);
-    // Blog posts have no Spanish version: ES opens Google's translation.
-    if (code === "es" && isBlogPath(path)) {
+    // Blog pages without a Spanish version: ES opens Google's translation.
+    if (code === "es" && isBlogPath(path) && !isTranslatedRoute(path)) {
       window.location.href = googleTranslateUrl(path);
       return;
     }

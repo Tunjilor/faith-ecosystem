@@ -1,6 +1,7 @@
 // src/app/sitemap.ts
 import type { MetadataRoute } from "next";
 import { getPublishedPosts } from "./blog/content";
+import { getSpanishPost } from "./blog/content.es";
 import { TOPICS, TOPIC_SLUGS } from "./topics/data";
 import { isTranslatedRoute, withLocale } from "@/lib/i18n/config";
 
@@ -14,7 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   type Freq = "always" | "hourly" | "daily" | "weekly" | "monthly" | "yearly" | "never";
   // lastModified is only set where the content carries a real date (YYYY-MM-DD).
   // Pages without one omit <lastmod> rather than claiming they changed at build time.
-  type Entry = { route: string; priority: number; freq: Freq; lastModified?: string };
+  type Entry = { route: string; priority: number; freq: Freq; lastModified?: string; lastModifiedEs?: string };
 
   const static_pages: Entry[] = [
     { route: "",                          priority: 1.0, freq: "weekly" },
@@ -49,6 +50,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
       freq: "monthly",
       lastModified: p.dateISO,
+      lastModifiedEs: getSpanishPost(p.slug)?.dateISO,
     }));
 
   const topic_pages: Entry[] =
@@ -72,7 +74,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   });
 
-  return entries.flatMap(({ route, priority, freq, lastModified }) => {
+  return entries.flatMap(({ route, priority, freq, lastModified, lastModifiedEs }) => {
     const common = {
       ...(lastModified ? { lastModified } : {}),
       changeFrequency: freq,
@@ -84,7 +86,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const alternates = alternatesFor(route);
     return [
       { url: `${base}${route}`, ...common, alternates },
-      { url: `${base}${withLocale(route || "/", "es")}`, ...common, alternates },
+      { url: `${base}${withLocale(route || "/", "es")}`, ...common, ...(lastModifiedEs ? { lastModified: lastModifiedEs } : {}), alternates },
     ];
   });
 }
