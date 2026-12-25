@@ -22,7 +22,7 @@ export const ROUTE_PATH_HEADER = "x-route-path";
  *   - adds the /es URL and hreflang alternates to the sitemap
  *   - makes localizedHref() keep Spanish readers on /es for links to it
  *
- * Long-form pages (tithing guide, FAQ, topics) join only after a native
+ * Long-form pages (FAQ, topics) join only after a native
  * speaker has reviewed the Spanish.
  */
 export const TRANSLATED_ROUTES: readonly string[] = [
@@ -31,6 +31,7 @@ export const TRANSLATED_ROUTES: readonly string[] = [
   "/tools/prayer",
   "/tools/verse",
   "/tools/devotional",
+  "/tithing",
 ];
 
 export function isLocale(value: unknown): value is Locale {
