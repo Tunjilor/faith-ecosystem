@@ -30,7 +30,7 @@ export async function GET(req: Request) {
       take: limit,
       select: {
         id: true,
-        email: true,
+        user: { select: { displayName: true } },
         score: true,
         total: true,
         createdAt: true,
@@ -39,10 +39,8 @@ export async function GET(req: Request) {
     });
 
     const items = attempts.map((row, index) => {
-      const displayName =
-        row.email && row.email.includes("@")
-          ? row.email.split("@")[0]
-          : `Player ${index + 1}`;
+      // Public list: only a name the player chose, never anything from their email.
+      const displayName = row.user?.displayName?.trim() || `Player ${index + 1}`;
 
       const percent = row.total ? Math.round((row.score / row.total) * 100) : 0;
 

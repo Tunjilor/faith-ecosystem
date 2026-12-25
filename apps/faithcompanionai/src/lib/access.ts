@@ -14,6 +14,7 @@ type SessionPayload = {
 type SessionUser = {
   id: string;
   email: string;
+  displayName: string | null;
 };
 
 // Abuse/cost guard for AI requests. Applies to every actor (signed-in or guest).
@@ -59,6 +60,7 @@ export const getUserFromSession = cache(async (): Promise<SessionUser | null> =>
     select: {
       id: true,
       email: true,
+      displayName: true,
     },
   });
 
