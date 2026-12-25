@@ -77,11 +77,9 @@ function toRecordAnswers(
   return answersMap;
 }
 
-function safeDisplayNameFromEmail(email?: string | null) {
-  if (!email) return "Faith Friend";
-  const local = email.split("@")[0]?.trim() || "";
-  if (!local) return "Faith Friend";
-  return local.slice(0, 32);
+/** Name for public share links: only one the player chose, never their email. */
+function publicName(displayName?: string | null) {
+  return displayName?.trim().slice(0, 32) || "Faith Friend";
 }
 
 function buildChallengeUrl(req: Request, displayName: string, score: number, total: number) {
@@ -315,8 +313,7 @@ export async function POST(req: Request) {
         null,
     }));
 
-    const displayName =
-      safeDisplayNameFromEmail(sessionUser?.email || attempt.email || null);
+    const displayName = publicName(sessionUser?.displayName);
 
     const challengeUrl = buildChallengeUrl(req, displayName, score, total);
     const share = buildShareLinks(challengeUrl, displayName, score, total);
