@@ -367,7 +367,7 @@ export default function QuizClient() {
         {/* â"€â"€ Inline error (non-limit errors) â"€â"€ */}
         {inlineError && (
           <div className="mb-6 rounded-2xl border border-yellow-500/20 bg-yellow-500/10 px-4 py-4 text-white">
-            <div className="font-semibold">âš ï¸ {inlineError}</div>
+            <div className="font-semibold">⚠️ {inlineError}</div>
             <div className="mt-3 flex flex-wrap gap-2">
               <button onClick={() => setInlineError(null)} className="rounded-md bg-white/10 px-4 py-2 text-sm font-semibold text-white hover:bg-white/15">
                 Close

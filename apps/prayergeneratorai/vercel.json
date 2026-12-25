@@ -1,5 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "ignoreCommand": "git diff --quiet ${VERCEL_GIT_PREVIOUS_SHA:-HEAD~5} HEAD -- . || exit 1",
   "redirects": [
     { "source": "/prayer-for-anxiety", "destination": "https://faithcompanionai.com/topics/anxiety", "permanent": true },
     { "source": "/prayer-for-anxiety-and-fear", "destination": "https://faithcompanionai.com/topics/anxiety", "permanent": true },
