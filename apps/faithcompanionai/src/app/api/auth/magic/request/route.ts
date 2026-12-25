@@ -3,6 +3,7 @@ import crypto from "crypto";
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { sendMagicLinkEmail } from "@/lib/email";
+import { isLocale } from "@/lib/i18n/config";
 import { safeRedirectPath, DEFAULT_POST_LOGIN_PATH } from "@/lib/safeRedirect";
 
 export const runtime = "nodejs";
@@ -24,6 +25,7 @@ export async function POST(req: Request) {
     // Optional post-login destination from the login page. Validated here and
     // again in /verify — the emailed link is user-visible and editable.
     const redirectTo = safeRedirectPath(body?.redirect);
+    const locale = isLocale(body?.locale) ? body.locale : "en";
 
     if (!email || !email.includes("@")) {
       return NextResponse.json(
@@ -53,9 +55,11 @@ export async function POST(req: Request) {
 
     const nextParam =
       redirectTo === DEFAULT_POST_LOGIN_PATH ? "" : `&next=${encodeURIComponent(redirectTo)}`;
-    const magicLink = `${appUrl}/api/auth/magic/verify?token=${token}${nextParam}`;
+    // Tells /verify which login page to show if the link has expired or was used.
+    const langParam = locale === "en" ? "" : `&lang=${locale}`;
+    const magicLink = `${appUrl}/api/auth/magic/verify?token=${token}${nextParam}${langParam}`;
 
-    await sendMagicLinkEmail({ to: email, magicLink });
+    await sendMagicLinkEmail({ to: email, magicLink, locale });
 
     return NextResponse.json({
       ok: true,

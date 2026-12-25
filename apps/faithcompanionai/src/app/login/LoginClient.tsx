@@ -5,10 +5,15 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { safeRedirectPath } from "@/lib/safeRedirect";
+import { account, apiErrorText } from "@/lib/i18n/dictionaries/account";
+import { useDictionary, useLocale } from "@/context/LocaleContext";
+import { localizedHref } from "@/lib/i18n/links";
 
 type Tab = "magic" | "password";
 
 export default function LoginClient() {
+  const locale = useLocale();
+  const { login: t, common } = useDictionary(account);
   const searchParams = useSearchParams();
 
   const [tab, setTab] = useState<Tab>("magic");
@@ -37,7 +42,7 @@ export default function LoginClient() {
   const resetSuccess = searchParams.get("reset") === "success";
   // Where to land after sign-in. Validated to an in-app path (never an
   // external URL); falls back to /dashboard.
-  const redirectTo = safeRedirectPath(searchParams.get("redirect"));
+  const redirectTo = localizedHref(safeRedirectPath(searchParams.get("redirect")), locale);
 
   async function handleMagicLink(e: React.FormEvent) {
     e.preventDefault();
@@ -48,14 +53,14 @@ export default function LoginClient() {
       const res = await fetch("/api/auth/magic/request", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, redirect: redirectTo }),
+        body: JSON.stringify({ email, redirect: redirectTo, locale }),
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data?.error || "Something went wrong");
-      setMagicMessage("Check your email for your sign-in link ✉️");
+      if (!res.ok) throw new Error(apiErrorText(data?.error, locale, common.genericError));
+      setMagicMessage(t.magicSent);
       if (data?.devMagicLink) setDevMagicLink(data.devMagicLink);
     } catch (err: any) {
-      setMagicMessage(err.message || "Login failed");
+      setMagicMessage(err.message || t.loginFailed);
     } finally {
       setMagicLoading(false);
     }
@@ -73,7 +78,7 @@ export default function LoginClient() {
       });
       const data = await res.json();
       if (!res.ok) {
-        setPwError(data?.error || "Login failed.");
+        setPwError(apiErrorText(data?.error, locale, `${t.loginFailed}.`));
         return;
       }
       // Full page load (not router.push) so the root-layout UserProvider refetches
@@ -81,7 +86,7 @@ export default function LoginClient() {
       // Matches what logout and the magic-link callback already do.
       window.location.assign(redirectTo);
     } catch {
-      setPwError("Network error. Please try again.");
+      setPwError(common.networkError);
     } finally {
       setPwLoading(false);
     }
@@ -97,46 +102,35 @@ export default function LoginClient() {
       const res = await fetch("/api/auth/password/reset/request", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: forgotEmail }),
+        body: JSON.stringify({ email: forgotEmail, locale }),
       });
       const data = await res.json();
       if (!res.ok) {
-        setForgotError(data.error || "Something went wrong.");
+        setForgotError(apiErrorText(data.error, locale, common.genericError));
         return;
       }
-      setForgotMessage("Check your email for a password reset link ✉️");
+      setForgotMessage(t.resetSent);
       if (data?.devResetLink) setDevResetLink(data.devResetLink);
     } catch {
-      setForgotError("Network error. Please try again.");
+      setForgotError(common.networkError);
     } finally {
       setForgotLoading(false);
     }
   }
 
-  function getErrorText(code: string | null) {
-    switch (code) {
-      case "missing_token": return "That login link is missing a token.";
-      case "invalid_link": return "That login link is invalid.";
-      case "link_used": return "That login link has already been used.";
-      case "link_expired": return "That login link has expired. Please request a new one.";
-      case "verify_failed": return "We could not verify your login link. Please try again.";
-      case "missing_session_secret": return "The sign-in system is not fully configured yet.";
-      default: return null;
-    }
-  }
-
-  const errorText = getErrorText(error);
+  const errorText =
+    error && error in t.linkErrors ? t.linkErrors[error as keyof typeof t.linkErrors] : null;
 
   return (
     <main className="mx-auto max-w-5xl px-4 py-12 md:px-6 md:py-16">
       <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr]">
         <section className="rounded-[32px] border border-white/10 bg-white/5 p-6 shadow-2xl backdrop-blur md:p-8">
           <div className="inline-flex rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-semibold text-white/70">
-            Faith Companion AI Sign In
+            {t.eyebrow}
           </div>
 
           <h1 className="mt-5 text-3xl font-bold tracking-tight text-white md:text-4xl">
-            Save your faith journey and come back to what matters
+            {t.heading}
           </h1>
 
           {/* Tabs */}
@@ -146,14 +140,14 @@ export default function LoginClient() {
               onClick={() => setTab("magic")}
               className={`flex-1 rounded-xl py-2 text-sm font-semibold transition ${tab === "magic" ? "bg-white/10 text-white" : "text-white/50 hover:text-white/80"}`}
             >
-              Magic Link
+              {t.magicTab}
             </button>
             <button
               type="button"
               onClick={() => setTab("password")}
               className={`flex-1 rounded-xl py-2 text-sm font-semibold transition ${tab === "password" ? "bg-white/10 text-white" : "text-white/50 hover:text-white/80"}`}
             >
-              Password
+              {common.password}
             </button>
           </div>
 
@@ -165,7 +159,7 @@ export default function LoginClient() {
 
           {resetSuccess && (
             <div className="mt-4 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-700">
-              Your password has been updated. You can now sign in below.
+              {t.resetDone}
             </div>
           )}
 
@@ -173,18 +167,18 @@ export default function LoginClient() {
           {tab === "magic" && (
             <form onSubmit={handleMagicLink} className="mt-6 space-y-4">
               <p className="text-sm leading-6 text-white/70">
-                Enter your email and we&apos;ll send a one-click sign-in link. No password required.
+                {t.magicIntro}
               </p>
               <div>
                 <label htmlFor="email" className="block text-sm font-medium text-white/80">
-                  Email address
+                  {common.emailLabel}
                 </label>
                 <input
                   id="email"
                   type="email"
                   required
                   autoComplete="email"
-                  placeholder="you@example.com"
+                  placeholder={common.emailPlaceholder}
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   className="mt-2 w-full rounded-2xl border border-white/20 bg-black/40 px-4 py-3 text-sm text-white placeholder-white/40 outline-none focus:ring-2 focus:ring-purple-500"
@@ -195,7 +189,7 @@ export default function LoginClient() {
                 disabled={magicLoading}
                 className="inline-flex min-h-[48px] w-full items-center justify-center rounded-2xl bg-gradient-to-r from-purple-600 to-orange-500 px-4 py-3 text-sm font-semibold text-white transition hover:opacity-90 disabled:opacity-60"
               >
-                {magicLoading ? "Sending…" : "Send Magic Link"}
+                {magicLoading ? t.sending : t.sendMagic}
               </button>
               {magicMessage && (
                 <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-700">
@@ -217,22 +211,22 @@ export default function LoginClient() {
           {tab === "password" && !forgotMode && (
             <form onSubmit={handlePasswordLogin} className="mt-6 space-y-4">
               <p className="text-sm leading-6 text-white/70">
-                Log in with your email and password. You can set a password in{" "}
-                <Link href="/profile" className="text-orange-300 hover:text-orange-200 underline">
-                  Profile &amp; Settings
+                {t.passwordIntroBefore}{" "}
+                <Link href={localizedHref("/profile", locale)} className="text-orange-300 hover:text-orange-200 underline">
+                  {t.passwordIntroLink}
                 </Link>{" "}
-                after signing in via magic link.
+                {t.passwordIntroAfter}
               </p>
               <div>
                 <label htmlFor="pw-email" className="block text-sm font-medium text-white/80">
-                  Email address
+                  {common.emailLabel}
                 </label>
                 <input
                   id="pw-email"
                   type="email"
                   required
                   autoComplete="email"
-                  placeholder="you@example.com"
+                  placeholder={common.emailPlaceholder}
                   value={pwEmail}
                   onChange={(e) => setPwEmail(e.target.value)}
                   className="mt-2 w-full rounded-2xl border border-white/20 bg-black/40 px-4 py-3 text-sm text-white placeholder-white/40 outline-none focus:ring-2 focus:ring-purple-500"
@@ -241,14 +235,14 @@ export default function LoginClient() {
               <div>
                 <div className="flex items-center justify-between">
                   <label htmlFor="pw-password" className="block text-sm font-medium text-white/80">
-                    Password
+                    {common.password}
                   </label>
                   <button
                     type="button"
                     onClick={() => { setForgotEmail(pwEmail); setForgotMode(true); setForgotMessage(null); setForgotError(null); setDevResetLink(null); }}
                     className="text-xs text-orange-300 hover:text-orange-200 underline"
                   >
-                    Forgot password?
+                    {t.forgot}
                   </button>
                 </div>
                 <input
@@ -266,7 +260,7 @@ export default function LoginClient() {
                 disabled={pwLoading}
                 className="inline-flex min-h-[48px] w-full items-center justify-center rounded-2xl bg-gradient-to-r from-purple-600 to-orange-500 px-4 py-3 text-sm font-semibold text-white transition hover:opacity-90 disabled:opacity-60"
               >
-                {pwLoading ? "Signing in…" : "Sign In"}
+                {pwLoading ? t.signingIn : t.signInButton}
               </button>
               {pwError && (
                 <div className="rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
@@ -274,9 +268,9 @@ export default function LoginClient() {
                 </div>
               )}
               <p className="text-center text-xs text-white/40">
-                Don&apos;t have a password yet?{" "}
+                {t.noPassword}{" "}
                 <button type="button" onClick={() => setTab("magic")} className="underline hover:text-white/60">
-                  Use magic link instead
+                  {t.useMagic}
                 </button>
               </p>
             </form>
@@ -291,23 +285,23 @@ export default function LoginClient() {
                   onClick={() => setForgotMode(false)}
                   className="text-sm text-white/50 hover:text-white/80"
                 >
-                  ← Back
+                  {t.back}
                 </button>
-                <h2 className="text-sm font-semibold text-white">Reset your password</h2>
+                <h2 className="text-sm font-semibold text-white">{t.resetHeading}</h2>
               </div>
               <p className="text-sm leading-6 text-white/70">
-                Enter your email and we&apos;ll send you a link to set a new password.
+                {t.resetIntro}
               </p>
               <div>
                 <label htmlFor="forgot-email" className="block text-sm font-medium text-white/80">
-                  Email address
+                  {common.emailLabel}
                 </label>
                 <input
                   id="forgot-email"
                   type="email"
                   required
                   autoComplete="email"
-                  placeholder="you@example.com"
+                  placeholder={common.emailPlaceholder}
                   value={forgotEmail}
                   onChange={(e) => setForgotEmail(e.target.value)}
                   className="mt-2 w-full rounded-2xl border border-white/20 bg-black/40 px-4 py-3 text-sm text-white placeholder-white/40 outline-none focus:ring-2 focus:ring-purple-500"
@@ -318,7 +312,7 @@ export default function LoginClient() {
                 disabled={forgotLoading}
                 className="inline-flex min-h-[48px] w-full items-center justify-center rounded-2xl bg-gradient-to-r from-purple-600 to-orange-500 px-4 py-3 text-sm font-semibold text-white transition hover:opacity-90 disabled:opacity-60"
               >
-                {forgotLoading ? "Sending…" : "Send reset link"}
+                {forgotLoading ? t.sending : t.sendReset}
               </button>
               {forgotMessage && (
                 <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-700">
@@ -342,35 +336,29 @@ export default function LoginClient() {
           )}
 
           <p className="mt-6 text-xs leading-6 text-white/50">
-            By signing in, you can save your faith journal and access your account across sessions.
+            {t.footnote}
           </p>
         </section>
 
         <aside className="rounded-[32px] border border-white/10 bg-white/5 p-6 shadow-2xl backdrop-blur md:p-8">
-          <h2 className="text-2xl font-bold text-white">Why create an account?</h2>
+          <h2 className="text-2xl font-bold text-white">{t.whyHeading}</h2>
           <div className="mt-6 space-y-4">
-            <div className="rounded-[22px] border border-white/10 bg-black/15 p-5">
-              <div className="text-base font-semibold text-white">Save meaningful moments</div>
-              <p className="mt-2 text-sm leading-7 text-white/70">
-                Keep verses, prayers, and devotionals you want to revisit later.
-              </p>
-            </div>
-            <div className="rounded-[22px] border border-white/10 bg-black/15 p-5">
-              <div className="text-base font-semibold text-white">Build your faith journal</div>
-              <p className="mt-2 text-sm leading-7 text-white/70">
-                Turn one-time encouragement into a more consistent spiritual rhythm.
-              </p>
-            </div>
+            {t.why.map((item) => (
+              <div key={item.title} className="rounded-[22px] border border-white/10 bg-black/15 p-5">
+                <div className="text-base font-semibold text-white">{item.title}</div>
+                <p className="mt-2 text-sm leading-7 text-white/70">{item.body}</p>
+              </div>
+            ))}
           </div>
           <div className="mt-8 rounded-[22px] border border-white/10 bg-white/5 p-5">
-            <div className="text-sm font-semibold text-white/80">New here?</div>
+            <div className="text-sm font-semibold text-white/80">{t.newHere}</div>
             <p className="mt-2 text-sm leading-7 text-white/70">
-              Start free with Verse, Prayer, or Devotional, then create an account when you want to save your journey.
+              {t.newHereBody}
             </p>
             <div className="mt-4 flex flex-col gap-3 sm:flex-row">
-              <Link href="/tools/verse"
+              <Link href={localizedHref("/tools/verse", locale)}
                 className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-white px-4 py-2 text-sm font-semibold text-black transition hover:opacity-90">
-                Try Verse
+                {t.tryVerse}
               </Link>
             </div>
           </div>

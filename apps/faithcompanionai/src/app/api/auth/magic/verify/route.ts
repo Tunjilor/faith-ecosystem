@@ -7,6 +7,7 @@ import {
   makeSessionExpiry,
   sessionCookieName,
 } from "@/lib/session";
+import { isLocale, withLocale } from "@/lib/i18n/config";
 import { safeRedirectPath } from "@/lib/safeRedirect";
 
 export const runtime = "nodejs";
@@ -22,6 +23,9 @@ function normalizeEmail(email: string) {
 
 export async function GET(req: Request) {
   const url = new URL(req.url);
+  const lang = url.searchParams.get("lang");
+  const loginPath = withLocale("/login", isLocale(lang) ? lang : "en");
+  const loginError = (code: string) => new URL(`${loginPath}?error=${code}`, url.origin);
 
   // Log every invocation so we can confirm the deployed build is running.
   console.log("[magic/verify] invoked", {
@@ -38,7 +42,7 @@ export async function GET(req: Request) {
     if (!token) {
       console.warn("[magic/verify] missing token param");
       return NextResponse.redirect(
-        new URL("/login?error=missing_token", url.origin)
+        loginError("missing_token")
       );
     }
 
@@ -46,7 +50,7 @@ export async function GET(req: Request) {
     if (!secret) {
       console.error("[magic/verify] SESSION_SECRET is not set");
       return NextResponse.redirect(
-        new URL("/login?error=missing_session_secret", url.origin)
+        loginError("missing_session_secret")
       );
     }
 
@@ -70,21 +74,21 @@ export async function GET(req: Request) {
     if (!record) {
       console.warn("[magic/verify] token not found in DB");
       return NextResponse.redirect(
-        new URL("/login?error=invalid_link", url.origin)
+        loginError("invalid_link")
       );
     }
 
     if (record.usedAt) {
       console.warn("[magic/verify] token already used at", record.usedAt);
       return NextResponse.redirect(
-        new URL("/login?error=link_used", url.origin)
+        loginError("link_used")
       );
     }
 
     if (record.expiresAt.getTime() < Date.now()) {
       console.warn("[magic/verify] token expired at", record.expiresAt);
       return NextResponse.redirect(
-        new URL("/login?error=link_expired", url.origin)
+        loginError("link_expired")
       );
     }
 
@@ -162,7 +166,7 @@ export async function GET(req: Request) {
       meta: (err as any)?.meta,
     });
     return NextResponse.redirect(
-      new URL("/login?error=verify_failed", url.origin)
+      loginError("verify_failed")
     );
   }
 }

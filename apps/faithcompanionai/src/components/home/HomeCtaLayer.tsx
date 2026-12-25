@@ -4,6 +4,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useContentLocale } from "@/context/LocaleContext";
+import { localizedHref } from "@/lib/i18n/links";
 
 type MeResponse = {
   signedIn?: boolean;
@@ -82,14 +83,14 @@ export default function HomeCtaLayer() {
 
         <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Link
-            href="/dashboard"
+            href={localizedHref("/dashboard", locale)}
             className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-black transition hover:opacity-90"
           >
             {t.openDashboard}
           </Link>
 
           <Link
-            href="/tools/devotional"
+            href={localizedHref("/tools/devotional", locale)}
             className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-white/15 bg-white/5 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
           >
             {t.goDeeper}
@@ -110,7 +111,7 @@ export default function HomeCtaLayer() {
         </Link>
 
         <Link
-          href="/login"
+          href={localizedHref("/login", locale)}
           className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-white/15 bg-white/5 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
         >
           {t.createAccount}

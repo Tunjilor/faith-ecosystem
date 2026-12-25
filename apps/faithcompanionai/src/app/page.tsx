@@ -1,6 +1,7 @@
 // src/app/page.tsx
 import type { Metadata } from "next";
 import Link from "next/link";
+import { localizedHref } from "@/lib/i18n/links";
 import { headers } from "next/headers";
 import { hreflangAlternates } from "@/lib/i18n/config";
 import HomeCtaLayer from "@/components/home/HomeCtaLayer";
@@ -821,7 +822,7 @@ export default async function HomePage() {
 
           <div className="mt-6">
             <Link
-              href="/dashboard"
+              href={localizedHref("/dashboard", locale)}
               className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-black transition hover:opacity-90"
             >
               {c.journalButton}
