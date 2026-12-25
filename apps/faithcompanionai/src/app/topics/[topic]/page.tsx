@@ -273,7 +273,7 @@ export default function TopicPage({ params }: Props) {
             {data.toolCtas.buttons.map((b, i) => (
               <Link
                 key={i}
-                href={b.href}
+                href={href(b.href)}
                 className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-gradient-to-r from-purple-600 to-orange-500 px-6 py-3 text-sm font-semibold text-white transition hover:opacity-95"
               >
                 {b.label}
@@ -401,7 +401,7 @@ export default function TopicPage({ params }: Props) {
       {data.quizLink && (
         <section className="mt-12">
           <Link
-            href={data.quizLink.href}
+            href={href(data.quizLink.href)}
             className="flex items-center justify-between gap-4 rounded-[22px] border border-white/10 bg-gradient-to-r from-purple-600/15 to-orange-500/15 p-6 transition hover:from-purple-600/25 hover:to-orange-500/25"
           >
             <span className="text-base font-semibold text-white">{data.quizLink.label}</span>
@@ -420,7 +420,7 @@ export default function TopicPage({ params }: Props) {
               {data.hardSeason.links.map((l) => (
                 <Link
                   key={l.slug}
-                  href={`/topics/${l.slug}`}
+                  href={href(`/topics/${l.slug}`)}
                   className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-semibold text-white/75 transition hover:bg-white/10 hover:text-white"
                 >
                   {l.label}
