@@ -32,6 +32,8 @@ export const TRANSLATED_ROUTES: readonly string[] = [
   "/tools/verse",
   "/tools/devotional",
   "/tithing",
+  // Blog posts with a Spanish version in src/app/blog/content.es.tsx.
+  "/blog/bible-quiz-questions-and-answers",
   // Account pages set their own robots noindex, so they never enter search.
   "/login",
   "/reset-password",

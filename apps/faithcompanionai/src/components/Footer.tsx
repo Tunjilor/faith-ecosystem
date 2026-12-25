@@ -1,6 +1,7 @@
 // src/components/Footer.tsx
 import Link from "next/link";
 import GuestEmailCaptureClient from "@/components/GuestEmailCaptureClient";
+import type { Locale } from "@/lib/i18n/config";
 import { getLocale } from "@/lib/i18n/server";
 import { localizedHref } from "@/lib/i18n/links";
 import { footer } from "@/lib/i18n/dictionaries/footer";
@@ -8,7 +9,7 @@ import { footer } from "@/lib/i18n/dictionaries/footer";
 type FooterText = (typeof footer)["en"];
 
 // hrefs are English paths, localized at render time.
-function buildLinks(l: FooterText["links"]) {
+function buildLinks(l: FooterText["links"], locale: Locale) {
   return {
     sitemapLinks: [
       { label: l.home, href: "/" },
@@ -17,6 +18,10 @@ function buildLinks(l: FooterText["links"]) {
       { label: l.prayerLibrary, href: "/topics" },
       { label: l.resources, href: "/resources" },
       { label: l.quiz, href: "/biblequiz" },
+      // Spanish has one translated post and no blog index, so link it directly.
+      ...(locale === "es"
+        ? [{ label: "Preguntas bíblicas", href: "/blog/bible-quiz-questions-and-answers" }]
+        : []),
     ],
     toolLinks: [
       { label: l.verse, href: "/tools/verse" },
@@ -41,7 +46,7 @@ function buildLinks(l: FooterText["links"]) {
 export default function Footer() {
   const locale = getLocale();
   const t = footer[locale];
-  const { sitemapLinks, toolLinks, legalLinks, ecosystemLinks } = buildLinks(t.links);
+  const { sitemapLinks, toolLinks, legalLinks, ecosystemLinks } = buildLinks(t.links, locale);
   return (
     <footer className="border-t border-white/10">
       <div className="mx-auto max-w-6xl px-4 py-10 md:px-6 md:py-12">
