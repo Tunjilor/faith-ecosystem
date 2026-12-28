@@ -5,11 +5,9 @@ import { useUser } from "@/context/UserContext";
 
 import { useEffect, useState } from "react";
 import DenominationSelect, { getDenominationNote, readDenomination } from "@/components/DenominationSelect";
-import GuestEmailCaptureClient from "@/components/GuestEmailCaptureClient";
+import DailyEmailOffer from "@/components/DailyEmailOffer";
 import AiResultText from "@/components/AiResultText";
 import Rv1909VerseCards,{ readVerseCards, type Rv1909Card } from "@/components/Rv1909VerseCards";
-import Link from "next/link";
-import { localizedHref } from "@/lib/i18n/links";
 import { useDictionary, useLocale } from "@/context/LocaleContext";
 import { tools } from "@/lib/i18n/dictionaries/tools";
 import { useHydrated } from "@/hooks/useHydrated";
@@ -331,28 +329,7 @@ export default function PrayerPage() {
         )}
       </div>
 
-      {/* Ask right after a prayer is generated, when the visitor has just
-          received value. Guests get the email signup (source "prayer-result");
-          signed-in users get a link to switch daily emails on. */}
-      {result && (
-        <div className="mt-8">
-          {me?.signedIn ? (
-            <div className="rounded-2xl border border-white/10 bg-white/5 px-6 py-5 text-sm text-white/80">
-              {t.daily.memberAsk}{" "}
-              <Link href={localizedHref("/dashboard", locale)} className="font-semibold text-white underline">
-                {t.daily.memberLink}
-              </Link>
-              .
-            </div>
-          ) : (
-            <GuestEmailCaptureClient
-              source="prayer-result"
-              heading={t.daily.heading}
-              subtext={t.daily.subtext}
-            />
-          )}
-        </div>
-      )}
+      {result && <DailyEmailOffer tool="prayer" />}
     </main>
   );
 }

@@ -72,3 +72,9 @@ a {
 button {
   font: inherit;
 }
+
+/* One email signup at a time: the footer form steps aside while a tool shows
+   its offer (src/components/DailyEmailOffer.tsx). */
+body:has([data-daily-email-offer]) [data-footer-email] {
+  display: none;
+}

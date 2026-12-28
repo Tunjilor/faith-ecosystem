@@ -4,6 +4,7 @@
 import { useUser } from "@/context/UserContext";
 
 import { useEffect, useState } from "react";
+import DailyEmailOffer from "@/components/DailyEmailOffer";
 import DenominationSelect, { getDenominationNote, readDenomination } from "@/components/DenominationSelect";
 import MobileInstallBanner from "@/components/MobileInstallBanner";
 import AiResultText from "@/components/AiResultText";
@@ -334,6 +335,8 @@ export default function DevotionalPage() {
           </div>
         )}
       </div>
+
+      {result && <DailyEmailOffer tool="devotional" />}
     </main>
   );
 }

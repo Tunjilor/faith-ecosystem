@@ -4,6 +4,7 @@
 import { useUser } from "@/context/UserContext";
 
 import { useEffect, useMemo, useState } from "react";
+import DailyEmailOffer from "@/components/DailyEmailOffer";
 import DenominationSelect, { getDenominationNote, readDenomination } from "@/components/DenominationSelect";
 import ShareCardModal from "@/components/ShareCardModal";
 import { ImageIcon } from "lucide-react";
@@ -356,6 +357,9 @@ export default function VersePage() {
           </div>
         )}
       </div>
+
+      {result && <DailyEmailOffer tool="verse" />}
+
       {showShareCard && result && (
         <ShareCardModal
           initialText={result.encouragement}
