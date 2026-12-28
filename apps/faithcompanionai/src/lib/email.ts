@@ -1,7 +1,8 @@
 // src/lib/email.ts
 import { parseDevotional } from "@/lib/devotional-format";
-import type { Locale } from "@/lib/i18n/config";
+import { withLocale, type Locale } from "@/lib/i18n/config";
 import { authEmails } from "@/lib/i18n/dictionaries/authEmails";
+import { devotionalEmail } from "@/lib/i18n/dictionaries/devotionalEmail";
 
 export type DevotionalEmailPayload = {
   to: string;
@@ -11,9 +12,15 @@ export type DevotionalEmailPayload = {
   unsubscribeUrl: string;
   /** "lead" = email-only signup with no account, so no dashboard links. */
   audience?: "user" | "lead";
+  /** Language of the text around the devotional. Default English. */
+  locale?: Locale;
 };
 
 export async function sendDevotionalEmail(opts: DevotionalEmailPayload) {
+  const locale = opts.locale ?? "en";
+  const t = devotionalEmail[locale];
+  const siteUrl = (path: string) =>
+    `https://faithcompanionai.com${path === "/" && locale === "en" ? "" : withLocale(path, locale)}`;
   const resendApiKey = process.env.RESEND_API_KEY;
   const fromEmail =
     process.env.EMAIL_FROM || "Faith Companion AI <noreply@faithcompanionai.com>";
@@ -22,7 +29,7 @@ export async function sendDevotionalEmail(opts: DevotionalEmailPayload) {
     opts.contentType === "verse"
       ? "Today&rsquo;s Verse"
       : opts.contentType === "devotional"
-      ? "Today&rsquo;s Devotional"
+      ? t.label
       : "Today&rsquo;s Prayer";
 
   const accentColor =
@@ -56,7 +63,7 @@ export async function sendDevotionalEmail(opts: DevotionalEmailPayload) {
   const isLead = opts.audience === "lead";
 
   const html = `<!DOCTYPE html>
-<html lang="en">
+<html lang="${locale}">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
@@ -87,17 +94,17 @@ export async function sendDevotionalEmail(opts: DevotionalEmailPayload) {
               <table cellpadding="0" cellspacing="0">
                 <tr>
                   <td style="background:linear-gradient(to right,#7c3aed,#f97316);border-radius:999px;padding:1px;">
-                    <a href="https://faithcompanionai.com/tools/prayer"
+                    <a href="${siteUrl("/tools/prayer")}"
                        style="display:inline-block;padding:12px 28px;background:linear-gradient(to right,#7c3aed,#f97316);color:#fff;text-decoration:none;border-radius:999px;font-size:14px;font-weight:700;">
-                      Get a prayer for your day &rarr;
+                      ${t.prayerButton} &rarr;
                     </a>
                   </td>
                 </tr>
               </table>
               <p style="margin:24px 0 0;padding-top:18px;border-top:1px solid #eee;font-size:14px;line-height:1.6;color:#555;">
-                Know someone who&rsquo;d be encouraged by this? Forward this email, or invite them to
-                <a href="https://faithcompanionai.com" style="color:#7c3aed;font-weight:700;text-decoration:none;">faithcompanionai.com</a>
-                for their own free daily devotional.
+                ${t.forwardBefore}
+                <a href="${siteUrl("/")}" style="color:#7c3aed;font-weight:700;text-decoration:none;">faithcompanionai.com</a>
+                ${t.forwardAfter}
               </p>
             </td>
           </tr>
@@ -106,18 +113,18 @@ export async function sendDevotionalEmail(opts: DevotionalEmailPayload) {
           <tr>
             <td style="background:#f9f5ff;border:1px solid #e9e0ff;border-top:none;border-radius:0 0 20px 20px;padding:20px 36px;text-align:center;">
               <p style="margin:0 0 8px;font-size:12px;color:#888;">
-                You&rsquo;re receiving this because you opted in to daily devotional emails.
+                ${t.reason}
               </p>
               <p style="margin:0;font-size:12px;">
                 <a href="${opts.unsubscribeUrl}" style="color:#7c3aed;text-decoration:underline;">
-                  Unsubscribe
+                  ${t.unsubscribe}
                 </a>${
                   isLead
                     ? ""
                     : `
                 &nbsp;&middot;&nbsp;
-                <a href="https://faithcompanionai.com/dashboard" style="color:#7c3aed;text-decoration:underline;">
-                  Manage preferences
+                <a href="${siteUrl("/dashboard")}" style="color:#7c3aed;text-decoration:underline;">
+                  ${t.manage}
                 </a>`
                 }
               </p>
@@ -136,11 +143,11 @@ export async function sendDevotionalEmail(opts: DevotionalEmailPayload) {
       ? `"${parts.verse}"\n${parts.reference}\n\n${parts.reflection}${parts.encouragement ? `\n\n${parts.encouragement}` : ""}`
       : opts.contentText,
     "",
-    "Get a prayer for your day: https://faithcompanionai.com/tools/prayer",
+    `${t.textPrayer}: ${siteUrl("/tools/prayer")}`,
     "",
-    "Know someone who'd be encouraged by this? Forward this email, or invite them to https://faithcompanionai.com for their own free daily devotional.",
+    t.textForward(siteUrl("/")),
     "",
-    `Unsubscribe: ${opts.unsubscribeUrl}`,
+    `${t.unsubscribe}: ${opts.unsubscribeUrl}`,
   ].join("\n");
 
   if (!resendApiKey) {

@@ -6,6 +6,7 @@
 // while it is asleep. Failures are logged so a lost signup is never silent.
 import { NextResponse } from "next/server";
 import { db, withDbRetry } from "@/lib/db";
+import { leadSource } from "@/lib/email-locale";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -26,6 +27,7 @@ export async function POST(req: Request) {
       typeof body?.source === "string" && body.source.trim()
         ? body.source.trim().slice(0, 100)
         : null;
+    source = leadSource(source, body?.locale === "es" ? "es" : "en");
 
     await withDbRetry(() =>
       db.lead.upsert({

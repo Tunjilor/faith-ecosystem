@@ -74,7 +74,7 @@ export default function EmailCaptureBanner({
       const res = await fetch("/api/leads", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ email: email.trim(), source }),
+        body: JSON.stringify({ email: email.trim(), source, locale }),
       });
       setStatus(res.ok ? "done" : "error");
     } catch {

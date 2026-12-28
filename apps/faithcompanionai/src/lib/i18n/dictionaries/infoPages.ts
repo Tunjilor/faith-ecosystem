@@ -263,6 +263,10 @@ const es: Translation<typeof en> = {
         a: "Escribe tu correo y te enviaremos un enlace para entrar con un clic. Si prefieres, después puedes crear una contraseña en tu perfil.",
       },
       {
+        q: "¿Cómo recibo el devocional diario por correo?",
+        a: "Escribe tu correo en el formulario del versículo diario, que está al final de la mayoría de las páginas. Si tienes una cuenta, inicia sesión, abre tu panel y activa el devocional diario por correo. Es gratis, y cada correo incluye un enlace para cancelar.",
+      },
+      {
         q: "¿Cómo funciona la trivia bíblica?",
         a: "Eliges una categoría y respondes 10 preguntas. Al terminar ves tu puntaje, las respuestas correctas y una explicación de cada una, y puedes compartir tu resultado.",
       },

@@ -44,6 +44,7 @@ type EmailPrefs = {
   emailOptIn: boolean;
   emailTime: string;
   emailTimezone: string;
+  emailLocale: "en" | "es";
 };
 
 // â”€â”€ Helpers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
@@ -245,9 +246,6 @@ export default function DashboardPage() {
   const [journalFilter, setJournalFilter] = useState<"all" | "unanswered" | "answered">("all");
   const [emailPrefs, setEmailPrefs] = useState<EmailPrefs | null>(null);
   const [emailPrefsDraft, setEmailPrefsDraft] = useState<EmailPrefs | null>(null);
-  // Daily emails are English-only, so /es offers the switch only to people who
-  // already receive them and may want to turn them off.
-  const [hadEmails, setHadEmails] = useState(false);
   const [askEmailInvite, setAskEmailInvite] = useState(false);
   const [emailPrefsSaving, setEmailPrefsSaving] = useState(false);
   const [emailPrefsStatus, setEmailPrefsStatus] = useState<"" | "saved" | "error">("");
@@ -283,7 +281,6 @@ export default function DashboardPage() {
               const withTz: EmailPrefs = (prefs.emailTimezone === "UTC" && tz)
                 ? { ...prefs, emailTimezone: tz } : prefs;
               setEmailPrefs(withTz);
-              setHadEmails(withTz.emailOptIn);
               setEmailPrefsDraft(withTz);
             }
           }
@@ -354,7 +351,7 @@ export default function DashboardPage() {
         headers: { "content-type": "application/json" },
         body: JSON.stringify(
           wantsEmail
-            ? { emailOptIn: true, emailTimezone: emailPrefsDraft?.emailTimezone }
+            ? { emailOptIn: true, emailTimezone: emailPrefsDraft?.emailTimezone, emailLocale: locale }
             : { inviteDeclined: true }
         ),
       });
@@ -375,7 +372,15 @@ export default function DashboardPage() {
   // were never subscribed.
   function handleEmailPrefsToggle(on: boolean) {
     if (!emailPrefsDraft) return;
-    const next = { ...emailPrefsDraft, emailOptIn: on };
+    // Turning it on from a Spanish page means Spanish emails, and so on.
+    const next = { ...emailPrefsDraft, emailOptIn: on, ...(on ? { emailLocale: locale } : {}) };
+    setEmailPrefsDraft(next);
+    void handleEmailPrefsSave(next);
+  }
+
+  function handleEmailLocaleChange(emailLocale: "en" | "es") {
+    if (!emailPrefsDraft) return;
+    const next = { ...emailPrefsDraft, emailLocale };
     setEmailPrefsDraft(next);
     void handleEmailPrefsSave(next);
   }
@@ -472,8 +477,8 @@ export default function DashboardPage() {
         </div>
       )}
 
-      {/* One-time question. English only while the email itself is. */}
-      {signedIn && askEmailInvite && locale === "en" && (
+      {/* One-time question */}
+      {signedIn && askEmailInvite && (
         <DailyEmailInvite email={me?.email} onAnswer={handleEmailInvite} />
       )}
 
@@ -627,7 +632,7 @@ export default function DashboardPage() {
       )}
 
       {/* -- Daily Email Devotionals -- */}
-      {signedIn && emailPrefsDraft && (locale === "en" || hadEmails) && (
+      {signedIn && emailPrefsDraft && (
         <section id="daily-email" className="mt-8 scroll-mt-24 rounded-[24px] border border-white/10 bg-white/5 p-6">
           <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
             <div>
@@ -657,9 +662,23 @@ export default function DashboardPage() {
           </div>
 
           {emailPrefsDraft.emailOptIn && (
-            <p className="mt-5 text-xs text-white/50">
-              {t.emailsTime}
-            </p>
+            <>
+              <label className="mt-5 flex flex-wrap items-center gap-3 text-sm text-white/70">
+                {t.emailsLanguage}
+                <select
+                  value={emailPrefsDraft.emailLocale}
+                  disabled={emailPrefsSaving}
+                  onChange={(e) => handleEmailLocaleChange(e.target.value === "es" ? "es" : "en")}
+                  className="min-h-[40px] rounded-xl border border-white/15 bg-black/30 px-3 py-2 text-sm text-white outline-none focus:border-white/40"
+                >
+                  <option value="en" className="text-black">English</option>
+                  <option value="es" className="text-black">Español</option>
+                </select>
+              </label>
+              <p className="mt-4 text-xs text-white/50">
+                {t.emailsTime}
+              </p>
+            </>
           )}
 
           <div className="mt-5 flex flex-wrap items-center gap-3">

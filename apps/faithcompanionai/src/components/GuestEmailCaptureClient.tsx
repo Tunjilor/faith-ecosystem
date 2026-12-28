@@ -11,12 +11,8 @@
 //
 // `hideOnPathPrefixes` lets one instance (the footer) step aside on routes
 // that already carry an inline capture, so a guest is never asked twice on
-// one page. "/" matches the homepage exactly; anything else is a prefix.
-//
-// `hideOnSpanish` hides it on /es pages while the daily emails are English-only.
-// It reads the browser URL, which works on force-static routes too (their
-// server-rendered locale is always English); safe because this component only
-// renders on the client, after /api/me has settled.
+// one page. "/" matches the homepage exactly; anything else is a prefix. The
+// same prefixes apply to the /es version of each page.
 "use client";
 
 import { usePathname } from "next/navigation";
@@ -28,7 +24,6 @@ type Props = {
   source: string;
   variant?: "card" | "compact";
   hideOnPathPrefixes?: string[];
-  hideOnSpanish?: boolean;
   heading?: string;
   subtext?: string;
 };
@@ -37,17 +32,15 @@ export default function GuestEmailCaptureClient({
   source,
   variant,
   hideOnPathPrefixes = [],
-  hideOnSpanish = false,
   heading,
   subtext,
 }: Props) {
   const user = useUser();
-  const pathname = usePathname() ?? "";
+  const pathname = splitLocale(usePathname() ?? "").path;
 
   const hidden = hideOnPathPrefixes.some((p) => (p === "/" ? pathname === "/" : pathname.startsWith(p)));
   if (hidden) return null;
   if (!user.loaded || user.signedIn || user.authed) return null;
-  if (hideOnSpanish && splitLocale(window.location.pathname).locale === "es") return null;
 
   return <EmailCaptureBanner source={source} variant={variant} heading={heading} subtext={subtext} />;
 }
