@@ -2,6 +2,8 @@
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { getUserFromSession } from "@/lib/access";
+import { getEmailLocale, setEmailLocale } from "@/lib/email-locale";
+import { isLocale } from "@/lib/i18n/config";
 import { hasAnsweredEmailInvite, markEmailInviteAnswered } from "@/lib/email-invite";
 
 export const runtime = "nodejs";
@@ -24,7 +26,9 @@ export async function GET() {
   const askInvite =
     !prefs.emailOptIn && !(await hasAnsweredEmailInvite(user.id).catch(() => true));
 
-  return NextResponse.json({ ...prefs, askInvite });
+  const emailLocale = await getEmailLocale(user.id).catch(() => "en" as const);
+
+  return NextResponse.json({ ...prefs, emailLocale, askInvite });
 }
 
 export async function PATCH(req: Request) {
@@ -34,10 +38,11 @@ export async function PATCH(req: Request) {
   }
 
   const body = await req.json().catch(() => ({}));
-  const { emailOptIn, emailTime, emailTimezone, inviteDeclined } = body as {
+  const { emailOptIn, emailTime, emailTimezone, emailLocale, inviteDeclined } = body as {
     emailOptIn?: boolean;
     emailTime?: string;
     emailTimezone?: string;
+    emailLocale?: string;
     inviteDeclined?: boolean;
   };
 
@@ -58,6 +63,9 @@ export async function PATCH(req: Request) {
     return NextResponse.json({ error: "Nothing to update" }, { status: 400 });
   }
 
+  // Before the opt-in, so nobody is subscribed in the wrong language.
+  if (isLocale(emailLocale)) await setEmailLocale(user.id, emailLocale);
+
   const updated = await db.user.update({
     where: { id: user.id },
     data,
@@ -71,5 +79,5 @@ export async function PATCH(req: Request) {
     );
   }
 
-  return NextResponse.json(updated);
+  return NextResponse.json({ ...updated, emailLocale: await getEmailLocale(user.id) });
 }

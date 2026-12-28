@@ -2,6 +2,8 @@
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { markEmailInviteAnswered } from "@/lib/email-invite";
+import { withLocale, type Locale } from "@/lib/i18n/config";
+import { devotionalEmail } from "@/lib/i18n/dictionaries/devotionalEmail";
 import { verifyUnsubscribeToken, verifyLeadUnsubscribeToken } from "@/lib/email-prefs";
 
 export const runtime = "nodejs";
@@ -13,23 +15,26 @@ export async function GET(req: Request) {
   const leadEmail = searchParams.get("lead") ?? "";
   const token = searchParams.get("token") ?? "";
 
+  const locale: Locale = searchParams.get("lang") === "es" ? "es" : "en";
+  const t = devotionalEmail[locale].page;
+
   const secret = process.env.SESSION_SECRET;
   if (!secret || !token || (!uid && !leadEmail)) {
-    return htmlResponse("Invalid unsubscribe link.", false);
+    return htmlResponse(locale, t.missing, false);
   }
 
   // Email-only lead (no account): verify token, then remove from the send list.
   if (leadEmail) {
     if (!verifyLeadUnsubscribeToken(leadEmail, token, secret)) {
-      return htmlResponse("This unsubscribe link is invalid or has expired.", false);
+      return htmlResponse(locale, t.invalid, false);
     }
     await db.lead.deleteMany({ where: { email: leadEmail.trim().toLowerCase() } });
-    return htmlResponse("You have been unsubscribed from the daily devotional email.", true, "lead");
+    return htmlResponse(locale, t.leadDone, true, "lead");
   }
 
   // Registered user.
   if (!verifyUnsubscribeToken(uid, token, secret)) {
-    return htmlResponse("This unsubscribe link is invalid or has expired.", false);
+    return htmlResponse(locale, t.invalid, false);
   }
 
   await db.user.update({
@@ -41,28 +46,29 @@ export async function GET(req: Request) {
     console.error("[unsubscribe] could not store invite answer:", err)
   );
 
-  return htmlResponse("You have been unsubscribed from daily devotional emails.", true, "user");
+  return htmlResponse(locale, t.userDone, true, "user");
 }
 
-function htmlResponse(message: string, success: boolean, audience: "user" | "lead" = "lead") {
+function htmlResponse(locale: Locale, message: string, success: boolean, audience: "user" | "lead" = "lead") {
+  const t = devotionalEmail[locale].page;
   // Email-only leads have no account, so point them home, not to the dashboard.
   const followUp = !success
     ? ""
     : audience === "user"
-    ? " You can re-enable emails anytime from your dashboard."
-    : " Changed your mind? You can sign up again anytime on our homepage.";
+    ? t.userAgain
+    : t.leadAgain;
   const button =
     success && audience === "user"
-      ? { href: "https://faithcompanionai.com/dashboard", label: "Back to dashboard" }
-      : { href: "https://faithcompanionai.com", label: "Back to Faith Companion" };
+      ? { href: `https://faithcompanionai.com${withLocale("/dashboard", locale)}`, label: t.toDashboard }
+      : { href: `https://faithcompanionai.com${locale === "es" ? "/es" : ""}`, label: t.toHome };
   const color = success ? "#10b981" : "#ef4444";
   const icon = success ? "&#10003;" : "&#10007;";
   const html = `<!DOCTYPE html>
-<html lang="en">
+<html lang="${locale}">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Unsubscribe &mdash; Faith Companion AI</title>
+<title>${t.title} &mdash; Faith Companion AI</title>
 <style>
   body{margin:0;padding:0;background:#07070a;font-family:Arial,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;}
   .card{max-width:420px;width:90%;background:#111;border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:40px 32px;text-align:center;}
@@ -75,7 +81,7 @@ function htmlResponse(message: string, success: boolean, audience: "user" | "lea
 <body>
   <div class="card">
     <div class="icon">${icon}</div>
-    <h1>${success ? "Unsubscribed" : "Invalid link"}</h1>
+    <h1>${success ? t.done : t.invalidHeading}</h1>
     <p>${message}${followUp}</p>
     <a href="${button.href}">${button.label}</a>
   </div>

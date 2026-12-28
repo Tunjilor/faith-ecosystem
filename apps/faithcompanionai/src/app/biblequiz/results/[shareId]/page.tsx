@@ -210,8 +210,7 @@ export default async function Page({ params }: PageProps) {
       })()}
 
       {/* Gated on the viewer's session, not on who owns the attempt */}
-      {/* The daily emails are English-only, so Spanish leaves the signup out. */}
-      {locale === "en" && <GuestEmailCapture source="quiz-results" />}
+      <GuestEmailCapture source="quiz-results" />
 
       <LeaderboardBlock category={attempt.category} currentShareId={shareId} title={t.beatThis} />
 

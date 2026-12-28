@@ -181,6 +181,7 @@ const en = {
     emailsHeading: "Daily Email Devotionals",
     emailsIntro:
       "A short devotional in your inbox every morning: a Bible verse, a brief reflection, and a word of encouragement.",
+    emailsLanguage: "Email language",
     emailsTime: "Emails go out once a day at 9:00 AM UTC (early morning in the US).",
     saving: "Saving...",
     savePreferences: "Save preferences",
@@ -391,15 +392,16 @@ const es: Translation<typeof en> = {
       settingsLink: "Ver ajustes de correo",
       error: "No se pudo guardar. Inténtalo de nuevo.",
     },
-    emailsHeading: "Devocional diario por correo (en inglés)",
+    emailsHeading: "Devocional diario por correo",
     emailsIntro:
-      "Un devocional corto cada mañana: un versículo, una breve reflexión y una palabra de ánimo. Por ahora solo se envía en inglés.",
-    emailsTime: "Los correos se envían una vez al día, a las 9:00 a. m. UTC.",
+      "Un devocional corto cada mañana: un versículo, una breve reflexión y una palabra de ánimo.",
+    emailsLanguage: "Idioma del correo",
+    emailsTime: "Se envía una vez al día, a las 9:00 a. m. UTC (de madrugada en América).",
     saving: "Guardando...",
     savePreferences: "Guardar preferencias",
     savedOk: "¡Guardado!",
     saveFailed: "No se pudo guardar. Inténtalo de nuevo.",
-    emailsOff: "Ya no recibirás el devocional diario.",
+    emailsOff: "Cada mañana: un versículo, una breve reflexión y una palabra de ánimo.",
     journalHeading: "Mi diario de oración",
     journalCount: (total: number, answered: number) =>
       `${total} ${total === 1 ? "oración guardada" : "oraciones guardadas"}, ${answered} ${answered === 1 ? "respondida" : "respondidas"}`,

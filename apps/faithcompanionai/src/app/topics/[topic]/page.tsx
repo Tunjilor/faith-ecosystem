@@ -468,10 +468,9 @@ export default function TopicPage({ params }: Props) {
       )}
 
       {/* ── Daily-verse email capture (logged-out visitors only) ──
-          The daily email is English-only, so Spanish pages leave it out. The footer
-          instance hides on /topics/* to avoid a double ask. */}
+          The footer instance hides on /topics/* to avoid a double ask. */}
       <div className="mt-12">
-        <GuestEmailCaptureClient source={`topic:${data.topic}`} hideOnSpanish />
+        <GuestEmailCaptureClient source={`topic:${data.topic}`} />
       </div>
 
       {/* ── Related (explicit) or Explore other topics (auto) ── */}
