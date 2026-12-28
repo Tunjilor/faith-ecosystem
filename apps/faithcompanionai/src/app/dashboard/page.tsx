@@ -5,6 +5,7 @@ import { useDictionary, useLocale } from "@/context/LocaleContext";
 import { localizedHref } from "@/lib/i18n/links";
 
 import Link from "next/link";
+import DailyEmailInvite from "@/components/DailyEmailInvite";
 import { useEffect, useMemo, useState } from "react";
 
 // â”€â”€ Types â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
@@ -247,6 +248,7 @@ export default function DashboardPage() {
   // Daily emails are English-only, so /es offers the switch only to people who
   // already receive them and may want to turn them off.
   const [hadEmails, setHadEmails] = useState(false);
+  const [askEmailInvite, setAskEmailInvite] = useState(false);
   const [emailPrefsSaving, setEmailPrefsSaving] = useState(false);
   const [emailPrefsStatus, setEmailPrefsStatus] = useState<"" | "saved" | "error">("");
 
@@ -274,8 +276,9 @@ export default function DashboardPage() {
           if (!cancelled) setSavedItems(savedData.items || []);
 
           if (emailPrefsRes.ok) {
-            const prefs = await emailPrefsRes.json();
+            const { askInvite, ...prefs } = await emailPrefsRes.json();
             if (!cancelled) {
+              setAskEmailInvite(askInvite === true);
               const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
               const withTz: EmailPrefs = (prefs.emailTimezone === "UTC" && tz)
                 ? { ...prefs, emailTimezone: tz } : prefs;
@@ -341,6 +344,29 @@ export default function DashboardPage() {
       setEmailPrefsStatus("error");
     } finally {
       setEmailPrefsSaving(false);
+    }
+  }
+
+  async function handleEmailInvite(wantsEmail: boolean) {
+    try {
+      const res = await fetch("/api/me/email-prefs", {
+        method: "PATCH",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(
+          wantsEmail
+            ? { emailOptIn: true, emailTimezone: emailPrefsDraft?.emailTimezone }
+            : { inviteDeclined: true }
+        ),
+      });
+      if (!res.ok) return false;
+      if (wantsEmail) {
+        const updated: EmailPrefs = await res.json();
+        setEmailPrefs(updated);
+        setEmailPrefsDraft(updated);
+      }
+      return true;
+    } catch {
+      return false;
     }
   }
 
@@ -444,6 +470,11 @@ export default function DashboardPage() {
         <div className="mt-6 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
           {error}
         </div>
+      )}
+
+      {/* One-time question. English only while the email itself is. */}
+      {signedIn && askEmailInvite && locale === "en" && (
+        <DailyEmailInvite email={me?.email} onAnswer={handleEmailInvite} />
       )}
 
       {/* â”€â”€ Stats grid â”€â”€ */}
@@ -597,7 +628,7 @@ export default function DashboardPage() {
 
       {/* -- Daily Email Devotionals -- */}
       {signedIn && emailPrefsDraft && (locale === "en" || hadEmails) && (
-        <section className="mt-8 rounded-[24px] border border-white/10 bg-white/5 p-6">
+        <section id="daily-email" className="mt-8 scroll-mt-24 rounded-[24px] border border-white/10 bg-white/5 p-6">
           <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h2 className="text-xl font-bold text-white">{t.emailsHeading}</h2>

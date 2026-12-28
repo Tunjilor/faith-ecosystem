@@ -1,6 +1,7 @@
 // src/app/api/email/unsubscribe/route.ts
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
+import { markEmailInviteAnswered } from "@/lib/email-invite";
 import { verifyUnsubscribeToken, verifyLeadUnsubscribeToken } from "@/lib/email-prefs";
 
 export const runtime = "nodejs";
@@ -35,6 +36,10 @@ export async function GET(req: Request) {
     where: { id: uid },
     data: { emailOptIn: false },
   });
+  // Don't invite someone back who has just unsubscribed.
+  await markEmailInviteAnswered(uid).catch((err) =>
+    console.error("[unsubscribe] could not store invite answer:", err)
+  );
 
   return htmlResponse("You have been unsubscribed from daily devotional emails.", true, "user");
 }

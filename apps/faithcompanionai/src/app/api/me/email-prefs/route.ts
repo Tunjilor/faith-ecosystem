@@ -2,6 +2,7 @@
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { getUserFromSession } from "@/lib/access";
+import { hasAnsweredEmailInvite, markEmailInviteAnswered } from "@/lib/email-invite";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -17,7 +18,13 @@ export async function GET() {
     select: { emailOptIn: true, emailTime: true, emailTimezone: true },
   });
 
-  return NextResponse.json(row ?? { emailOptIn: false, emailTime: "07:00", emailTimezone: "UTC" });
+  const prefs = row ?? { emailOptIn: false, emailTime: "07:00", emailTimezone: "UTC" };
+
+  // Ask once, and never if we can't tell whether they were asked before.
+  const askInvite =
+    !prefs.emailOptIn && !(await hasAnsweredEmailInvite(user.id).catch(() => true));
+
+  return NextResponse.json({ ...prefs, askInvite });
 }
 
 export async function PATCH(req: Request) {
@@ -27,11 +34,18 @@ export async function PATCH(req: Request) {
   }
 
   const body = await req.json().catch(() => ({}));
-  const { emailOptIn, emailTime, emailTimezone } = body as {
+  const { emailOptIn, emailTime, emailTimezone, inviteDeclined } = body as {
     emailOptIn?: boolean;
     emailTime?: string;
     emailTimezone?: string;
+    inviteDeclined?: boolean;
   };
+
+  // "No thanks" to the one-time question: remember it, change nothing else.
+  if (inviteDeclined === true) {
+    await markEmailInviteAnswered(user.id);
+    return NextResponse.json({ ok: true });
+  }
 
   const data: Record<string, unknown> = {};
   if (typeof emailOptIn === "boolean") data.emailOptIn = emailOptIn;
@@ -49,6 +63,13 @@ export async function PATCH(req: Request) {
     data,
     select: { emailOptIn: true, emailTime: true, emailTimezone: true },
   });
+
+  // Using the switch also answers the question.
+  if (typeof emailOptIn === "boolean") {
+    await markEmailInviteAnswered(user.id).catch((err) =>
+      console.error("[email-prefs] could not store invite answer:", err)
+    );
+  }
 
   return NextResponse.json(updated);
 }

@@ -46,6 +46,10 @@ const en = {
         a: "Enter your email address and we will send you a link that signs you in with one click. If you are new, this also creates your free account. If you would rather use a password, you can set one on your profile page and sign in with it next time.",
       },
       {
+        q: "How do I get the daily devotional by email?",
+        a: "Enter your email address in the daily Bible verse form at the bottom of most pages. If you have an account, sign in, open your dashboard, and turn on Daily Email Devotionals. It is free, and every email has an unsubscribe link.",
+      },
+      {
         q: "How does the Bible quiz work?",
         a: "Choose a category, such as General Bible Knowledge, Women of the Bible, or Jesus’ Parables, and answer 10 multiple-choice questions. At the end you see your score, the correct answers, and explanations to help you learn, and you can share your result with friends.",
       },
