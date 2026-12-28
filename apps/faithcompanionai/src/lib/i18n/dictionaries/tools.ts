@@ -35,12 +35,6 @@ const en = {
     saved: "Prayer saved to your account.",
     noResult: "No prayer returned.",
     resultHeading: "Prayer",
-    daily: {
-      memberAsk: "Want a verse and devotional like this every morning?",
-      memberLink: "Turn on daily emails in your dashboard",
-      heading: "Want encouragement like this every morning?",
-      subtext: "Get a free Bible verse and short devotional in your inbox each day. No spam. Unsubscribe anytime.",
-    },
     empty: "Your prayer will appear here with Scripture references and a calm, encouraging structure.",
     defaultTitle: "Prayer",
   },
@@ -84,6 +78,17 @@ const en = {
     resultHeading: "Devotional",
     empty: "Your devotional will appear here with reflection, prayer, Scripture references, and action steps.",
     defaultTitle: "Devotional",
+  },
+  daily: {
+    memberAsk: "Want a verse and devotional like this every morning?",
+    memberLink: "Turn on daily emails in your dashboard",
+    heading: {
+      prayer: "Want encouragement like this every morning?",
+      verse: "Want a Bible verse like this every morning?",
+      devotional: "Want a short devotional every morning?",
+      tithe: "Want a short devotional every morning?",
+    },
+    subtext: "Get a free Bible verse and short devotional in your inbox each day. No spam. Unsubscribe anytime.",
   },
   denominations: {
     title: "Your Christian tradition",
@@ -159,12 +164,6 @@ const es: Translation<typeof en> = {
     saved: "La oración se guardó en tu cuenta.",
     noResult: "No se recibió ninguna oración.",
     resultHeading: "Oración",
-    daily: {
-      memberAsk: "¿Quieres recibir un versículo y un devocional cada mañana?",
-      memberLink: "Activa los correos diarios en tu panel",
-      heading: "¿Quieres recibir ánimo como este cada mañana?",
-      subtext: "Recibe gratis un versículo y un breve devocional cada día en tu correo. Sin spam. Cancela cuando quieras.",
-    },
     empty: "Tu oración aparecerá aquí, con citas de la Biblia y una estructura serena y alentadora.",
     defaultTitle: "Oración",
   },
@@ -207,6 +206,17 @@ const es: Translation<typeof en> = {
     resultHeading: "Devocional",
     empty: "Tu devocional aparecerá aquí, con una reflexión, una oración, citas de la Biblia y pasos de acción.",
     defaultTitle: "Devocional",
+  },
+  daily: {
+    memberAsk: "¿Quieres recibir un versículo y un devocional cada mañana?",
+    memberLink: "Activa los correos diarios en tu panel",
+    heading: {
+      prayer: "¿Quieres recibir ánimo como este cada mañana?",
+      verse: "¿Quieres recibir un versículo cada mañana?",
+      devotional: "¿Quieres recibir un devocional corto cada mañana?",
+      tithe: "¿Quieres recibir un devocional corto cada mañana?",
+    },
+    subtext: "Recibe gratis un versículo y un breve devocional cada día en tu correo. Sin spam. Cancela cuando quieras.",
   },
   denominations: {
     title: "Tu tradición cristiana",

@@ -170,12 +170,13 @@ export default function Footer() {
 
           {/* Daily-verse email capture — logged-out visitors only. Client-gated because the
               footer also renders on force-static routes. Hidden on pages that carry their own
-              inline capture so a guest is never asked twice. */}
-          <div className="mt-10 border-t border-white/10 pt-6 empty:hidden">
+              inline capture so a guest is never asked twice; globals.css hides it while a
+              tool shows <DailyEmailOffer />. */}
+          <div data-footer-email className="mt-10 border-t border-white/10 pt-6 empty:hidden">
             <GuestEmailCaptureClient
               source="footer"
               variant="compact"
-              hideOnPathPrefixes={["/", "/topics/", "/biblequiz/results/", "/tools/prayer", "/daily"]}
+              hideOnPathPrefixes={["/", "/topics/", "/biblequiz/results/", "/daily"]}
             />
           </div>
 

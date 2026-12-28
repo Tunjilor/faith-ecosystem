@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import CurrencySelect from "./CurrencySelect";
 import TitheGuide from "./TitheGuide";
+import DailyEmailOffer from "@/components/DailyEmailOffer";
 import { useDictionary, useLocale } from "@/context/LocaleContext";
 import { localizedHref } from "@/lib/i18n/links";
 import { USD, currencyFromLanguages, findCurrency, formatMoney, parseAmount } from "@/lib/currencies";
@@ -91,6 +92,14 @@ export default function TithePage() {
       weeklyAverage: annualTotal / 52,
     };
   }, [income, frequency, percentage, offering, isSpanish]);
+
+  // Stays true once there has been a result, so editing the income doesn't
+  // remove a signup form someone is filling in.
+  const [hasCalculated, setHasCalculated] = useState(false);
+  const hasResult = results.tithePerPeriod > 0;
+  useEffect(() => {
+    if (hasResult) setHasCalculated(true);
+  }, [hasResult]);
 
   return (
     <main className="mx-auto max-w-5xl px-4 py-10 md:px-6 md:py-12">
@@ -243,6 +252,8 @@ export default function TithePage() {
           </Link>
         </div>
       </div>
+
+      {hasCalculated && <DailyEmailOffer tool="tithe" />}
 
       {/* ── Short explainer (full guide lives at /tithing) ── */}
       <section className="mt-10 rounded-[28px] border border-white/10 bg-white/[0.06] p-6 md:p-8">
