@@ -2840,6 +2840,179 @@ export const TOPICS: Record<string, TopicData> = {
       },
     ],
   },
+
+  easter: {
+    topic: "easter",
+    label: "Easter",
+    title: "Easter Bible Verses & Prayers",
+    description:
+      "Easter Bible verses on the resurrection, a prayer for Easter Sunday, a Good Friday prayer, a short family table prayer, and a Holy Week reading plan.",
+    intro:
+      "Easter begins at a grave. The women who went there that first morning were not expecting good news, and neither were the disciples. Below you'll find Easter Bible verses about the cross and the resurrection, prayers for Good Friday and Easter Sunday, a short prayer for the family table, and a Holy Week reading plan you can follow from Palm Sunday to Easter morning.",
+    verses: [
+      {
+        ref: "Matthew 28:5–6 (KJV)",
+        text: "And the angel answered and said unto the women, Fear not ye: for I know that ye seek Jesus, which was crucified. He is not here: for he is risen, as he said. Come, see the place where the Lord lay.",
+        context: "The announcement at the tomb. It opens with \"fear not\" and ends with an invitation to come and look.",
+      },
+      {
+        ref: "John 11:25–26 (KJV)",
+        text: "Jesus said unto her, I am the resurrection, and the life: he that believeth in me, though he were dead, yet shall he live: And whosoever liveth and believeth in me shall never die. Believest thou this?",
+        context: "Jesus said this to Martha while she was grieving her brother Lazarus. He offered her himself, and then a question.",
+      },
+      {
+        ref: "Isaiah 53:5 (KJV)",
+        text: "But he was wounded for our transgressions, he was bruised for our iniquities: the chastisement of our peace was upon him; and with his stripes we are healed.",
+        context: "Christians have long read these words from Isaiah on Good Friday, as a picture of what Jesus carried on the cross.",
+      },
+      {
+        ref: "Romans 5:8 (KJV)",
+        text: "But God commendeth his love toward us, in that, while we were yet sinners, Christ died for us.",
+        context: "\"Commendeth\" means shows or proves. God did not wait for us to improve before he loved us.",
+      },
+      {
+        ref: "1 Corinthians 15:3–4 (KJV)",
+        text: "For I delivered unto you first of all that which I also received, how that Christ died for our sins according to the scriptures; And that he was buried, and that he rose again the third day according to the scriptures.",
+        context: "One of the earliest summaries of the Easter message. Paul says he was passing on what he himself had received.",
+      },
+      {
+        ref: "Romans 6:4 (KJV)",
+        text: "Therefore we are buried with him by baptism into death: that like as Christ was raised up from the dead by the glory of the Father, even so we also should walk in newness of life.",
+        context: "Easter is also about today. Paul ties the resurrection of Jesus to a new way of living now.",
+      },
+      {
+        ref: "1 Peter 1:3 (KJV)",
+        text: "Blessed be the God and Father of our Lord Jesus Christ, which according to his abundant mercy hath begotten us again unto a lively hope by the resurrection of Jesus Christ from the dead.",
+        context: "\"Lively\" here means living. Peter, who had denied Jesus, writes about a hope that is alive because Jesus is.",
+      },
+      {
+        ref: "John 20:29 (KJV)",
+        text: "Jesus saith unto him, Thomas, because thou hast seen me, thou hast believed: blessed are they that have not seen, and yet have believed.",
+        context: "Spoken to Thomas, and also to everyone who believes without having been in that room.",
+      },
+    ],
+    contentSections: [
+      {
+        kind: "verseList",
+        heading: "Holy Week Reading Plan",
+        intro:
+          "One short reading for each day from Palm Sunday to Easter. The Gospels do not date every event of the week, so the readings for Monday to Wednesday follow a common arrangement rather than an exact calendar.",
+        items: [
+          { ref: "Palm Sunday: Matthew 21:1–11", note: "Jesus rides into Jerusalem and the crowds shout Hosanna." },
+          { ref: "Monday: Matthew 21:12–17", note: "He clears the temple and heals the blind and the lame." },
+          { ref: "Tuesday: Matthew 22:34–40", note: "He names the greatest commandment: love God, and love your neighbor." },
+          { ref: "Wednesday: Matthew 26:6–16", note: "A woman anoints him with costly perfume, and Judas agrees to betray him." },
+          { ref: "Holy Thursday: Luke 22:14–23 and John 13:1–17", note: "The Last Supper, and the washing of the disciples' feet." },
+          { ref: "Good Friday: John 19:16–30", note: "The crucifixion and death of Jesus." },
+          { ref: "Holy Saturday: Matthew 27:57–66", note: "The burial, the sealed tomb, and the waiting." },
+          { ref: "Easter Sunday: John 20:1–18", note: "The empty tomb, and Mary Magdalene hears her name." },
+        ],
+      },
+      {
+        kind: "prose",
+        heading: "A Prayer for Good Friday",
+        body: "Lord Jesus, today I stop at the cross. I don't want to hurry past it to get to Sunday.\n\nThank you for loving us to the end. You were betrayed by a friend, mocked by strangers, and still you prayed, \"Father, forgive them.\" Forgive me too, for the wrong I have done and the good I left undone.\n\nBe near everyone who is suffering today: the sick, the grieving, and those who feel forsaken. You know that place from the inside. Teach me to sit with others in their pain as you have sat with me in mine.\n\nI place this day in your hands and wait for the morning. Amen.",
+      },
+      {
+        kind: "prose",
+        heading: "A Short Easter Prayer for the Family Table",
+        body: "Father, thank you for raising Jesus from the dead, and for bringing us to this table. Bless this food and the hands that prepared it. Comfort anyone who is missing someone today. Fill our home with the joy of Easter, and help us share it with others. In Jesus' name, Amen.",
+        callout:
+          "To include everyone, let one person read Matthew 28:5–6 aloud first. Then invite each person to name one thing that gives them hope this year.",
+      },
+      {
+        kind: "prose",
+        heading: "The Easter Story in the Bible",
+        body: "All four Gospels tell it: Matthew 26–28, Mark 14–16, Luke 22–24, and John 18–21. Jesus shares a last supper with his disciples, is arrested in Gethsemane, and is condemned under Pontius Pilate. He is crucified at Golgotha and buried in a tomb given by Joseph of Arimathea.\n\nOn the first day of the week, women come to the tomb and find the stone rolled away. Mary Magdalene meets the risen Jesus and at first takes him for the gardener. Later he walks with two disciples to Emmaus, appears to the others in Jerusalem, invites Thomas to see his wounds, and cooks breakfast by the sea for friends who had run away.\n\nIf you have time for only one chapter, read John 20.",
+      },
+    ],
+    reflection:
+      "The first Easter was quiet. There were no crowds and no trumpets, just a garden early in the morning and a woman crying. Mary Magdalene was looking for a body. She met Jesus alive and did not know him until he said her name.\n\nThat is a comfort if you don't arrive at Easter feeling triumphant. The disciples were afraid behind a locked door. Thomas had doubts. Peter carried the memory of what he had denied. Jesus came to each of them where they were, and none of them had to be ready first.\n\nYou can come to Easter that way too, with joy, with questions, or with grief. The resurrection does not depend on how strongly you feel it this year.",
+    prayer:
+      "Risen Lord, thank you for this morning. The stone is rolled away, and death does not have the last word.\n\nThank you for the cross, where you showed how far your love would go. Thank you for the empty tomb, where you showed that nothing could hold you.\n\nI bring you the places in my life that feel closed and sealed: the fear, the regret, the hope I had stopped hoping. Breathe new life there. Call me by name, as you called Mary, and help me know your voice.\n\nBe close to those who miss someone today, and hold them in the promise of the resurrection.\n\nSend me out as you sent her, with good news to share and love to show. In Jesus' name, Amen.",
+    actionStep:
+      "On Easter morning, before you pick up your phone, read John 20:1–18 slowly. When you reach the moment Jesus says \"Mary,\" pause and put your own name there. Then thank him for one thing.",
+    devotional: {
+      heading: "A 5-Minute Easter Devotional",
+      passage: {
+        ref: "John 20:15–16 (KJV)",
+        text: "Jesus saith unto her, Woman, why weepest thou? whom seekest thou? She, supposing him to be the gardener, saith unto him, Sir, if thou have borne him hence, tell me where thou hast laid him, and I will take him away. Jesus saith unto her, Mary. She turned herself, and saith unto him, Rabboni; which is to say, Master.",
+      },
+      reflection:
+        "Mary was standing in front of the answer to her prayer and could not see it. Grief can do that. She was asking where the body had been taken while the living Jesus stood beside her.\n\nHe did not correct her or give her a lecture on what had happened. He said one word, her name, and she knew him. Then he gave her something to do: go and tell the others. The first person sent out with the Easter news was someone who had been weeping a moment before.",
+      question: "Where might Jesus already be near you in a place you have only been able to see as loss?",
+    },
+    reflectionQuestions: {
+      heading: "Reflect or Discuss",
+      questions: [
+        "Which person in the Easter story do you feel closest to this year: Mary, Peter, Thomas, or the two on the road to Emmaus? Why?",
+        "What does the cross tell you about how God responds to suffering?",
+        "If the resurrection is true, what is one thing it changes about this week?",
+      ],
+    },
+    discussionGuide: {
+      heading: "For Small Groups & Families",
+      text: "Use the Holy Week reading plan together. Read one passage each evening at dinner or before bed, and ask two questions: what did you notice, and what surprised you? With children, let them act out Palm Sunday or draw the empty tomb. On Easter Sunday, take turns with the questions above, then finish with the family prayer.",
+    },
+    toolCtas: {
+      heading: "Make this Easter personal",
+      intro: "Write a prayer for your own situation, or find a verse to send to someone you love.",
+      buttons: [
+        { href: "/tools/prayer", label: "Write my Easter prayer" },
+        { href: "/tools/share-card", label: "Create an Easter verse card" },
+        { href: "/tools/verse", label: "Find a verse for hope" },
+      ],
+    },
+    quizLink: {
+      href: "/biblequiz?category=easter",
+      label: "How well do you know the story? Take the Holy Week & Easter quiz",
+    },
+    hardSeason: {
+      heading: "When Easter Is Hard",
+      text: "Easter can ache when someone is missing from the table, when your faith feels thin, or when everyone else seems to be celebrating. You don't have to perform joy. The first Easter began with tears, and Jesus came to the person who was crying.\n\nIf the sadness is heavy, reach out to someone you trust. If you are thinking about harming yourself, please contact a crisis line or your local emergency services right away.",
+      links: [
+        { slug: "bible-verses-for-grief", label: "Bible Verses for Grief" },
+        { slug: "bible-verses-for-loneliness", label: "Bible Verses for Loneliness" },
+        { slug: "prayer-for-when-you-feel-far-from-god", label: "When You Feel Far from God" },
+      ],
+    },
+    prayerCta: {
+      text: "Are you carrying something into Easter this year? Tell Faith Companion what it is and get a personal, Scripture-based prayer.",
+      buttonLabel: "Write an Easter prayer",
+    },
+    shareBlock: {
+      text: "Know someone who would welcome a word of hope this Easter? Share this page with them.",
+    },
+    related: [
+      { slug: "hope", label: "Bible Verses for Hope" },
+      { slug: "faith", label: "Bible Verses About Faith" },
+      { slug: "forgiveness", label: "Bible Verses About Forgiveness" },
+      { slug: "gratitude", label: "Bible Verses About Gratitude" },
+    ],
+    datePublished: "2026-12-30",
+    faqs: [
+      {
+        question: "What are the best Bible verses for Easter?",
+        answer: "Good choices include Matthew 28:5–6 (\"He is not here: for he is risen\"), John 11:25–26 (\"I am the resurrection, and the life\"), 1 Corinthians 15:3–4, Romans 6:4, and 1 Peter 1:3. For Good Friday, many people read Isaiah 53:5 and Romans 5:8.",
+      },
+      {
+        question: "When is Easter in 2027?",
+        answer: "Easter Sunday is March 28, 2027, for Catholic and Protestant churches. Ash Wednesday is February 10, Palm Sunday is March 21, and Good Friday is March 26. Most Orthodox churches celebrate Easter on May 2, 2027.",
+      },
+      {
+        question: "Why does the date of Easter change every year?",
+        answer: "Easter follows the moon as well as the sun. It falls on the Sunday after the first full moon on or after March 21, using church tables rather than the exact astronomical moon. In Western churches that places it between March 22 and April 25. Orthodox churches generally use the older Julian calendar for this, so their date is often later.",
+      },
+      {
+        question: "Where is the Easter story in the Bible?",
+        answer: "It is in all four Gospels: Matthew 26–28, Mark 14–16, Luke 22–24, and John 18–21. For the resurrection itself, start with Matthew 28, Luke 24, or John 20.",
+      },
+      {
+        question: "What is a short Easter prayer?",
+        answer: "Here is one: \"Risen Lord, thank you that death does not have the last word. Fill us with the hope of Easter, comfort those who are grieving, and help us share your love today. Amen.\" There are longer prayers for Good Friday, Easter Sunday, and the family table above.",
+      },
+    ],
+  },
 };
 
 export const TOPIC_SLUGS = Object.keys(TOPICS);
@@ -2911,6 +3084,6 @@ export const TOPIC_GROUPS: Array<{ title: string; slugs: string[] }> = [
   },
   {
     title: "Holidays & Seasons",
-    slugs: ["thanksgiving", "christmas", "new-year"],
+    slugs: ["thanksgiving", "christmas", "new-year", "easter"],
   },
 ];

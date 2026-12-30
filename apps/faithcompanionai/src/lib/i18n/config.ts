@@ -51,6 +51,7 @@ export const TRANSLATED_ROUTES: readonly string[] = [
   "/topics/prayer-for-a-struggling-marriage",
   "/topics/prayer-for-financial-provision",
   "/topics/new-year",
+  "/topics/easter",
   "/topics/psalm-23",
   "/topics/psalm-91",
   "/topics/psalm-121",
