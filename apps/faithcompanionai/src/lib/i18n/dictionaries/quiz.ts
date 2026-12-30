@@ -10,10 +10,10 @@ type Tier = { label: string; meaning: string; encouragement: string; steps: stri
 const en = {
   categories: [
     { id: "general", name: "General Bible Knowledge" },
-    // Seasonal: listed by date, see src/lib/quiz-categories.ts.
-    { id: "christmas", name: "Christmas & the Nativity", hover: "Seasonal: the Christmas story" },
-    { id: "thanksgiving", name: "Thanksgiving & Gratitude", hover: "Seasonal: gratitude in Scripture" },
-    { id: "new-year", name: "New Year & New Beginnings", hover: "Seasonal: fresh starts in Scripture" },
+    // Shown together under "Holiday Quizzes", see src/lib/quiz-categories.ts.
+    { id: "christmas", name: "Christmas & the Nativity", hover: "The Christmas story" },
+    { id: "thanksgiving", name: "Thanksgiving & Gratitude", hover: "Gratitude in Scripture" },
+    { id: "new-year", name: "New Year & New Beginnings", hover: "Fresh starts in Scripture" },
     { id: "jesus", name: "Life & Miracles of Jesus" },
     { id: "heroes", name: "Heroes of the Old Testament" },
     { id: "women", name: "Women of the Bible" },
@@ -26,6 +26,9 @@ const en = {
   play: {
     heading: "Bible Quiz",
     intro: "Test your Scripture knowledge",
+    holidays: "Holiday Quizzes",
+    holidaysHint: "Christmas, New Year, and Thanksgiving",
+    chooseHoliday: "Choose a holiday",
     restart: "Restart",
     restartTitle: "Restart resets today's quiz (if allowed)",
     genericError: "Something went wrong. Please try again.",
@@ -189,6 +192,10 @@ const es: Translation<typeof en> = {
   play: {
     heading: "Trivia bíblica",
     intro: "Pon a prueba cuánto sabes de la Biblia",
+    // Shown only once Spanish has a holiday category.
+    holidays: "Trivias de días festivos",
+    holidaysHint: "Preguntas para cada celebración",
+    chooseHoliday: "Elige una celebración",
     restart: "Reiniciar",
     restartTitle: "Empezar otra vez",
     genericError: "Algo salió mal. Inténtalo de nuevo.",

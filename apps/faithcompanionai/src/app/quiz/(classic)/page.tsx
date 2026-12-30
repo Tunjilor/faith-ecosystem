@@ -4,7 +4,7 @@ import { useUser } from "@/context/UserContext";
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { isCategoryListed, type CategoryId } from "@/lib/quiz-categories";
+import type { CategoryId } from "@/lib/quiz-categories";
 
 type Choice = "A" | "B" | "C" | "D";
 
@@ -362,7 +362,7 @@ export default function QuizPage() {
         <section className="mt-8">
           <h2 className="text-xl font-semibold text-white">Choose a category</h2>
           <div className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-            {CATEGORIES.filter((c) => isCategoryListed(c.id)).map((cat) => {
+            {CATEGORIES.map((cat) => {
               const active = selectedCategory === cat.id;
 
               return (
