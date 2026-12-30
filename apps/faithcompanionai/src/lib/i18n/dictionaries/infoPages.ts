@@ -154,7 +154,7 @@ const en = {
         label: "Bible Quiz",
         tag: "Free",
         description:
-          "Test your Scripture knowledge across six categories — General Bible, Women of the Bible, Parables, Theology, Church History, and AI Bible Questions. Share your score and challenge friends.",
+          "Test your Scripture knowledge across General Bible, the Life of Jesus, Old Testament heroes, Parables, Psalms and Proverbs, Theology, and more. Share your score and challenge friends.",
         href: "/biblequiz",
         cta: "Take the quiz →",
       },
@@ -368,7 +368,7 @@ const es: Translation<typeof en> = {
         label: "Trivia bíblica",
         tag: "Gratis",
         description:
-          "Pon a prueba lo que sabes en cinco categorías: general, mujeres de la Biblia, parábolas, teología e historia de la Iglesia. Comparte tu puntaje y reta a tus amigos.",
+          "Pon a prueba lo que sabes en ocho categorías, entre ellas la vida de Jesús, héroes del Antiguo Testamento, parábolas, Salmos y Proverbios. Comparte tu puntaje y reta a tus amigos.",
         href: "/biblequiz",
         cta: "Jugar la trivia →",
       },

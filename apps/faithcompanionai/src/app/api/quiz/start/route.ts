@@ -4,7 +4,8 @@ import { cookies } from "next/headers";
 import { db } from "@/lib/db";
 import { readSessionToken, sessionCookieName } from "@/lib/session";
 import { ensureGuestCookie } from "@/lib/guest";
-import { isSpanishQuizCategory, spanishQuestions } from "@/lib/quiz-es";
+import { bankQuestions } from "@/lib/quiz-bank";
+import { isSeasonalCategory, type CategoryId } from "@/lib/quiz-categories";
 import { generateQuizQuestions, supportsGeneration } from "@/lib/quiz-generate";
 
 export const runtime = "nodejs";
@@ -13,33 +14,22 @@ export const dynamic = "force-dynamic";
 const QUESTIONS_PER_QUIZ = 10;
 
 type SessionPayload = { uid: string; exp: number };
-type CategoryId =
-  | "general"
-  | "women"
-  | "parables"
-  | "ai"
-  | "theology"
-  | "history"
-  | "christmas"
-  | "thanksgiving"
-  | "new-year";
 type Choice = "A" | "B" | "C" | "D";
 
 const CATEGORY_LABELS: Record<CategoryId, string> = {
   general: "General Bible Knowledge",
+  jesus: "Life & Miracles of Jesus",
+  heroes: "Heroes of the Old Testament",
   women: "Women of the Bible",
   parables: "Jesus’ Parables",
-  ai: "AI Bible Questions",
+  "psalms-proverbs": "Psalms & Proverbs",
+  ai: "Mixed Challenge",
   theology: "Theology",
   history: "Church History",
   christmas: "Christmas & the Nativity",
   thanksgiving: "Thanksgiving & Gratitude",
   "new-year": "New Year & New Beginnings",
 };
-
-// Seasonal categories skip no-repeat seen tracking and always draw from the full pool.
-// Keyed off this flag set, not scattered slug checks.
-const SEASONAL_CATEGORIES = new Set<CategoryId>(["christmas", "thanksgiving", "new-year"]);
 
 function sleep(ms: number) {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -154,19 +144,21 @@ export async function POST(req: Request) {
       );
     }
 
-    // Spanish has its own checked questions under "es-" categories.
+    // Questions kept in code: all Spanish categories (stored under "es-"), and the
+    // newer English ones. Null means an older English, database-only category.
     const isSpanish = body?.locale === "es";
-    if (isSpanish && !isSpanishQuizCategory(rawCategory)) {
+    const bank = bankQuestions(isSpanish ? "es" : "en", rawCategory);
+    if (isSpanish && !bank) {
       return NextResponse.json(
         { ok: false, error: "invalid_category", message: "Category not available in Spanish." },
         { status: 400 }
       );
     }
-    const spanish = isSpanish && isSpanishQuizCategory(rawCategory) ? spanishQuestions(rawCategory) : null;
 
     // Validated against CATEGORY_LABELS above; Spanish adds its prefix.
-    const category: string = spanish ? spanish[0].category : rawCategory;
-    const isSeasonal = SEASONAL_CATEGORIES.has(rawCategory as CategoryId);
+    // Seasonal categories skip no-repeat tracking and always draw from the full pool.
+    const category: string = bank ? bank[0].category : rawCategory;
+    const isSeasonal = isSeasonalCategory(rawCategory);
 
     const ident = await getActor();
     if (!ident.ok) {
@@ -200,16 +192,16 @@ export async function POST(req: Request) {
         : [];
     const seenIds = [...new Set([...seenRows.map((row) => row.questionId), ...clientSeenIds])];
 
-    if (spanish) {
+    if (bank) {
       // Copy new or edited questions into the table. Ids are content hashes, so
       // rows that already exist are skipped.
-      await withDbRetry(() => db.question.createMany({ data: spanish, skipDuplicates: true }));
+      await withDbRetry(() => db.question.createMany({ data: bank, skipDuplicates: true }));
     }
 
     let candidateRows = await withDbRetry(() =>
       db.question.findMany({
-        where: spanish
-          ? { id: { in: spanish.map((q) => q.id) } }
+        where: bank
+          ? { id: { in: bank.map((q) => q.id) } }
           : {
               category,
               ...(seenIds.length > 0 ? { id: { notIn: seenIds } } : {}),
@@ -217,7 +209,7 @@ export async function POST(req: Request) {
       })
     );
 
-    if (!spanish && candidateRows.length < QUESTIONS_PER_QUIZ) {
+    if (!bank && candidateRows.length < QUESTIONS_PER_QUIZ) {
       if (supportsGeneration(category)) {
         // Generate fresh questions to fill the gap and save them to the bank.
         const deficit = QUESTIONS_PER_QUIZ - candidateRows.length;
@@ -297,10 +289,10 @@ export async function POST(req: Request) {
     // Deduplicate by ID before slicing — guards against any upstream duplicate
     // (e.g. DB retry inserting createMany twice) reaching the client.
     const seen = new Set<string>();
-    // Spanish keeps the whole set and puts unseen questions first, so repeats
+    // Banked categories keep the whole set and put unseen questions first, so repeats
     // appear only when a player has run out of new ones.
     const seenIdLookup = new Set(seenIds);
-    const ordered = spanish
+    const ordered = bank
       ? [
           ...shuffle(candidateRows.filter((q) => !seenIdLookup.has(q.id))),
           ...shuffle(candidateRows.filter((q) => seenIdLookup.has(q.id))),
@@ -362,7 +354,7 @@ export async function POST(req: Request) {
     }
 
     // Unseen questions came first above; mix them so repeats are not all at the end.
-    const questions = (spanish ? shuffle(rows) : rows).map((q) => ({
+    const questions = (bank ? shuffle(rows) : rows).map((q) => ({
       id: q.id,
       category: q.category,
       prompt: q.prompt,

@@ -1,7 +1,7 @@
 // src/lib/i18n/dictionaries/quiz.ts
 // Text for the interactive Bible quiz: /biblequiz and /biblequiz/results/[id].
 // The questions themselves are data: English in the database, Spanish in
-// src/lib/quiz-questions-es.ts.
+// src/lib/quiz-questions-es.ts (and quiz-questions-en.ts for newer English ones).
 import { defineDictionary, type Translation } from "../dictionary";
 
 type Category = { id: string; name: string; hover?: string };
@@ -10,18 +10,25 @@ type Tier = { label: string; meaning: string; encouragement: string; steps: stri
 const en = {
   categories: [
     { id: "general", name: "General Bible Knowledge" },
+    // Shown together under "Holiday Quizzes", see src/lib/quiz-categories.ts.
+    { id: "christmas", name: "Christmas & the Nativity", hover: "The Christmas story" },
+    { id: "thanksgiving", name: "Thanksgiving & Gratitude", hover: "Gratitude in Scripture" },
+    { id: "new-year", name: "New Year & New Beginnings", hover: "Fresh starts in Scripture" },
+    { id: "jesus", name: "Life & Miracles of Jesus" },
+    { id: "heroes", name: "Heroes of the Old Testament" },
     { id: "women", name: "Women of the Bible" },
     { id: "parables", name: "Jesus' Parables" },
-    { id: "christmas", name: "Christmas & the Nativity", hover: "Seasonal: the Christmas story" },
-    { id: "thanksgiving", name: "Thanksgiving & Gratitude", hover: "Seasonal: gratitude in Scripture" },
-    { id: "new-year", name: "New Year & New Beginnings", hover: "Seasonal: fresh starts in Scripture" },
-    { id: "ai", name: "AI Bible Questions", hover: "Fresh AI-generated questions" },
+    { id: "psalms-proverbs", name: "Psalms & Proverbs" },
     { id: "theology", name: "Theology", hover: "Fresh AI-generated questions" },
     { id: "history", name: "Church History", hover: "Fresh AI-generated questions" },
+    { id: "ai", name: "Mixed Challenge", hover: "Harder questions from across the Bible, written by AI" },
   ] as Category[],
   play: {
     heading: "Bible Quiz",
     intro: "Test your Scripture knowledge",
+    holidays: "Holiday Quizzes",
+    holidaysHint: "Christmas, New Year, and Thanksgiving",
+    chooseHoliday: "Choose a holiday",
     restart: "Restart",
     restartTitle: "Restart resets today's quiz (if allowed)",
     genericError: "Something went wrong. Please try again.",
@@ -174,14 +181,21 @@ const en = {
 const es: Translation<typeof en> = {
   categories: [
     { id: "general", name: "Conocimiento bíblico general" },
+    { id: "jesus", name: "Vida y milagros de Jesús" },
+    { id: "heroes", name: "Héroes del Antiguo Testamento" },
     { id: "women", name: "Mujeres de la Biblia" },
     { id: "parables", name: "Las parábolas de Jesús" },
+    { id: "psalms-proverbs", name: "Salmos y Proverbios" },
     { id: "theology", name: "Teología" },
     { id: "history", name: "Historia de la Iglesia" },
   ],
   play: {
     heading: "Trivia bíblica",
     intro: "Pon a prueba cuánto sabes de la Biblia",
+    // Shown only once Spanish has a holiday category.
+    holidays: "Trivias de días festivos",
+    holidaysHint: "Preguntas para cada celebración",
+    chooseHoliday: "Elige una celebración",
     restart: "Reiniciar",
     restartTitle: "Empezar otra vez",
     genericError: "Algo salió mal. Inténtalo de nuevo.",

@@ -4,18 +4,9 @@ import { useUser } from "@/context/UserContext";
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import type { CategoryId } from "@/lib/quiz-categories";
 
 type Choice = "A" | "B" | "C" | "D";
-type CategoryId =
-  | "general"
-  | "women"
-  | "parables"
-  | "ai"
-  | "theology"
-  | "history"
-  | "christmas"
-  | "thanksgiving"
-  | "new-year";
 
 type QuizQuestion = {
   id: string;
@@ -83,6 +74,16 @@ const CATEGORIES: Array<{
     description: "Core Scripture knowledge for all levels.",
   },
   {
+    id: "jesus",
+    title: "Life & Miracles of Jesus",
+    description: "From Bethlehem to the resurrection.",
+  },
+  {
+    id: "heroes",
+    title: "Heroes of the Old Testament",
+    description: "Noah, Moses, David, Daniel, and more.",
+  },
+  {
     id: "women",
     title: "Women of the Bible",
     description: "Stories, lessons, and key figures.",
@@ -91,6 +92,11 @@ const CATEGORIES: Array<{
     id: "parables",
     title: "Jesus’ Parables",
     description: "Teachings and meaning behind the parables.",
+  },
+  {
+    id: "psalms-proverbs",
+    title: "Psalms & Proverbs",
+    description: "Songs, prayers, and wise sayings.",
   },
   {
     id: "christmas",
@@ -109,8 +115,8 @@ const CATEGORIES: Array<{
   },
   {
     id: "ai",
-    title: "AI Bible Questions",
-    description: "Fresh AI-generated questions.",
+    title: "Mixed Challenge",
+    description: "Harder questions from across the Bible, written by AI.",
   },
   {
     id: "theology",

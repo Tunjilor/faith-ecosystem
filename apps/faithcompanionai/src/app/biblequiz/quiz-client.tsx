@@ -9,19 +9,10 @@ import { useContentDictionary, useContentLocale } from "@/context/LocaleContext"
 import { withLocale } from "@/lib/i18n/config";
 import { quiz } from "@/lib/i18n/dictionaries/quiz";
 import { localizedHref } from "@/lib/i18n/links";
+import { holidayCategories, isSeasonalCategory, type CategoryId } from "@/lib/quiz-categories";
 import DenominationSelect, { readDenomination } from "@/components/DenominationSelect";
 
 type Choice = "A" | "B" | "C" | "D";
-type CategoryId =
-  | "general"
-  | "women"
-  | "parables"
-  | "ai"
-  | "theology"
-  | "history"
-  | "christmas"
-  | "thanksgiving"
-  | "new-year";
 
 type ServerQuestion = {
   id: string;
@@ -117,6 +108,7 @@ export default function QuizClient() {
   const [userDisplayName, setUserDisplayName] = useState<string>("");
 
   const [category, setCategory] = useState<CategoryId>("general");
+  const [showHolidays, setShowHolidays] = useState(false);
   const [denomination, setDenomination] = useState("non-denominational");
   const [attemptId, setAttemptId] = useState<string | null>(null);
   const [questions, setQuestions] = useState<ServerQuestion[]>([]);
@@ -167,9 +159,12 @@ export default function QuizClient() {
     if (!match) return;
     autoStartedRef.current = true;
     setCategory(match.id as CategoryId);
+    if (isSeasonalCategory(match.id)) setShowHolidays(true);
     void startQuiz(match.id as CategoryId);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  const holidays = holidayCategories(categories);
 
   const activeCategoryName = useMemo(
     () => categories.find((c) => c.id === category)?.name ?? categories[0].name,
@@ -303,6 +298,30 @@ export default function QuizClient() {
     setQuestions((prev) => prev.map((q) => (q.id === qid ? { ...q, chosen: choice } : q)));
   }
 
+  function renderCategory(c: (typeof categories)[number]) {
+    const isActive = c.id === category;
+    return (
+      <button
+        key={c.id}
+        title={c.hover || c.name}
+        disabled={busy}
+        onClick={async () => {
+          setCategory(c.id as CategoryId);
+          await startQuiz(c.id as CategoryId);
+        }}
+        className={classNames(
+          "rounded-2xl border px-5 py-4 text-left transition",
+          "border-white/10 bg-white/5 hover:bg-white/10",
+          isActive && "border-white/30 bg-white/10",
+          busy && "opacity-60"
+        )}
+      >
+        <div className="font-semibold text-white">{c.name}</div>
+        {c.hover && <div className="mt-1 text-sm text-white/60">{c.hover}</div>}
+      </button>
+    );
+  }
+
   async function submitQuiz() {
     if (!attemptId) { setToast(t.startFirst); return; }
     if (!allAnswered) { setToast(t.answerAll); return; }
@@ -418,29 +437,34 @@ export default function QuizClient() {
 
         {/* â"€â"€ Category grid â"€â"€ */}
         <div className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
-          {categories.map((c) => {
-            const isActive = c.id === category;
-            return (
-              <button
-                key={c.id}
-                title={c.hover || c.name}
-                disabled={busy}
-                onClick={async () => {
-                  setCategory(c.id as CategoryId);
-                  await startQuiz(c.id as CategoryId);
-                }}
-                className={classNames(
-                  "rounded-2xl border px-5 py-4 text-left transition",
-                  "border-white/10 bg-white/5 hover:bg-white/10",
-                  isActive && "border-white/30 bg-white/10",
-                  busy && "opacity-60"
-                )}
-              >
-                <div className="font-semibold text-white">{c.name}</div>
-                {c.hover && <div className="mt-1 text-sm text-white/60">{c.hover}</div>}
-              </button>
-            );
-          })}
+          {categories.filter((c) => !isSeasonalCategory(c.id)).map(renderCategory)}
+          {holidays.length > 0 && (
+            <button
+              type="button"
+              aria-expanded={showHolidays}
+              aria-controls="holiday-quizzes"
+              onClick={() => setShowHolidays((open) => !open)}
+              className={classNames(
+                "flex items-center justify-between gap-3 rounded-2xl border px-5 py-4 text-left transition",
+                "border-white/10 bg-white/5 hover:bg-white/10",
+                isSeasonalCategory(category) && "border-white/30 bg-white/10"
+              )}
+            >
+              <span>
+                <span className="block font-semibold text-white">{t.holidays}</span>
+                <span className="mt-1 block text-sm text-white/60">{t.holidaysHint}</span>
+              </span>
+              <span aria-hidden="true" className={classNames("text-white/60 transition", showHolidays && "rotate-180")}>
+                ▾
+              </span>
+            </button>
+          )}
+          {showHolidays && holidays.length > 0 && (
+            <div id="holiday-quizzes" className="rounded-2xl border border-white/10 bg-black/20 p-4 sm:col-span-2">
+              <div className="mb-3 text-sm font-semibold text-white/80">{t.chooseHoliday}</div>
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">{holidays.map(renderCategory)}</div>
+            </div>
+          )}
         </div>
 
         {/* â"€â"€ Quiz area â"€â"€ */}
