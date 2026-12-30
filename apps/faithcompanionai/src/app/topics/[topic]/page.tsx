@@ -511,30 +511,29 @@ export default function TopicPage({ params }: Props) {
       {!data.prayerCta && (
         <section className="mt-12 rounded-[28px] border border-white/10 bg-white/5 p-8 text-center">
           <h2 className="text-xl font-bold text-white">
-            Personalize these resources for your situation
+            {t.toolsHeading}
           </h2>
           <p className="mt-2 text-sm text-white/60 max-w-xl mx-auto">
-            Faith Companion AI generates verses, prayers, and devotionals tailored to your exact situation —
-            any topic, any tone. Free to try, no account required.
+            {t.toolsText}
           </p>
           <div className="mt-6 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
             <Link
-              href="/tools/verse"
+              href={href("/tools/verse")}
               className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-black hover:opacity-90 transition"
             >
-              Get a Verse
+              {t.getVerse}
             </Link>
             <Link
-              href="/tools/prayer"
+              href={href("/tools/prayer")}
               className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-white/15 bg-white/5 px-6 py-3 text-sm font-semibold text-white hover:bg-white/10 transition"
             >
-              Write a Prayer
+              {t.getPrayer}
             </Link>
             <Link
-              href="/tools/devotional"
+              href={href("/tools/devotional")}
               className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-white/15 bg-white/5 px-6 py-3 text-sm font-semibold text-white hover:bg-white/10 transition"
             >
-              Get a Devotional
+              {t.getDevotional}
             </Link>
           </div>
         </section>

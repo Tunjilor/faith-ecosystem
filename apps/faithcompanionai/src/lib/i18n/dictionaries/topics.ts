@@ -33,6 +33,12 @@ const en = {
     actionStep: "One Small Step",
     faqs: "Frequently Asked Questions",
     related: "Related",
+    toolsHeading: "Personalize these resources for your situation",
+    toolsText:
+      "Faith Companion AI generates verses, prayers, and devotionals tailored to your exact situation — any topic, any tone. Free to try, no account required.",
+    getVerse: "Get a Verse",
+    getPrayer: "Write a Prayer",
+    getDevotional: "Get a Devotional",
   },
 };
 
@@ -65,6 +71,12 @@ const es: Translation<typeof en> = {
     actionStep: "Un paso sencillo",
     faqs: "Preguntas frecuentes",
     related: "Temas relacionados",
+    toolsHeading: "Recursos para tu situación",
+    toolsText:
+      "Cuéntanos qué estás viviendo y recibe un versículo, una oración o un devocional para ese momento. Es gratis y no necesitas una cuenta.",
+    getVerse: "Buscar un versículo",
+    getPrayer: "Crear una oración",
+    getDevotional: "Crear un devocional",
   },
 };
 

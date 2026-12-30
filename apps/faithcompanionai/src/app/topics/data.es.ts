@@ -33,6 +33,7 @@ const LINK = {
   family: { slug: "prayer-for-protection-over-my-family", label: "Oración de protección para mi familia" },
   marriage: { slug: "prayer-for-a-struggling-marriage", label: "Oración por un matrimonio en crisis" },
   provision: { slug: "prayer-for-financial-provision", label: "Oración por provisión económica" },
+  easter: { slug: "easter", label: "Oraciones de Semana Santa y Pascua" },
   newYear: { slug: "new-year", label: "Oración de Año Nuevo" },
   forgiveness: { slug: "forgiveness", label: "Versículos sobre el perdón" },
   gratitude: { slug: "gratitude", label: "Oración de agradecimiento" },
@@ -1416,11 +1417,171 @@ export const SPANISH_TOPICS: Record<string, SpanishTopic> = {
       },
     ],
   },
+
+  easter: {
+    linkLabel: LINK.easter.label,
+    title: "Semana Santa 2027: oraciones y versículos",
+    description:
+      "Oraciones para el Domingo de Ramos, Jueves Santo, Viernes Santo y Domingo de Pascua 2027, con versículos de la Biblia y lecturas para cada día de Semana Santa.",
+    headings: {
+      eyebrow: "Biblia y Semana Santa",
+      verses: "Versículos bíblicos para Semana Santa y Pascua",
+      prayer: "Oración para el Domingo de Pascua",
+    },
+    datePublished: "2026-12-30",
+    intro:
+      "La Semana Santa recorre los últimos días de Jesús: la entrada en Jerusalén, la última cena, la cruz, el silencio del sábado y la mañana de la resurrección. Aquí tienes una lectura de la Biblia para cada día, oraciones para el Domingo de Ramos, el Jueves Santo, el Viernes Santo y el Domingo de Pascua, y versículos para meditar o compartir en familia.",
+    verses: [
+      {
+        ref: "Mateo 28:5–6 (RV1909)",
+        text: "Y respondiendo el ángel, dijo a las mujeres: No temáis vosotras; porque yo sé que buscáis a Jesús, que fue crucificado. No está aquí; porque ha resucitado, como dijo. Venid, ved el lugar donde fue puesto el Señor.",
+        context: "El anuncio junto al sepulcro empieza quitando el temor y termina con una invitación: acercarse y ver.",
+      },
+      {
+        ref: "Juan 11:25–26 (RV1909)",
+        text: "Dícele Jesús: Yo soy la resurrección y la vida: el que cree en mí, aunque esté muerto, vivirá. Y todo aquel que vive y cree en mí, no morirá eternamente. ¿Crees esto?",
+        context: "Jesús se lo dijo a Marta, que lloraba la muerte de su hermano Lázaro. Primero se ofreció él mismo y después le hizo una pregunta.",
+      },
+      {
+        ref: "Isaías 53:5 (RV1909)",
+        text: "Mas él herido fue por nuestras rebeliones, molido por nuestros pecados: el castigo de nuestra paz sobre él; y por su llaga fuimos nosotros curados.",
+        context: "Los cristianos leen estas palabras de Isaías en Viernes Santo, como una imagen de lo que Jesús cargó en la cruz.",
+      },
+      {
+        ref: "Romanos 5:8 (RV1909)",
+        text: "Mas Dios encarece su caridad para con nosotros, porque siendo aún pecadores, Cristo murió por nosotros.",
+        context: "“Encarece su caridad” quiere decir que muestra lo grande que es su amor. Dios no esperó a que cambiáramos para amarnos.",
+      },
+      {
+        ref: "Juan 13:34 (RV1909)",
+        text: "Un mandamiento nuevo os doy: Que os améis unos a otros: como os he amado, que también os améis los unos a los otros.",
+        context: "Jesús dio este mandamiento la noche del jueves, después de lavarles los pies a sus discípulos.",
+      },
+      {
+        ref: "Romanos 6:4 (RV1909)",
+        text: "Porque somos sepultados juntamente con él a muerte por el bautismo; para que como Cristo resucitó de los muertos por la gloria del Padre, así también nosotros andemos en novedad de vida.",
+        context: "La Pascua también habla de hoy. Pablo une la resurrección de Jesús con una manera nueva de vivir.",
+      },
+      {
+        ref: "1 Pedro 1:3 (RV1909)",
+        text: "Bendito el Dios y Padre de nuestro Señor Jesucristo, que según su grande misericordia nos ha regenerado en esperanza viva, por la resurrección de Jesucristo de los muertos.",
+        context: "Pedro había negado a Jesús. Años después escribe sobre una esperanza viva, porque Jesús vive.",
+      },
+      {
+        ref: "Juan 20:29 (RV1909)",
+        text: "Dícele Jesús: Porque me has visto, Tomás, creíste: bienaventurados los que no vieron y creyeron.",
+        context: "Jesús se lo dijo a Tomás, y también a todos los que creen sin haber estado en aquella habitación.",
+      },
+    ],
+    contentSections: [
+      {
+        kind: "verseList",
+        heading: "Lecturas para cada día de Semana Santa",
+        intro:
+          "Una lectura corta para cada día. Los Evangelios no dan la fecha de todo lo que pasó esa semana, así que las lecturas del lunes al miércoles siguen un orden habitual, no un calendario exacto.",
+        items: [
+          { ref: "Domingo de Ramos: Mateo 21:1–11", note: "Jesús entra en Jerusalén y la gente grita “Hosanna”." },
+          { ref: "Lunes Santo: Mateo 21:12–17", note: "Echa del templo a los vendedores y sana a ciegos y cojos." },
+          { ref: "Martes Santo: Mateo 22:34–40", note: "Enseña el gran mandamiento: amar a Dios y al prójimo." },
+          { ref: "Miércoles Santo: Mateo 26:6–16", note: "Una mujer lo unge con perfume, y Judas acuerda entregarlo." },
+          { ref: "Jueves Santo: Lucas 22:14–23 y Juan 13:1–17", note: "La última cena y el lavatorio de los pies." },
+          { ref: "Viernes Santo: Juan 19:16–30", note: "La crucifixión y la muerte de Jesús." },
+          { ref: "Sábado Santo: Mateo 27:57–66", note: "La sepultura, la piedra sellada y la espera." },
+          { ref: "Domingo de Pascua: Juan 20:1–18", note: "El sepulcro vacío, y María Magdalena oye su nombre." },
+        ],
+      },
+      {
+        kind: "prose",
+        heading: "Oración para el Domingo de Ramos",
+        body: "Señor Jesús, hoy te recibo como aquella gente que tendía sus mantos en el camino. ¡Hosanna! Sálvanos, Señor.\n\nEntra también en mi casa y en mis preocupaciones. Ayúdame a seguirte no solo cuando hay cantos y ramas, sino también en los días difíciles. Que esta Semana Santa no pase de largo. Dame un corazón atento para caminar contigo hasta la cruz y hasta la mañana de la Pascua. Amén.",
+      },
+      {
+        kind: "prose",
+        heading: "Oración para el Jueves Santo",
+        body: "Jesús, en tu última noche te arrodillaste para lavar los pies de tus amigos. Sabías que uno te entregaría, que otro te negaría y que los demás saldrían huyendo, y aun así los amaste hasta el fin.\n\nGracias por el pan y la copa, y por tu mandamiento de amarnos unos a otros. Enséñame a servir sin buscar aplausos y a tratar con paciencia a quien me cuesta amar. Quédate conmigo en mis noches de angustia, como en Getsemaní, y ayúdame a decir: “no como yo quiero, sino como tú”. Amén.",
+      },
+      {
+        kind: "prose",
+        heading: "Oración para el Viernes Santo",
+        body: "Señor Jesús, hoy me detengo ante tu cruz. No quiero pasar de prisa hacia el domingo.\n\nGracias por amarnos hasta el final. Te traicionó un amigo, se burlaron de ti, y aun así oraste: “Padre, perdónalos”. Perdóname también a mí por el mal que hice y por el bien que dejé de hacer.\n\nAcompaña a quienes sufren hoy: a los enfermos, a quienes lloran a alguien y a quienes se sienten en abandono. Tú conoces ese dolor. Enséñame a estar cerca de los demás como tú has estado cerca de mí.\n\nEn tus manos dejo este día, y espero la mañana. Amén.",
+      },
+    ],
+    reflection:
+      "La primera Pascua fue callada. No hubo multitudes, solo un huerto muy temprano y una mujer que lloraba. María Magdalena buscaba un cuerpo. Se encontró con Jesús vivo, y no lo reconoció hasta que él dijo su nombre.\n\nEso consuela si no llegas a la Pascua con ganas de celebrar. Los discípulos tenían miedo y habían cerrado las puertas. Tomás dudaba. Pedro cargaba el recuerdo de haber negado a su maestro. Jesús se acercó a cada uno tal como estaba.\n\nTú también puedes llegar así, con alegría, con preguntas o con dolor. La resurrección no depende de lo que sientas este año.",
+    prayer:
+      "Señor resucitado, gracias por esta mañana. La piedra ya no está en su lugar, y la muerte no tiene la última palabra.\n\nGracias por la cruz, donde mostraste hasta dónde llega tu amor. Gracias por el sepulcro vacío, porque nada pudo detenerte.\n\nTe traigo lo que en mi vida parece cerrado: el miedo, la culpa, la esperanza que ya había soltado. Pon vida nueva ahí. Llámame por mi nombre, como llamaste a María, y ayúdame a reconocer tu voz.\n\nBendice a mi familia y a quienes están lejos. Consuela a los que hoy extrañan a alguien, y sostenlos con la promesa de la resurrección.\n\nEnvíame, como a ella, con una buena noticia para compartir. En el nombre de Jesús, amén.",
+    actionStep:
+      "El Domingo de Pascua, antes de mirar el teléfono, lee Juan 20:1–18 despacio. Cuando Jesús diga “María”, haz una pausa y pon ahí tu nombre. Después dale gracias por una sola cosa.",
+    devotional: {
+      heading: "Devocional de 5 minutos para la Pascua",
+      passage: { ref: "Juan 20:15–16 (RV1909)", text: "Dícele Jesús: Mujer, ¿por qué lloras? ¿a quién buscas? Ella, pensando que era el hortelano, dícele: Señor, si tú lo has llevado, dime dónde lo has puesto, y yo lo llevaré. Dícele Jesús: ¡María! Volviéndose ella, dícele: ¡Rabboni! que quiere decir, Maestro." },
+      reflection:
+        "“Hortelano” es el que cuida el huerto. María tenía delante la respuesta a su oración y no podía verla. El dolor a veces hace eso.\n\nJesús no la regañó ni le dio una explicación. Dijo una sola palabra, su nombre, y ella lo reconoció. Después le dio una tarea: ir a contárselo a los demás. Quien llevó primero la noticia de la Pascua había estado llorando un momento antes.",
+      question: "¿En qué lugar de tu vida, donde hoy solo ves una pérdida, podría estar Jesús cerca de ti?",
+    },
+    reflectionQuestions: {
+      heading: "Para conversar en familia",
+      questions: [
+        "¿A quién te pareces más este año: a María, a Pedro, a Tomás o a los dos que iban a Emaús? ¿Por qué?",
+        "¿Qué nos enseña Jesús al lavar los pies de sus discípulos?",
+        "¿Qué recuerdos o costumbres de Semana Santa quieres pasar a los más pequeños?",
+      ],
+    },
+    toolCtas: {
+      heading: "Una oración para tu Semana Santa",
+      intro: "Cuéntanos qué llevas en el corazón y recibe palabras basadas en la Biblia para tu situación.",
+      buttons: [
+        { href: "/tools/prayer", label: "Crear mi oración de Semana Santa" },
+        { href: "/tools/verse", label: "Buscar un versículo de esperanza" },
+      ],
+    },
+    quizLink: {
+      href: "/biblequiz?category=easter",
+      label: "¿Cuánto sabes de esta historia? Juega la trivia de Semana Santa y Pascua",
+    },
+    hardSeason: {
+      heading: "Si esta Semana Santa es difícil",
+      text: "Estos días pueden doler cuando falta alguien, cuando la familia está lejos o cuando la fe se siente débil. No tienes que fingir alegría. La primera Pascua empezó con lágrimas, y Jesús se acercó a quien lloraba.\n\nSi la tristeza es muy fuerte, llama a alguien de confianza. Si piensas en hacerte daño, busca ayuda de inmediato en una línea de crisis o en los servicios de emergencia de tu país.",
+      links: [LINK.grief, LINK.loneliness, LINK.depression],
+    },
+    prayerCta: {
+      text: "¿Qué llevas en el corazón esta Semana Santa? Cuéntanos y recibe una oración basada en la Biblia para lo que estás viviendo.",
+      buttonLabel: "Crear una oración para mí",
+    },
+    related: [LINK.hope, LINK.faith, LINK.forgiveness, LINK.gratitude],
+    faqs: [
+      {
+        question: "¿Cuándo es Semana Santa en 2027?",
+        answer:
+          "Va del Domingo de Ramos, 21 de marzo, al Domingo de Pascua, 28 de marzo de 2027. El Jueves Santo es el 25 de marzo y el Viernes Santo, el 26. El Miércoles de Ceniza es el 10 de febrero. La mayoría de las iglesias ortodoxas celebra la Pascua el 2 de mayo de 2027.",
+      },
+      {
+        question: "¿Por qué cambia cada año la fecha de Semana Santa?",
+        answer:
+          "Porque la Pascua se calcula también con la luna. Se celebra el domingo después de la primera luna llena a partir del 21 de marzo, según las tablas de la Iglesia. Por eso, en las iglesias católicas y protestantes cae entre el 22 de marzo y el 25 de abril.",
+      },
+      {
+        question: "¿Qué leer de la Biblia en Semana Santa?",
+        answer:
+          "La historia completa está en Mateo 21–28, Marcos 11–16, Lucas 19–24 y Juan 12–21. Si tienes poco tiempo, lee Juan 19 el Viernes Santo y Juan 20 el Domingo de Pascua. Arriba tienes una lectura corta para cada día.",
+      },
+      {
+        question: "¿Cuál es una oración corta para Semana Santa?",
+        answer:
+          "Puedes decir: “Señor Jesús, gracias por tu amor en la cruz y por la esperanza de tu resurrección. Perdóname, acompáñame y ayúdame a amar como tú. Amén”. Arriba tienes oraciones más largas para el Domingo de Ramos, el Jueves Santo, el Viernes Santo y el Domingo de Pascua.",
+      },
+      {
+        question: "¿Qué diferencia hay entre Semana Santa y Pascua?",
+        answer:
+          "La Semana Santa recuerda los últimos días de Jesús y termina con el Domingo de Pascua, que celebra su resurrección. En el calendario de muchas iglesias, la Pascua no es un solo día: dura cincuenta días, hasta Pentecostés.",
+      },
+    ],
+  },
 };
 
 /** Sections of the /es/topics hub. Every Spanish topic belongs to one. */
 export const SPANISH_TOPIC_GROUPS: Array<{ title: string; slugs: string[] }> = [
-  { title: "Fin de año y Año Nuevo", slugs: ["new-year"] },
+  { title: "Año Nuevo y Semana Santa", slugs: ["new-year", "easter"] },
   { title: "Ansiedad, miedo y paz", slugs: ["anxiety", "fear", "peace", "bible-verses-for-when-you-cant-sleep"] },
   {
     title: "Duelo, depresión y soledad",
