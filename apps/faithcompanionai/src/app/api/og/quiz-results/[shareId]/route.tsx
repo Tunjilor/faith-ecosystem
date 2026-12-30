@@ -40,7 +40,7 @@ export async function GET(_req: Request, { params }: RouteProps) {
   const isSpanish = locale === "es";
   const categoryName = !attempt
     ? "Bible Quiz"
-    : (isSpanish && quiz.es.categories.find((c) => c.id === base)?.name) || titleCase(base);
+    : quiz[locale].categories.find((c) => c.id === base)?.name ?? titleCase(base);
   const score = attempt?.score ?? 0;
   const total = attempt?.total ?? 10;
   const percent = pct(score, total);

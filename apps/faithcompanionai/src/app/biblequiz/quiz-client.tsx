@@ -9,19 +9,10 @@ import { useContentDictionary, useContentLocale } from "@/context/LocaleContext"
 import { withLocale } from "@/lib/i18n/config";
 import { quiz } from "@/lib/i18n/dictionaries/quiz";
 import { localizedHref } from "@/lib/i18n/links";
+import { isCategoryListed, type CategoryId } from "@/lib/quiz-categories";
 import DenominationSelect, { readDenomination } from "@/components/DenominationSelect";
 
 type Choice = "A" | "B" | "C" | "D";
-type CategoryId =
-  | "general"
-  | "women"
-  | "parables"
-  | "ai"
-  | "theology"
-  | "history"
-  | "christmas"
-  | "thanksgiving"
-  | "new-year";
 
 type ServerQuestion = {
   id: string;
@@ -418,7 +409,8 @@ export default function QuizClient() {
 
         {/* â"€â"€ Category grid â"€â"€ */}
         <div className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
-          {categories.map((c) => {
+          {/* Out-of-season categories show only while being played from a direct link. */}
+          {categories.filter((c) => c.id === category || isCategoryListed(c.id)).map((c) => {
             const isActive = c.id === category;
             return (
               <button

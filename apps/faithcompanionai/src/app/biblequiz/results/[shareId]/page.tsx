@@ -49,11 +49,9 @@ function getResultTier(percent: number, locale: Locale) {
   return tiers.beginner;
 }
 
-/** English keeps its title-cased slug; Spanish has real category names. */
 function categoryLabel(category: string | null) {
   const { locale, base } = splitQuizCategory(category || "general");
-  if (locale === "en") return titleCase(base);
-  return quiz.es.categories.find((c) => c.id === base)?.name ?? titleCase(base);
+  return quiz[locale].categories.find((c) => c.id === base)?.name ?? titleCase(base);
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {

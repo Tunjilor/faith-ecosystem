@@ -10,7 +10,7 @@ export function generateMetadata(): Metadata {
     en: {
       title: "Free Bible Quiz – Test Your Knowledge",
       description:
-        "Take a free Bible quiz and test your Scripture knowledge across 6 categories: General Bible, Parables, Theology, and more. Share your score with friends.",
+        "Take a free Bible quiz and test your Scripture knowledge across many categories: the Life of Jesus, Parables, Psalms, Theology, and more. Share your score with friends.",
       ogTitle: "Free Bible Quiz – Test Your Knowledge | Faith Companion AI",
       image: "/brand/og-quiz.png",
       imageAlt: "Faith Companion AI Bible Quiz",
