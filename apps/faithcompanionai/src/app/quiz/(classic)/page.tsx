@@ -114,6 +114,11 @@ const CATEGORIES: Array<{
     description: "Fresh starts, new beginnings, and trusting God for the year ahead.",
   },
   {
+    id: "easter",
+    title: "Holy Week & Easter",
+    description: "From Palm Sunday to the resurrection.",
+  },
+  {
     id: "ai",
     title: "Mixed Challenge",
     description: "Harder questions from across the Bible, written by AI.",

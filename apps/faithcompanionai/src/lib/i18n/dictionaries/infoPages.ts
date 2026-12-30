@@ -368,7 +368,7 @@ const es: Translation<typeof en> = {
         label: "Trivia bíblica",
         tag: "Gratis",
         description:
-          "Pon a prueba lo que sabes en ocho categorías, entre ellas la vida de Jesús, héroes del Antiguo Testamento, parábolas, Salmos y Proverbios. Comparte tu puntaje y reta a tus amigos.",
+          "Pon a prueba lo que sabes en varias categorías, entre ellas la vida de Jesús, héroes del Antiguo Testamento, parábolas, Salmos y Proverbios. Comparte tu puntaje y reta a tus amigos.",
         href: "/biblequiz",
         cta: "Jugar la trivia →",
       },
