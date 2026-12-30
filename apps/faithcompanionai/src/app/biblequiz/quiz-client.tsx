@@ -109,6 +109,7 @@ export default function QuizClient() {
 
   const [category, setCategory] = useState<CategoryId>("general");
   const [showHolidays, setShowHolidays] = useState(false);
+  const [fromLink, setFromLink] = useState(false);
   const [denomination, setDenomination] = useState("non-denominational");
   const [attemptId, setAttemptId] = useState<string | null>(null);
   const [questions, setQuestions] = useState<ServerQuestion[]>([]);
@@ -148,19 +149,18 @@ export default function QuizClient() {
     return () => window.clearTimeout(t);
   }, [toast]);
 
-  // Deep-link support: /biblequiz?category=christmas (etc.) preselects a category and
-  // auto-starts that quiz. Used by the seasonal topic pages' "take the Bible Quiz" buttons.
-  const autoStartedRef = useRef(false);
+  // Links such as /biblequiz?category=christmas (used by the holiday topic pages)
+  // choose the category and show a Start button. They do not start the quiz, so
+  // an attempt is recorded only when someone decides to play.
   useEffect(() => {
-    if (autoStartedRef.current || typeof window === "undefined") return;
     const requested = new URLSearchParams(window.location.search).get("category");
-    if (!requested) return;
-    const match = categories.find((c) => c.id === requested);
+    const match = requested ? categories.find((c) => c.id === requested) : undefined;
     if (!match) return;
-    autoStartedRef.current = true;
     setCategory(match.id as CategoryId);
+    setFromLink(true);
     if (isSeasonalCategory(match.id)) setShowHolidays(true);
-    void startQuiz(match.id as CategoryId);
+    const timer = window.setTimeout(() => quizAreaRef.current?.scrollIntoView({ block: "center" }), 80);
+    return () => window.clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -462,7 +462,7 @@ export default function QuizClient() {
           {showHolidays && holidays.length > 0 && (
             <div id="holiday-quizzes" className="rounded-2xl border border-white/10 bg-black/20 p-4 sm:col-span-2">
               <div className="mb-3 text-sm font-semibold text-white/80">{t.chooseHoliday}</div>
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">{holidays.map(renderCategory)}</div>
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">{holidays.map(renderCategory)}</div>
             </div>
           )}
         </div>
@@ -616,7 +616,20 @@ export default function QuizClient() {
             </div>
           ) : !attemptId || questions.length === 0 || !currentQuestion ? (
             <div className="rounded-xl border border-white/10 bg-black/20 p-4 text-white/70">
-              {t.selectCategory}
+              {fromLink ? (
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                  <span>{t.readyToStart}</span>
+                  <button
+                    type="button"
+                    onClick={() => startQuiz()}
+                    className="rounded-md bg-gradient-to-r from-purple-600 to-orange-500 px-5 py-3 text-sm font-semibold text-white hover:opacity-95"
+                  >
+                    {t.startQuiz}
+                  </button>
+                </div>
+              ) : (
+                t.selectCategory
+              )}
             </div>
           ) : (
             <div className="space-y-5">

@@ -29,6 +29,7 @@ const CATEGORY_LABELS: Record<CategoryId, string> = {
   christmas: "Christmas & the Nativity",
   thanksgiving: "Thanksgiving & Gratitude",
   "new-year": "New Year & New Beginnings",
+  easter: "Holy Week & Easter",
 };
 
 function sleep(ms: number) {
@@ -156,9 +157,10 @@ export async function POST(req: Request) {
     }
 
     // Validated against CATEGORY_LABELS above; Spanish adds its prefix.
-    // Seasonal categories skip no-repeat tracking and always draw from the full pool.
+    // Seasonal categories kept only in the database skip no-repeat tracking and
+    // always draw from the full pool.
     const category: string = bank ? bank[0].category : rawCategory;
-    const isSeasonal = isSeasonalCategory(rawCategory);
+    const isSeasonal = !bank && isSeasonalCategory(rawCategory);
 
     const ident = await getActor();
     if (!ident.ok) {
